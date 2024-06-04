@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer to Bank Account</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+    <style>
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+        .asterisk::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 154px;
+            color: #f00
+        }
+
+        .asterisk-IF::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 78px;
+            color: #f00
+        }
+
+        .input-group input::placeholder {
+            color: black;
+            font-size: 14px;
+
+        }
+
+        .asterisk-AC::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 120px;
+            color: #f00
+        }
+
+        .form-select {
+            font-size: 14px;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <div class="container bg-white mt-5 py-3 px-3 shadow">
+        <div class="heading">
+            <h6>Transfer to Bank Account</h6>
+            <h6>SKASH Wallet balance: <span class="text-danger">₹ 199.5.00</span> </h6>
+        </div>
+        <section>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group ">
+                        <div class="input-group asterisk">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Enter Transfer Amount">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="titleSelect">
+                            <option selected disabled> Select Mode of Transfer</option>
+                            <option value="mr">IMPS</option>
+                            <option value="ms">NEFT</option>
+                            <option value="mrs">UPI </option>
+                            <option value="dr">RTGS</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="radio my-4">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1"
+                        value="option1">
+                    <label class="form-check-label" for="inlineRadio1">Transfer money to the Primary Bank</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2"
+                        value="option2">
+                    <label class="form-check-label" for="inlineRadio2">Transfer money to the Secondary Bank</label>
+                </div>
+            </div>
+
+            <h6 class="mt-3">Primary Bank Details</h6>
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-AC">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Account Number">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Account Holder Name">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="titleSelect">
+                            <option selected disabled> Account Type</option>
+                            <option value="mr">Saving Account</option>
+                            <option value="ms">Salary Account</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="titleSelect">
+                            <option selected disabled>Bank Name </option>
+                            <option value="mr">HDFC</option>
+                            <option value="ms">Axis</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="titleSelect">
+                            <option selected disabled> Branch Name </option>
+                            <!-- <option value="mr">ty</option>
+                            <option value="ms">type2</option>
+                            <option value="mrs">type3</option>
+                            <option value="dr"></option> -->
+                        </select>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-IF">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="IFSC Code">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div><button type="button" class="btn btn-danger my-3 ">Submit</button></div>
+
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+    </div>
+
+</body>
+
+</html>

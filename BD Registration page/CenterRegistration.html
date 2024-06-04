@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet"> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="home.css">
+    <style>
+        h1,h2,h3,h4,h5,h6,li,p,div{
+              font-family: "kalpurush,sans-serif";
+            }
+
+        label {
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        .form-select {
+            font-size: 14px;
+        }
+
+        .accordion-item {
+            border: none;
+        }
+
+        .accordion-button {
+            background-color: none;
+            color: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light p-0" style="height: 45px;">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav" style="justify-content: right;">
+            <ul class="navbar-nav" style="float: right;">
+                <li class="nav-item">
+                    <a class="nav-link" href="">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="">About Us</a>
+                    
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="" id="languageDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-haspopup="" aria-expanded="false">
+                        English
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                        <a class="dropdown-item" href="CenterRegistration.html">English</a>
+                        <a class="dropdown-item" href="CenterRegistrationBen.html">বাংলা</a>
+                    </div>
+                </li>
+                <li>
+                    <a class="navbar-brand" href="" style="padding: 0;">
+                        <img src="./img/my-gov.png" alt="">
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </nav>
+    <div class="container-fluid">
+        <div class="heading">
+            <h2 class="mt-5 text-success" style="text-align: center; font-size: 22px !important;">Center Registration
+                Form
+            </h2>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+            <h6 class="text-success" style="font-weight: 700;border-bottom: 1px solid #e1e1e1;">Information
+                About Digital Center</h6>
+            <div class="formField row justify-content-center p-2">
+                <div class="col-md-4">
+                    <div><label for="field1">Center type <span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="centerType"
+                            style="border-radius: 5px;height:33px;border: 1px solid #e1e1e1!important;">
+                            <option value="select">Select</option>
+                            <option value="select">Ekseba Digital Center</option>
+                            <option value="mr">Village Digital Center</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">Department <span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="department"
+                            style="border-radius: 5px;height:33px;border: 1px solid #e1e1e1!important;">
+                            <option value="select">Select</option>
+                            <option value="">Barisal</option>
+                            <option value="">Dhaka</option>
+                            <option value="">Khulna</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">Area Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" class="form-control" id="areaName"
+                                aria-describedby="emailHelp">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="formField row justify-content-center py-1 px-2">
+                <div class="col-md-4">
+                    <div><label for="field1">Name of Digital Centre<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="nameOfDigitalCentre" class="form-control" aria-describedby=""
+                                placeholder="Ekseba Digital Center">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">Address<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <textarea id="address" name="w3review" rows="2" cols="50"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">Reason for center application<span class="text-danger">*</span></label>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <textarea id="reasonForCenterApplication" name="w3review" rows="2" cols="50"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="formField row justify-content-center py-1 px-2">
+                <div class="col-md-4">
+                    <div><label for="field1">Applicant's Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="applicantName" class="form-control" aria-describedby="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">Mobile Number (+88)<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="mobileNumber" class="form-control" aria-describedby="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">email<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="email" class="form-control" aria-describedby="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="formField row py-1 px-2">
+                <div class="col-md-4">
+                    <div><label for="field1">National Identity Card Number<span class="text-danger">*</span></label>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="nationalIdentityCardNumber" class="form-control" aria-describedby="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div><label for="field1">Service ID Number (if any)<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="serviceIdNumber" class="form-control" aria-describedby="">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <h6 class="text-success" style="font-weight: 700;"> Information regarding Chief Executive
+                                Officer/Mayor/Chairman/Ward Commissioner</h6>
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="formField row p-2">
+                                <div class="col-md-6">
+                                    <div><label for="field1">Name<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="ceoName" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div><label for="field1">Mobile Number (+88)<span
+                                                class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="ceoMobile" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="formField row p-2">
+                                <div class="col-md-6">
+                                    <div><label for="field1">E-mail<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="ceoEmail" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div><label for="field1">Address<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="ceoAddress" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="formField row p-2">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                            id="flexRadioDefault1">
+                                        <label class="form-check-label" for="flexRadioDefault1">
+                                            Chairman
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                            id="flexRadioDefault1">
+                                        <label class="form-check-label" for="flexRadioDefault1">
+                                            Ward Commissioner
+                                        </label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse2" aria-expanded="true" aria-controls="collapse2">
+                            <h6 class="text-success" style="font-weight: 700;"> Information about the Secretary</h6>
+                        </button>
+                    </h2>
+                    <div id="collapse2" class="accordion-collapse collapse show" aria-labelledby="headingOen"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="formField row p-2">
+                                <div class="col-md-6">
+                                    <div><label for="field1">Name<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="secretaryName" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div><label for="field1">Mobile Number (+88)<span
+                                                class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="secretaryMobile" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="formField row p-2">
+                                <div class="col-md-6">
+                                    <div><label for="field1">E-mail<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="secretaryEmail" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div><label for="field1">Address<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="secretaryAddress" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse3" aria-expanded="true" aria-controls="collapse3">
+                            <h6 class="text-success" style="font-weight: 700;">Center location information</h6>
+                        </button>
+                    </h2>
+                    <div id="collapse3" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="formField row p-2">
+                                <div class="col-md-4">
+                                    <div><label for="field1">
+                                            Type<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <select class="form-select" id="centerLocationInformation">
+                                            <option value="select">Select</option>
+                                            <option value="">Post Office</option>
+                                            <option value="">Up building</option>
+                                            <option value="">Up leased building</option>
+                                            
+
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse4" aria-expanded="true" aria-controls="collapse4">
+                            <h6 class="text-success" style="font-weight: 700;">Device related information</h6>
+                        </button>
+                    </h2>
+                    <div id="collapse4" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="formField row p-2">
+                                <div class="col-md-4">
+                                    <div><label for="field1">
+                                            Connection type<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <select class="form-select" id="dlriType">
+                                            <option value="select">Select</option>
+                                            <option value="">Lan</option>
+                                            <option value="">Wireless</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div><label for="field1">
+                                            Modem<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <select class="form-select" id="dlriModem">
+                                            <option value="select">Select</option>
+                                            <option value="">Airtel</option>
+                                            <option value="">CityCell</option>
+                                            <option value="">Robi</option>
+                                            <option value="">Teletalk</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div><label for="field1">IP Address<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <div class="input-group asterisk-md">
+                                            <input type="text" id="dlriIpAddress" class="form-control" aria-describedby="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse5" aria-expanded="true" aria-controls="collapse5">
+                            <h6 class="text-success" style="font-weight: 700;">Information about electricity</h6>
+                        </button>
+                    </h2>
+                    <div id="collapse5" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                        data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <div class="formField row p-2">
+                                <div class="col-md-4">
+                                    <div><label for="field1">
+                                            Electricity<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <select class="form-select" id="isElectricity">
+                                            <option value="select">Select</option>
+                                            <option value="">yes</option>
+                                            <option value="">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div><label for="field1">
+                                            Solar<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <select class="form-select" id="isSolar">
+                                            <option value="select">Select</option>
+                                            <option value="">yes</option>
+                                            <option value="">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div><label for="field1">
+                                            IP<span class="text-danger">*</span></label></div>
+                                    <div class="form-group">
+                                        <select class="form-select" id="isIps">
+                                            <option value="select">Select</option>
+                                            <option value="">yes</option>
+                                            <option value="">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="formBox d-block m-auto my-4 p-2" style="border: 1px solid #e1e1e1;width:95%">
+            <div class="text-center py-2">
+                <button class="btn btn-success mx-5">Submit</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

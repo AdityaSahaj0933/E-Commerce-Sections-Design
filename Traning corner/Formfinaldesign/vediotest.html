@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Shaik Asif /Assistant Manager /IT /Hyderabad, 2 min
+<div>
+    <div class="modal cmodal fade" id="mobileOTPPopUp" class="reservationModal" aria-labelledby="claySmallModalLabel" role="dialog" tabindex="-1" style="display: none;">
+        <div class="modal-dialog modal-md" style="max-width: 600px; transform: translate(0, 0);">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" id="adhaarDocClose" aria-label="Close" onclick="closeMobileOtpPopup()">
+                    <i aria-hidden="true">&times;</i>
+                </button>
+                    <div class="loadVideo" id="loadVideo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class=""id="button" onclick="buttonClick('https://uat3.sahaj.co.in/documents/20126/100088695/1000050297.mp4/3f484f64-0f33-8034-ea21-7b2fad4faefa?t=1699339997181')">Click Me</button>
+    <button class=""id="button2" onclick="buttonClick('https://uat3.sahaj.co.in/documents/20126/100088695/1000050297.mp4/3f484f64-0f33-8034-ea21-7b2fad4faefa?t=16993399971812')">Click Me</button>
+</div>
+<script>
+    $( document ).ready(function() {
+    console.log( "ready!" );
+
+    });
+    // $("#button").on('click', ()=>{
+    //     console.log("button clicked")
+    //     showPoupUp()
+    // })
+function buttonClick(videoURL){
+    $("#loadVideo").html('')
+     $("#loadVideo").append("<video id='videoplay' class='videoPlay' controls width='250' autoPlay=true loop=true><source src='"+videoURL+"' type='video/mp4' /></video>")
+    jQuery.noConflict();
+    $("#mobileOTPPopUp").modal('show');
+    console.log(videoURL,"Video URL is")
+}
+
+</script>
+
+</body>
+</html>

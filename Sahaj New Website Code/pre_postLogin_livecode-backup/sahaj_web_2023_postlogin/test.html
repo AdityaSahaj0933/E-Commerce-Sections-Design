@@ -1,0 +1,94 @@
+<div class="wbp-wbg mb-5">
+    <div class="wbp-wbg-row">
+        <div class="row">
+            <div class="col-sm-3 mb-3">
+                <span class="margin40t"><h6><liferay-ui:message key="RECHARGE_FOR" /><span class="required" style="color:red">*</span></h6></span>
+                <div>
+                    <select class="form-select" name="<portlet:namespace/>rechargeFor" id="rechargeFor" onchange="getOperators(); getState()">
+                        <option value="-1" selected><liferay-ui:message key="SELECT" /></option>
+                        <option value="Mobile"><liferay-ui:message key="Mobile" /></option>
+                        <option value="Dth"><liferay-ui:message key="DTH" /></option>
+                    </select>
+                </div>
+           </div>
+       </div>
+       <div class="row">
+            <div class="col-sm-3 mb-3">
+                   <div class="empty-val-input">
+                          <label class="capitalize"><liferay-ui:message key="RECHARGE_AMOUNT" /><span class="required" style="color:red">*</span></label>
+                            <input type="number" class="typetext" name="<portlet:namespace/>rechargeAmount" id="rechargeAmount"  >
+                            <p class="placeholder"><liferay-ui:message key="RECHARGE_AMOUNT" /><span class="required" style="color:red">*</span></p>
+               </div>
+               </div>
+           </div>
+            <div class="row">
+         <div class="col-sm-3 mb-3">
+                   <div class="empty-val-input">
+                           <label class="capitalize"><liferay-ui:message key="MOBILE_OR_SUBSCRIPTION_NUMBER" /><span class="required" style="color:red">*</span></label>
+                           <input type="number" class="typetext" name="<portlet:namespace/>mobileSubNo" id="mobileSubNo">
+                           <p class="placeholder"><liferay-ui:message key="MOBILE_OR_SUBSCRIPTION_NUMBER" /><span class="required" style="color:red">*</span></p>
+                     </div>
+            </div>
+        </div>
+         <div class="row">
+         <div class="col-sm-3 mb-3">
+                   <div class="empty-val-input">
+                           <label class="capitalize"><liferay-ui:message key="RETYPE_MOBILE_OR_SUBSCRIPTION_NUMBER" /><span class="required" style="color:red">*</span></label>
+                           <input type="number" class="typetext" name="<portlet:namespace/>retypeMobileSubNo" id="retypeMobileSubNo"  >
+                           <p class="placeholder"><liferay-ui:message key="RETYPE_MOBILE_OR_SUBSCRIPTION_NUMBER" /><span class="required" style="color:red">*</span></p>
+                     </div>
+            </div>
+        </div>
+          <div class="row">
+            <div class="col-sm-3 mb-3">
+                <span class="capitalize margin40t"><liferay-ui:message key="SELECT_OPERATOR" /><span class="required" style="color:red">*</span></span>
+                <div class="select-style">
+                    <select id="<portlet:namespace/>operator" name="<portlet:namespace/>operator"
+                        class="man" data-custom-class="cover_sod no_highlight">
+                        <option value="-1">SELECT</option>
+                    </select>
+                </div>
+           </div>
+            <div class="col-sm-3">
+                <button type="button" id="btnPopup" class="btn btn-danger mt-3"  onclick="showPlanInfoModalPopUp()"><liferay-ui:message key="PLAN_DETAILS" /></button>
+           </div>
+          
+       </div>
+       
+         <div class="row" style="display:none" id="stateDiv">
+            <div class="col-sm-3 mb-3">
+                <span class="capitalize margin40t"><liferay-ui:message key="SELECT_STATE" /><span class="required" style="color:red">*</span></span>
+                <div class="select-style">
+                    <select id="<portlet:namespace/>state" name="<portlet:namespace/>state"
+                        class="man" data-custom-class="cover_sod no_highlight">
+                        <option value="-1">SELECT</option>
+                    </select>
+                </div>
+           </div>
+           
+       </div>
+     <div class="row">
+         <div class="col-sm-3 mb-3">
+                   <div class="empty-val-input">
+                           <label class="capitalize"><liferay-ui:message key="NAME_OF_THE_CITIZEN" /><span class="required" style="color:red">*</span></label>
+                           <input type="text" class="typetext alphanumeric" name="<portlet:namespace/>name" id="name" >
+                           <p class="placeholder"><liferay-ui:message key="NAME_OF_THE_CITIZEN" /><span class="required" style="color:red">*</span></p>
+                     </div>
+            </div>
+        </div>
+    <div class="row">
+         <div class="col-sm-3 mb-3">
+                   <div class="empty-val-input">
+                           <label class="capitalize"><liferay-ui:message key="CONTACT_NUMBER_OF_THE_CITIZEN" /><span class="required" style="color:red">*</span></label>
+                           <input type="text" class="typetext" name="<portlet:namespace/>contactNo" id="contactNo" type="number"  oninput="maxLengthCheck(this,10)"  >
+                           <p class="placeholder"><liferay-ui:message key="CONTACT_NUMBER_OF_THE_CITIZEN" /><span class="required" style="color:red">*</span></p>
+                     </div>
+            </div>
+        </div>
+
+   </div>
+</div>
+
+<div class="wbp-btnarea mb-5">
+    <button type="submit" id="btnSubmit" class="wbp-btnareabtn"><liferay-ui:message key="RECHARGE" /></button>
+  </div>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Email Tamplate</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Inline styles for email clients that don't support external CSS */
+  </style>
+  <!-- Bootstrap CSS link -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body>
+  <div class="container rounded border mt-5 mb-5">
+    <div class="row ">
+      <div class="col mt-3 mx-3">
+        <h4>Dear {{UserAttribute['First Name']|default('MOE_NOT_SEND')}},</h4>
+        <p><strong>"Welcome to Sahaj" Congratulations!</strong></p>
+        <p>You have successfully registered as a Sahaj Mitr.</p>
+        <p>A network of over 2.5 Lakh Sahaj Mitrs. You will receive your credentials on a separate email. Login and
+          change your Password and PIN for additional security.</p>
+        <p>You will be mapped to a default Scheme where you can access basic services free of Cost. For enrolling in
+          paid services, please contact our Customer Care or your local Area Representative.</p>
+        <p>With Sahaj, you can explore a lot of opportunities with Services like:</p>
+        <ul>
+          <li>Travel (Train - IRCTC, Airline, and Bus)</li>
+          <li>Banking (AEPS and DMT)</li>
+          <li>Insurance (Motor, Hospicash, and More)</li>
+          <li>Bill Payments (BBPS - All Billers, LIC Premium, etc.)</li>
+          <li>E-learning and much more.</li>
+        </ul>
+        <p>Login to the Sahaj Portal and start earning now!</p>
+        <p>Team Sahaj</p>
+        <p>M: 8388088088</p>
+      </div>
+    </div>
+    <div class="d-flex align-items-center justify-content-center">
+      <a href="https://retail.sahaj.co.in/web/guest/registration?p_p_id=SMRegistration_WAR_SMRegistration&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&actionType=registration
+
+    " class="btn btn-warning" role="button">Complete Registration</a>
+    </div>
+
+
+
+
+    <div class="blockcode">
+      <footer class="page-footer">
+        <div class="d-flex flex-column mx-auto py-5" style="width: 80%">
+          <div class="d-flex flex-wrap justify-content-between">
+            <div class="align-self-center">
+
+              <!-- <img alt="logo" src="/logo.jpg" width="80px" /> -->
+
+              <p class="text-dark mt-2">Sahaj Retail aims to provide <br> various services in Rural India.</p>
+              <div class="mt-5">
+                <a href="https://www.facebook.com/SahajRetailLtd/Uniq" target="_blank"><i>Facebook</i></a>
+                <a href="https://twitter.com/SahajRetail" target="_blank"><i>Twitter</i></a>
+                <a href="https://www.instagram.com/sahajretailltd/" target="_blank"><i>Instagram</i></a>
+                <a href="https://www.youtube.com/SahajRetailLimited" target="_blank"><i>Youtube</i></a>
+              </div>
+            </div>
+            <div>
+              <p class="h5 mb-4" style="font-weight: 600">
+                CONTACT</p>
+              <ul class="p-0" style="list-style: none; cursor: pointer">
+                <li class="my-2">
+                  <a class="text-dark" href="tel:8388-088-088">+91-8388 088 088</a>
+                </li>
+                <li class="my-2">
+                </li>
+                <li class="my-2">
+                  <a class="text-dark" href="mailto:support@sahaj.co.in">support@sahaj.co.in</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="h5 mb-4" style="font-weight: 600">LINKS</p>
+              <ul class="p-0" style="list-style: none; cursor: pointer">
+                <li class="my-2">
+                  <a class="text-dark" href="https://retail.sahaj.co.in/web/retail/contact-us">Contact us</a>
+                </li>
+                <li class="my-2">
+                  <a class="text-dark" href="https://retail.sahaj.co.in/web/retail/about-us">About us</a>
+                </li>
+                <li class="my-2">
+                  <a class="text-dark" href="https://retail.sahaj.co.in/web/retail/faq">FAQ's </a>
+                </li>
+              </ul>
+            </div>
+            <div>
+            </div>
+          </div>
+          <small class="text-center">&copy; 2023 © All rights reserved</small>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+
+</html>

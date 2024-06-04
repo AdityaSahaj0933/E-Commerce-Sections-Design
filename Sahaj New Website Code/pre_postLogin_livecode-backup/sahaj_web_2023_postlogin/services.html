@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background: rgb(228, 225, 225);
+        }
+
+        .main {
+            width: 60%;
+        }
+
+        .card-container {
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .iconcard {
+            /* justify-content: center; */
+            align-items: center;
+            padding: 15px 0;
+            width: 160px;
+            height: 120px;
+        }
+
+        .iconcard:hover {
+            border: 1px solid gold;
+            cursor: pointer;
+        }
+
+        .iconcard img {
+            width: 30px;
+            height: 30px;
+            margin-top: 5px;
+        }
+
+        .iconcard .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .iconcard .card-title {
+            font-size: 13px;
+            width: 100px;
+            text-align: center;
+        }
+
+        .iconcard .card-text {
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <section>
+        <div class="container mt-5  p-3 bg-body rounded main">
+            <h6 class="">Frequently Used Services</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/pan-card.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Pan Card
+                            Services</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/electricity.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Electricity
+                            Bill</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/itr.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">ITR
+                            Filling</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/sahaj-kaushal.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Sahaj
+                            Kaushal</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/bbps.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">BBPS
+                            Services</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/sahaj-bazar.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Sahaj
+                            Bazaar</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/epicon.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">EPICON
+                            Recharge</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/el-service.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">EL
+                            Service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-5  p-3 shadow bg-body rounded main">
+            <h6 class="">E-governance Services</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/pan-card.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Pan Card
+                            Services</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/itr.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">ITR
+                            Filling</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/e-stamping.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">E-Stamping
+                            Services</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/umang.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">UMANG
+                        </p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/other-service.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Other
+                            Services</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">Banking Services</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/aeps.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">AePS
+                            Services</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/dmt.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">DMT
+                            Filling</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/matm.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Micro
+                            ATM</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/axis-bank.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Axis Bank
+                            Services
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">Payment Services</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/bbps.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">BBPS
+                            Services</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/lic-premium.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">LIC Premium Payment</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/mobile-dth.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Mobile/DTH
+                            Recharge</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/electricity.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Electricity
+                            Bill
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">Health & Insurance</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/motor-insurance.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Motor
+                            Insurance</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/tele-medicine.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Tele
+                            Medicine</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">Tours & Travel</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/irctc.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">IRCTC Train
+                            Ticekts</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/flight.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Flight
+                            Tickets</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/bus.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Bus
+                            Tickets</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">E-Learning</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/el-service.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">EL
+                            Service</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/sep.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">SEP
+                        </p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/sip.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">SIP
+                        </p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/bulk-deal.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Bulk
+                            Deal</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/sahaj-kaushal.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Sahaj
+                            Kaushal</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/lore.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Lore
+                        </p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/nielet.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">NIELET
+                        </p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/edunguru.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">EDUNGURU
+                        </p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="service-listing-img/new-lms.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">New
+                            LMS
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">OTT Recharge</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/epicon.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">EPICON
+                            Recharge</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-3  p-3 shadow bg-body rounded main">
+            <h6 class="">Earn More</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="service-listing-img/sahaj-bazar.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Sahaj
+                            Bazaar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

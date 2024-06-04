@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet"> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="./home.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/css/bootstrap-datetimepicker-standalone.css"
+        integrity="sha512-wT6IDHpm/cyeR3ASxyJSkBHYt9oAvmL7iqbDNcAScLrFQ9yvmDYGPZm01skZ5+n23oKrJFoYgNrlSqLaoHQG9w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        label {
+            font-weight: 500;
+        }
+
+        .form-select {
+            font-size: 14px;
+        }
+
+        .expand {
+            width: 14px;
+
+        }
+
+        .panel-default {
+            border-color: rgb(162, 241, 162);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar section start -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light p-0" style="height:45px;">
+
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav" style="justify-content: right;">
+            <ul class="navbar-nav" style="float: right;">
+                <li class="nav-item">
+                    <a class="nav-link" href="Homeben.html">হোম</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./CenterRegistration.html">কেন্দ্র</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="" id="languageDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-haspopup="" aria-expanded="false">
+                        English
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                        <a class="dropdown-item" href="Registration.html">English</a>
+                        <a class="dropdown-item" href="RegistrationBen.html">বাংলা</a>
+                    </div>
+                </li>
+                <li>
+                    <a class="navbar-brand" href="" style="padding: 0;">
+                        <img src="./img/my-gov.png" alt="" style="height:58px;">
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <!-- Navbar section end -->
+
+    <Section>
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="mt-5 text-success" style="text-align: center; font-size: 22px !important;">উদ্যোক্তা নিবন্ধন
+                    ফরম
+                </h2>
+                <p class="text-center mt-3 text-success">ডিজিটাল সেন্টারের সকল উদ্যোক্তাকে এই ফরমটি সঠিক তথ্য দিয়ে পূরণ
+                    করে অনুমোদনের জন্য দাখিল করতে হবে।
+                </p>
+
+                <div>
+                    <div class="m-auto my-3 py-4" style="border: 1px solid rgb(138, 250, 138);width: 90vw;">
+                        <div style="border-bottom: 1px solid rgb(229, 224, 224);">
+                            <h4 class="text-success ms-4">ডিজিটাল সেন্টার সম্পর্কিত তথ্য
+                            </h4>
+                        </div>
+                        <div class="row g-3 mt-2 justify-content-center">
+                            <div class="col-auto">
+                                <div><label for="field1">সেন্টারের ধরণ</label></div>
+                                <div class="form-group">
+                                    <select class="form-select" id="#"
+                                        style="width:31vw;border-radius: 5px;height:33px;border: 1px solid green">
+                                        <option value="select">নির্বাচন করুন</option>
+                                        <option value="select">ইউনিয়ন ডিজিটাল সেন্টার</option>
+                                        <option value="mr">নগর ডিজিটাল সেন্টার</option>
+                                        <option value="mr">গ্রাম ডিজিটাল সেন্টার</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-auto">
+                                <div><label for="field1">বিভাগ</label></div>
+                                <div class="form-group">
+                                    <select class="form-select" id="State"
+                                        style="width:31vw;border-radius: 5px;height:33px;border: 1px solid green">
+                                        <option value="select">নির্বাচন করুন</option>
+                                        <option value="">বরিশাল</option>
+                                        <option value="">ঢাকা</option>
+                                        <option value="">খুলনা</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="m-auto my-3 py-4" style="width: 90vw;">
+                        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                            <div class="panel panel-default">
+                                <div class="panel-heading d-flex" role="tab" id="headingOne"
+                                    style="justify-content: space-between;">
+                                    <h4 class="panel-title text-success"> <a data-toggle="collapse"
+                                            data-parent="#accordion" href="#collapseOne" aria-expanded="false"
+                                            aria-controls="collapseOne">
+                                            উদ্যোক্তার তথ্য </a> </h4>
+                                    <a class="expandArrow" data-toggle="collapse" href="#collapseOne"><img
+                                            src="img/portlet-collapse-icon.png" alt=""></a>
+                                </div>
+                                <div id="collapseOne" class="panel-collapse collapse" role="tabpanel"
+                                    aria-labelledby="headingOne">
+                                    <div class="panel-body">
+                                        <div class="col-md-6">
+                                            <div class="col-auto">
+                                                <div><label for="field1">নাম (বাংলা)<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">পিতার নাম<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">ই-মেইল<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">লিঙ্গ<span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="form-group">
+                                                    <select class="form-select" id="State">
+                                                        <option value="select">নির্বাচন করুন</option>
+                                                        <option value="">পুরুষ</option>
+                                                        <option value="">মহিলা</option>
+                                                        <option value="">অন্যান্য</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-auto my-1">
+                                                <div><label for="date">জন্ম তারিখ:</label>
+                                                    <input type="date" id="date" name="date" style="width: 99%;
+                                                    height: 33px;
+                                                    border: 1px solid #cdc7c7;
+                                                    border-radius: 5px;"></div>
+                                                
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">ব্যাংকের নাম<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">ব্যাংক একাউন্ট নং<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-auto">
+                                                <div><label for="field1">ব্যাংক একাউন্টের নাম<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">ফেসবুক প্রোফাইলের লিংক<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1" class="form-label">জনপ্রতিনিধি সহিত
+                                                    চুক্তিপত্র(১)
+                                                    representative(1)<span class="text-danger">*</span></label>
+                                                <input type="file">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1" class="form-label">চুক্তিপত্র(২)<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="file">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-auto">
+                                                <div><label for="field1">নাম (ইংরেজি)<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">মাতার নাম<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">মোবাইল নম্বর<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">জাতীয় পরিচয় পত্র/ জন্ম নিবন্ধন নং<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">ঠিকানা<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">সেন্টারের ঠিকানা<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">একসেবা ফেসবুক গ্রূপের সদস্য <span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <select class="form-select" id="State">
+                                                        <option value="select">নির্বাচন করুন</option>
+                                                        <option value="">হ্যাঁ</option>
+                                                        <option value="">না</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <div><label for="field1">ব্লগের সদস্য<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <select class="form-select" id="State">
+                                                        <option value="select">নির্বাচন করুন</option>
+                                                        <option value="">হ্যাঁ</option>
+                                                        <option value="">না</option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1" class="form-label">উদ্যোক্তার ছবি<span
+                                                        class="text-danger">*</span></label>
+                                                <input type="file">
+                                            </div>
+                                            <span style="    color: red; font-weight: bold;">
+                                                <font style="vertical-align: inherit;">
+                                                    <font style="vertical-align: inherit;">ডিজিটাল সেন্টারের ব্যানার
+                                                        সম্বলিত নিজের ছবি আপলোড করুন</font>
+                                                </font>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-auto my-3 py-4" style="width: 90vw;">
+                        <div class="panel-group" id="accordion1" role="tablist" aria-multiselectable="true">
+                            <div class="panel panel-default">
+                                <div class="panel-heading d-flex" role="tab" id="headingOne1"
+                                    style="justify-content: space-between;">
+                                    <h4 class="panel-title text-success"> <a data-toggle="collapse"
+                                            data-parent="#accordion1" href="#collapseOne1" aria-expanded="false"
+                                            aria-controls="collapseOne1">
+                                            উদ্যোক্তার শিক্ষাগত যোগ্যতা</a> </h4>
+                                    <a class="expandArrow" data-toggle="collapse" href="#collapseOne1"><img
+                                            src="img/portlet-collapse-icon.png" alt=""></a>
+                                </div>
+                                <div id="collapseOne1" class="panel-collapse collapse" role="tabpanel"
+                                    aria-labelledby="headingOne">
+                                    <div class="panel-body">
+                                        <div class="col-md-6">
+                                            <div><label for="field1">সর্বশেষ শিক্ষাগত যোগ্যতা <span
+                                                        class="text-danger">*</span></label></div>
+                                            <div class="form-group">
+                                                <select class="form-select" id="State">
+                                                    <option value="select">নির্বাচন করুন</option>
+                                                    <option value="">মাধ্যমিক</option>
+                                                    <option value="">উচ্চ মাধ্যমিক</option>
+                                                    <option value="">ডিপ্লোমা</option>
+                                                    <option value="">স্নাতক</option>
+                                                    <option value="">অন্যান্য</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div><label for="field1">পাশের সন <span class="text-danger">*</span></label>
+                                            </div>
+                                            <div class="form-group">
+                                                <select class="form-select" id="State">
+                                                    <option value="select">নির্বাচন করুন</option>
+                                                    <option value="">বিকল্প 1</option>
+                                                    <option value="">বিকল্প 2</option>
+                                                    <option value="">বিকল্প 3</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-auto my-3 py-4" style="width: 90vw;">
+                        <div class="panel-group" id="accordion2" role="tablist" aria-multiselectable="true">
+                            <div class="panel panel-default">
+                                <div class="panel-heading d-flex" role="tab" id="headingOne2"
+                                    style="justify-content: space-between;">
+                                    <h4 class="panel-title text-success"> <a data-toggle="collapse"
+                                            data-parent="#accordion2" href="#collapseOne2" aria-expanded="false"
+                                            aria-controls="collapseOne2">
+                                            উদ্যোক্তার প্রশিক্ষণ সংক্রান্ত তথ্য</a> </h4>
+                                    <a class="expandArrow" data-toggle="collapse" href="#collapseOne2"><img
+                                            src="img/portlet-collapse-icon.png" alt=""></a>
+                                </div>
+                                <div id="collapseOne2" class="panel-collapse collapse" role="tabpanel"
+                                    aria-labelledby="headingOne">
+                                    <div class="panel-body">
+                                        <div class="col-md-3">
+                                            <div><label for="field1">
+                                                    কোর্সের নাম<span class="text-danger">*</span></label></div>
+                                            <div class="form-group">
+                                                <select class="form-select" id="State">
+                                                    <option value="নির্বাচন করুন">নির্বাচন করুন</option>
+                                                    <option value="">মাইক্রোসফট ওয়ার্ড</option>
+                                                    <option value="">এক্সেল</option>
+                                                    <option value="">পাওয়ারপয়েন্ট</option>
+                                                    <option value="">ওয়েব ডেভেলপমেন্ট</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div><label for="field1">প্রতিষ্ঠানের নাম<span
+                                                        class="text-danger">*</span></label></div>
+                                            <div class="form-group">
+                                                <div class="input-group asterisk-md">
+                                                    <input type="text" id="SMName" class="form-control"
+                                                        aria-describedby="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div><label for="field1">সময়কাল<span class="text-danger">*</span></label>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="input-group asterisk-md">
+                                                    <input type="text" id="SMName" class="form-control"
+                                                        aria-describedby="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 px-5">
+                                            <div><label for="field1">মুছুন</label>
+                                                <div class="form-group">
+                                                    <span
+                                                        class="btn btn-sm btn-circle btn-danger remove_training">X</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="m-auto my-3 py-4" style="width: 90vw;">
+                            <div class="panel-group" id="accordion3" role="tablist" aria-multiselectable="true">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading d-flex" role="tab" id="headingOne3"
+                                        style="justify-content: space-between;">
+                                        <h4 class="panel-title text-success"> <a data-toggle="collapse"
+                                                data-parent="#accordion3" href="#collapseOne3" aria-expanded="false"
+                                                aria-controls="collapseOne3">
+                                                বিনিয়োগ সম্পর্কিত তথ্য</a> </h4>
+                                        <a class="expandArrow" data-toggle="collapse" href="#collapseOne3"><img
+                                                src="img/portlet-collapse-icon.png" alt=""></a>
+                                    </div>
+                                    <div id="collapseOne3" class="panel-collapse collapse" role="tabpanel"
+                                        aria-labelledby="headingOne">
+                                        <div class="panel-body">
+
+                                            <div class="col-md-4">
+                                                <div><label for="field1">খাত <span class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="" placeholder="বিনিয়োগ খাত">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div><label for="field1">টাকার পরিমাণ<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="" placeholder="বিনিয়োগকৃত মোট পরিমাণ">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div><label for="field1">ঋণের পরিমাণ<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby=""
+                                                            placeholder="বিনিয়োগকৃত টাকায় ঋণের পরিমাণ">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="m-auto my-3 py-4" style="width: 90vw;">
+                            <div class="panel-group" id="accordion4" role="tablist" aria-multiselectable="true">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading d-flex" role="tab" id="headingOne4"
+                                        style="justify-content: space-between;">
+                                        <h4 class="panel-title text-success"> <a data-toggle="collapse"
+                                                data-parent="#accordion4" href="#collapseOne4" aria-expanded="false"
+                                                aria-controls="collapseOne4">
+                                                উপকরণ সম্পর্কিত তথ্য</a> </h4>
+                                        <a class="expandArrow" data-toggle="collapse" href="#collapseOne4"><img
+                                                src="img/portlet-collapse-icon.png" alt=""></a>
+                                    </div>
+                                    <div id="collapseOne4" class="panel-collapse collapse" role="tabpanel"
+                                        aria-labelledby="headingOne">
+                                        <div class="panel-body">
+
+                                            <div class="col-md-4">
+                                                <div><label for="field1">
+                                                        নাম<span class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <select class="form-select" id="State">
+                                                        <option value="select">নির্বাচন করুন</option>
+                                                        <option value="">ল্যাপটপ</option>
+                                                        <option value="">মোবাইল ফোন</option>
+                                                        <option value="">ওয়েব ক্যামেরা</option>
+                                                        <option value="">ফ্যাক্স</option>
+                                                        <option value="">অন্যান্য</option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div><label for="field1">
+                                                        অবস্থা<span class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <select class="form-select" id="State">
+                                                        <option value="select">নির্বাচন করুন</option>
+                                                        <option value="">আমরা হব</option>
+                                                        <option value="">অনুষদ</option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div><label for="field1">বিস্তারিত<span
+                                                            class="text-danger">*</span></label>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div><label for="field1">সংখ্যা<span
+                                                            class="text-danger">*</span></label></div>
+                                                <div class="form-group">
+                                                    <div class="input-group asterisk-md">
+                                                        <input type="text" id="SMName" class="form-control"
+                                                            aria-describedby="">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="m-auto my-3 py-4" style="width: 90vw;">
+                            <div class="panel-group" id="accordion4" role="tablist" aria-multiselectable="true">
+                                <div class="panel panel-default">
+
+                                    <div class="text-center py-4">
+                                        <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
+                                        <label for="vehicle1">আমি সকল <a style="color:red" href="#">শর্তাবলীতে</a>
+                                            সম্মতি প্রকাশ করলাম </label>
+                                        <button class="btn btn-success mx-5">আবেদন করুন</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </Section>
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row py-3">
+                <div class="col-md-4">
+                    <h4>আমাদের সম্পর্কে</h4>
+                    <p>বাংলাদেশ একটি সামগ্রিক অর্থনীতির মধ্য দিয়ে চলছে
+                        সামাজিক অন্তর্ভুক্তি মডেল যা অর্থনৈতিক ক্ষমতায়নের অর্জন নিশ্চিত করে,</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>দ্রুত লিঙ্ক</h4>
+                    <ul class="list-unstyled quickLinks">
+                        <li><a href="Home.html">হোম</a></li>
+                        <li><a href="./CenterRegistration.html">কেন্দ্র নিবন্ধন</a></li>
+                        <li><a href="./Registration.html">উদ্যোক্তা নিবন্ধন</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4>যোগাযোগ করুন</h4>
+                    <p>123 বাংলাদেশ স্ট্রিট<br> বাংলাদেশ, NY 12345<br> ফোন: (123) 456-7890<br> ইমেইল:
+                        info@Bangladeshwebsite.com</p>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center">
+                    <p>&copy; 2024 বাংলাদেশ ওয়েবসাইট। সমস্ত অধিকার সংরক্ষিত.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+    <!-- Scripts -->
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+
+    <script>
+        $(function () {
+            $('#datetimepicker1').datetimepicker();
+        });
+
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,384 @@
+.service-intro {
+    background-image: url("../img2/Hero.png");
+    width: 100%;
+    margin: auto;
+    padding: 50px 0;
+}
+
+.service-intro .caption {
+    display: block;
+    margin: auto;
+    padding-left: 90px;
+}
+
+.service-intro img {
+    background: transparent;
+    display: block;
+    margin: auto;
+    width: 450px;
+    height: 400px;
+
+}
+
+.service-intro #arrow {
+    position: fixed;
+    width: 70px;
+    height: 65px;
+    left: 1220px;
+    top: 460px;
+}
+
+.sidebar {
+    display: none;
+}
+
+.importance .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 80px;
+    background-image: url("../img2/Vector\ 1.png");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.importance .content .image img {
+    width: 400px;
+    height: 300px;
+}
+
+.importance .content .points {
+    width: 500px;
+}
+
+.importance .content .points img {
+    width: 18px;
+    height: 18px;
+}
+
+.benefits {
+    background-color: rgb(23, 23, 45);
+    color: white;
+    width: 100%;
+}
+
+.benefits .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 60px;
+    background-image: url("../img2/png-image4.png");
+    background-repeat: no-repeat;
+    background-position: right top;
+
+}
+
+.benefits .content .image img {
+    width: 350px;
+    height: 300px;
+}
+
+.benefits .content .points img {
+    width: 18px;
+    height: 18px;
+}
+
+.benefits .content .points {
+    width: 500px;
+}
+
+/* eligibity and documents css start */
+
+.who-can {
+    background-image: url("../img2/Frame 626044.png");
+    display: block;
+    margin: auto;
+    font-size: 14px;
+    padding: 80px 110px;
+
+}
+
+.who-can-points img {
+    width: 18px;
+    height: 18px;
+}
+
+.document {
+    background-image: url("../img2/Frame\ 626038.png");
+    display: block;
+    margin: auto;
+    padding: 80px 110px;
+    font-size: 15px;
+
+}
+
+/* eligibity and documents css end */
+
+.process {
+    background-image: url("../img2/DNA\ text.png");
+}
+
+.process-card-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.process-card-container .card {
+    background: url("../img2/png-image.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-color: rgb(23, 23, 45);
+    color: white;
+}
+
+.process-card-container .card img {
+    width: 25px;
+    margin: 10px;
+
+}
+
+.process #vector1 {
+    position: absolute;
+    width: 100px;
+    margin-left: 450px;
+}
+
+.process #vector2 {
+    position: absolute;
+    width: 100px;
+    margin-left: 750px;
+}
+
+.process #vector3 {
+    position: absolute;
+    width: 100px;
+    margin-left: 600px;
+    margin-top: 250px;
+}
+
+.plan-card-container {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan-card-container .card {
+    background: url("../img2/png-image2.png");
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-color: rgb(247, 242, 242);
+    color: black;
+    width: 250px;
+    padding: 50px 0;
+}
+
+.plan-card-container .card:hover {
+    background: rgb(38, 38, 57);
+    color: white;
+    transition: all ease 0.5s;
+    border: none;
+}
+
+/* FAQ section start */
+
+.faq-section .heading {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.faq-section figure:hover {
+    color: gold;
+}
+
+.faq-section img {
+    border-radius: 5px;
+}
+
+.faq-section img:hover {
+    background: gold;
+}
+
+.faq-section .blockquote {
+    display: flex;
+    gap: 30vw;
+    justify-items: end;
+}
+
+.faq-section .blockquote i {
+    margin-left: auto;
+    width: 5vw;
+}
+
+.faq-section .blockquote img {
+    width: 2vw;
+}
+
+.faq-section figcaption {
+    display: none;
+}
+
+.faq-section ul p {
+    width: 60vw;
+}
+
+/* FAQ section end */
+
+/* sm-pm-spm card css start */
+
+.mitr-card {
+    width: 90%;
+    margin: auto;
+    border-radius: 10px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.sm-card {
+    background-color: rgb(243, 241, 241);
+    height: 405px;
+}
+
+#sm {
+    background-image: url("../img2/Myproject542.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+#pm {
+    background-image: url("../img2/Myproject551.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+#spm {
+    background-image: url("../img2/Myproject561.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+.sm-card:hover {
+    background: rgb(38, 38, 57);
+    color: white;
+    transition: all ease 0.5s;
+    transform: scale(1.2);
+}
+
+.mitr-card .btn-container {
+    display: flex;
+    gap: 7px;
+    flex-grow: 0;
+    z-index: 3;
+
+}
+
+.mitr-card .sm-card .card-text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* sm-pm-spm card css end */
+.ready {
+    background-image: url("../img2/Rectangle\ 14.png");
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 100px 0;
+}
+
+/* mobile screen size */
+@media screen and (min-width: 280px) and (max-width: 550px) {
+    .service-intro #arrow {
+        display: none;
+    }
+
+    .points {
+        width: 60%;
+    }
+
+    .service-intro .caption {
+        display: block;
+        margin: auto;
+        padding: 0 10px;
+    }
+
+    .sidebar {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(23, 23, 45);
+        padding: 10px 2px;
+    }
+
+    .sidebar .icon-container {
+        display: flex;
+        flex-direction: row;
+        gap: 45px;
+
+    }
+
+    .importance .content .points {
+        width: 350px;
+    }
+
+    .benefits .content .points {
+        width: 350px;
+    }
+
+    .faq-section .arrow img {
+        width: 20px;
+    }
+
+    .faq-section ul p {
+        width: 50vw;
+    }
+
+    #vector1,
+    #vector2,
+    #vector3 {
+        display: none;
+    }
+
+    /* eligibity and documents css start */
+
+    .who-can {
+        font-size: 14px;
+        padding: 80px 50px;
+
+    }
+
+    .document {
+        padding: 80px 50px;
+        font-size: 15px;
+    }
+
+    #details {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    /* eligibity and documents css end */
+}
+
+/* ipad,tablet screensize */
+@media screen and (min-width: 600px) and (max-width: 900px) {
+    .service-intro #arrow {
+        display: none;
+    }
+
+    #vector1,
+    #vector2,
+    #vector3 {
+        display: none;
+    }
+}

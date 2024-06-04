@@ -1,0 +1,568 @@
+/* welcome css start */
+.welcome {
+    background-image: url("../img2/background-intro.png");
+}
+
+.welcome .caption {
+    display: block;
+    margin: auto;
+}
+
+.welcome .caption #learn-more {
+    display: none;
+}
+
+.welcome .train {
+    width: 50%;
+}
+
+.welcome img {
+    width: 500px;
+    height: 400px;
+    margin-left: 50px;
+}
+.welcome #arrow {
+    position: fixed;
+    width: 70px;
+    height: 65px;
+    left: 1170px;
+    top: 400px;
+}
+/* welcome css end */
+.sidebar {
+    display: none;
+}
+
+/* step css start */
+
+.step-points {
+    width: 85%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-image: url("../img2/background-line.png");
+    background-repeat: no-repeat;
+}
+
+.card {
+    background-color: rgb(247, 243, 243);
+    border: none;
+}
+
+.card p {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card p span {
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.card p span:hover {
+    background-color: gold;
+}
+
+.step-icons {
+    display: flex;
+    gap: 100px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.step-icons .logos p {
+    font-size: 13px;
+    width: 150px;
+    margin-top: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.step-icons img {
+    width: 100px;
+}
+
+.bus-icons .logos img{
+    width: 65px;
+}
+.bus-icons{
+    display: flex;
+    gap: 90px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 70%;
+    margin: auto;
+}
+.bus-icons .logos p {
+    font-size: 13px;
+    width: 150px;
+    margin-top: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+.bus-icons .logos{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+/* step css end */
+
+/* do-not-worry and document-details css start */
+
+.donot-worry {
+    width: 70%;
+    display: block;
+    margin: auto;
+}
+
+.donot-worry .image img {
+    width: 400px;
+
+}
+.donot-worry .points{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donot-worry .points img {
+    width: 18px;
+    height: 18px;
+}
+
+.donot-worry .points .bus-icon{
+    width: 38px;
+    height: 38px;
+}
+
+#details-point {
+    padding: 40px 25px;
+}
+#women{
+    width: 280px;
+    height: 380px;
+}
+
+
+/* do-not-worry css end */
+
+/* benefits css start */
+
+.who-can {
+    background-image: url("../img2/background-yellow.png");
+    display: block;
+    margin: auto;
+    font-size: 14px;
+    padding: 80px 110px;
+
+}
+
+.who-can-points img {
+    width: 18px;
+    height: 18px;
+}
+
+.benefits {
+    background-image: url("../img2/background-dotted.png");
+    display: block;
+    margin: auto;
+    padding: 80px 110px;
+    font-size: 15px;
+
+}
+
+/* benefits css end */
+
+/* why-register css start */
+.tips{
+    background-color: rgb(29, 29, 53);
+    background-image: url("../img2/background-dotted-4.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    color: white;
+}
+.why-register {
+    background-color: rgb(29, 29, 53);
+    background-image: url("../img2/background-dotted-4.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    color: white;
+    padding: 70px;
+    display: block;
+    margin: auto;
+}
+
+.why-register img {
+    width: 18px;
+    height: 18px;
+}
+
+/* why-register css end */
+
+/* process css start */
+.process {
+    background-image: url("../img2/background-dna.png");
+}
+
+.process-card-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.process-card-container .card {
+    background: url("../img2/background-dotted-2.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-color: rgb(23, 23, 45);
+    color: white;
+    height: 180px;
+}
+
+.process-card-container .card img {
+    width: 25px;
+    margin: 10px;
+
+}
+
+.process #vector1 {
+    position: absolute;
+    width: 100px;
+    margin-left: 300px;
+}
+
+.process #vector2 {
+    position: absolute;
+    width: 100px;
+    margin-left: 900px;
+}
+
+.process #vector3 {
+    position: absolute;
+    width: 100px;
+    margin-left: 600px;
+    margin-top: 230px;
+}
+
+/* process css end */
+
+/* FAQ section start */
+
+.faq-section .heading {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.faq-section figure:hover {
+    color: gold;
+}
+
+.faq-section img {
+    border-radius: 5px;
+}
+
+.faq-section img:hover {
+    background: gold;
+}
+
+.faq-section .blockquote {
+    display: flex;
+    gap: 30vw;
+    justify-items: end;
+}
+
+.faq-section .blockquote i {
+    margin-left: auto;
+    width: 5vw;
+}
+
+.faq-section .blockquote img {
+    width: 2vw;
+}
+
+.faq-section figcaption {
+    display: none;
+}
+.faq-section ul p{
+    width: 60vw;
+}
+
+/* FAQ section end */
+
+/* plan section css start */
+.plan-card-container {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan-card-container .card {
+    background: url("../img2/background-dotted-3.png");
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-color: rgb(247, 242, 242);
+    color: black;
+    width: 250px;
+    padding: 50px 0;
+}
+.plan-card-container .card:hover {
+    background: rgb(38, 38, 57);
+    color: white;
+    transition: all ease 0.5s;
+    border: none;
+}
+/* plan section css end */
+
+/* sm-pm-spm card css start */
+
+.mitr-card {
+    width: 90%;
+    margin: auto;
+    border-radius: 10px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.sm-card {
+    background-color: rgb(243, 241, 241);
+    height: 405px;
+}
+
+#sm {
+    background-image: url("../img2/sm-card-image.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+#pm {
+    background-image: url("../img2/pm-card-image.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+#spm {
+    background-image: url("../img2/spm-card-image.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+.sm-card:hover {
+    background: rgb(38, 38, 57);
+    color: white;
+    transition: all ease 0.5s;
+    transform: scale(1.2);
+}
+
+.mitr-card .btn-container {
+    display: flex;
+    gap: 7px;
+    flex-grow: 0;
+    z-index: 3;
+
+}
+
+.mitr-card .sm-card .card-text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* sm-pm-spm card css end */
+.ready {
+    background-image: url("../img2/background-calling.png");
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 100px 0;
+}
+
+/* mobile css */
+
+@media screen and (min-width: 280px) and (max-width: 550px) {
+    .welcome {
+        height: auto;
+    }
+    .welcome #arrow {
+        display: none;
+    }
+    .welcome img {
+        width: 300px;
+        height: 250px;
+        margin-left: 35px;
+        margin-top: 20px;
+    }
+
+    .welcome .caption {
+        padding: 15px 20px;
+    }
+
+    .welcome .caption p {
+        display: none;
+    }
+
+    .welcome .caption .btn-grp {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .welcome .caption #learn-more {
+        display: flex;
+        border: 1px solid black;
+    }
+
+    .sidebar {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(23, 23, 45);
+        padding: 10px 2px;
+    }
+
+    .sidebar .icon-container {
+        display: flex;
+        flex-direction: row;
+        gap: 45px;
+
+    }
+
+    .step-points {
+        display: none;
+    }
+
+    /* 3 easy step css start */
+
+    .step-icons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    
+
+    .step-icons .logos {
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .step-icons .logos img {
+        width: 60px;
+    }
+
+    .bus-icons{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bus-icons .logos{
+        display: flex;
+        flex-direction: row;
+        gap: 15px;
+    }
+    .bus-icons .logos img {
+        width: 60px;
+    }
+
+
+    /* 3 easy step css end */
+
+    /* do-not-worry and document-details css start */
+
+    .donot-worry {
+        width: 85%;
+        display: block;
+        margin: auto;
+    }
+
+    .donot-worry .points {
+        padding: 40px 30px;
+    }
+
+    /* do-not-worry and document-details css end */
+
+    /* benefits css start */
+
+    .who-can {
+        font-size: 14px;
+        padding: 80px 50px;
+
+    }
+
+    .benefits {
+        padding: 80px 50px;
+        font-size: 15px;
+    }
+
+    #details {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    /* benefits css end */
+
+    /* why-register css start */
+    .why-register {
+        padding: 50px;
+        
+    }
+
+    .why-register img {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* why-register css end */
+    .faq-section .arrow img{
+        width: 20px;
+    }
+    .faq-section ul p{
+        width: 50vw;
+    }
+    .plan-card-container .card {
+        background-color: rgb(38, 38, 57);
+        color: white;
+    }
+    
+    #vector1,
+    #vector2,
+    #vector3 {
+        display: none;
+    }
+
+}
+/* ipad,tablet screensize */
+@media screen and (min-width: 600px) and (max-width: 900px){
+    #arrow {
+        display: none;
+    }
+    .welcome img {
+        width: 280px;
+        height: 200px;
+    }
+    #vector1,
+    #vector2,
+    #vector3 {
+        display: none;
+    }
+}

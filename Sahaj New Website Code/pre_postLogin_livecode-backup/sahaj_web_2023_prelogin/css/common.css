@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.heading {
+    font-family: 'Montserrat', sans-serif;
+}
+.main{
+    margin-top: 65px;
+    width: 98%;
+}
+/* navbar css start*/
+
+.navbar {
+    padding-top: 0;
+    margin-top: 0;
+    padding-bottom: 0;
+}
+
+.navbar .btn-warning {
+    display: none;
+}
+
+.container-fluid {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.navbar-brand {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.navbar-brand img {
+    width: 120px;
+    height: 65px;
+}
+
+.navbar-collapse {
+    justify-content: right;
+    padding-right: 30px;
+}
+
+.navbar-expand-sm .navbar-nav {
+    gap: 20px;
+    padding-right: 20px;
+}
+
+.navbar-expand-sm .navbar-collapse .navbar-nav a {
+    color: black;
+}
+
+.nav-item:hover {
+    border-bottom: 2px solid rgb(255, 94, 0);
+    font-weight: bold;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    animation: growDown 300ms ease-out;
+}
+
+@keyframes growDown {
+    0% {
+        transform: scaleY(0)
+    }
+
+    80% {
+        transform: scaleY(1.1)
+    }
+
+    100% {
+        transform: scaleY(1)
+    }
+}
+
+.login {
+    background: rgb(1, 10, 59);
+    text-align: center;
+}
+
+/* css for mobile navbar */
+@media screen and (min-width: 280px) and (max-width: 600px){
+    .navbar .btn-warning{
+        display: block;
+        margin-left: 5px;
+    }
+    .navbar .navbar-nav{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 0;
+    }
+    .navbar .navbar-nav .login{
+        width: 100px;
+        display: block;
+        margin: auto;
+
+    }
+}
+
+/* css for ipad/tablet navbar */
+@media screen and (min-width: 601px) and (max-width: 800px){
+    .navbar .btn-warning{
+        display: block;
+        margin-left: 30px;
+    }
+    .navbar .navbar-nav{
+        padding-left: 10px;
+    }
+    .navbar .navbar-nav .login{
+        width: 100px;
+        display: block;
+        margin: auto;
+
+    }
+}
+
+/* navbar css end */
+
+
+/* footer section start */
+footer{
+    width: 100%;
+}
+footer .img-logo img {
+    width: 120px;
+    height: 60px;
+}
+
+footer .web-link {
+    display: flex;
+    gap: 10px;
+}
+
+footer .website {
+    text-decoration: none;
+    color: black;
+}
+
+footer .social-media img{
+    width: 40px;
+}
+footer .mob-list{
+    display: none;
+}
+
+footer .list-group-item {
+    border-bottom: none;
+}
+
+footer .list-group-item a {
+    text-decoration: none;
+    color: black;
+}
+
+footer .list-group-item {
+    border: none;
+}
+
+footer .copyright {
+    font-size: 12px;
+
+}
+
+footer .copyright a {
+    text-decoration: none;
+    color: black;
+}
+
+/* footer section end */
+
+/* css for mobile footer */
+@media screen and (min-width: 280px) and (max-width: 600px){
+    footer .img-logo{
+        display: flex;
+        justify-content: flex-start;
+    }
+    footer .paragraph{
+        text-align: justify;
+    }
+    footer .social-media{
+        display: flex;
+        gap: 10px;
+        justify-content: flex-start;
+    }
+    footer .social-media img{
+        width: 45px;
+    }
+    footer .desk-list{
+        display: none;
+    }
+    footer .mob-list{
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        flex-direction: row;
+    }
+    footer .play-button{
+        display: none;
+    }
+}

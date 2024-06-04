@@ -1,0 +1,76 @@
+.service-intro {
+    background-image: url("../img2/background-intro.png");
+    width: 100%;
+    margin: auto;
+    padding: 50px 0;
+}
+.sort{
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    border-bottom: 1px solid rgb(165, 163, 163);
+}
+ .card{
+    border: none;
+    border-bottom: 1px solid rgb(204, 201, 201);
+}
+.news1 .card .card-text{
+    font-size: 14px;
+}
+.news1 .card h5{
+    font-size: 18px;
+}
+.news1 .card span{
+    display: flex;
+    gap: 300px;
+    font-size: 12px;
+}
+
+.news2 .row span{
+    display: flex;
+    gap: 50px;
+    font-size: 9px;
+}
+.news2 .row .card-title{
+    font-size: 11px;
+    font-weight: bold;
+}
+.news2 .row .card-text{
+    font-size: 12px;
+    
+}
+.news2 .row{
+    border-bottom: 1px solid rgb(204, 201, 201);
+}
+
+/* mobile screen size */
+@media screen and (min-width: 280px) and (max-width: 550px) {
+    .news2{
+        display: none;
+    }
+    .news1 .card span{
+        display: flex;
+        gap: 100px;
+        font-size: 12px;
+    }
+}
+
+/* ipad/tablet */
+@media screen and (min-width: 700px) and (max-width: 900px) {
+    .news1 .card span{
+        display: flex;
+        gap: 100px;
+        font-size: 12px;
+    }
+    .news2 .row span{
+        font-size: 6px;
+    }
+    .news2 .row .card-title{
+        font-size: 7px;
+        font-weight: bold;
+    }
+    .news2 .row .card-text{
+        font-size: 5px;
+        
+    }
+}

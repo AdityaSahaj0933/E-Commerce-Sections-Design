@@ -1,0 +1,286 @@
+body {
+    background: rgb(228, 225, 225);
+}
+
+.global-font {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.profile {
+    background: url("./dashboard-img/profile-background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    height: auto;
+}
+
+.profile .upper-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+.profile .middle-section {
+    display: block;
+    margin: auto;
+    background: rgb(121, 120, 120);
+    width: 400px;
+    height: 2px;
+}
+
+.profile .lower-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+.profile .lower-section a {
+    background: white;
+    height: 40px;
+    font-size: 12px;
+    height: auto;
+}
+
+.sahaj-bazar {
+    background: url("./dashboard-img/sahaj-bazaar-banner.png");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.income-calculator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 8px;
+}
+
+/* service-listing css start */
+.service-listing {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+
+.service-listing .card-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    width: auto;
+}
+
+.service-listing .iconcard {
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    width: 100px;
+    height: 100px;
+}
+
+.service-listing .iconcard:hover {
+    border: 1px solid gold;
+    cursor: pointer;
+}
+
+.service-listing .iconcard img {
+    width: 30px;
+    height: 30px;
+    margin-top: 16px;
+}
+
+.service-listing .iconcard .card-title {
+    font-size: 11px;
+    font-weight: 500;
+    width: 100px;
+    text-align: center;
+}
+
+/* service-listing css end */
+
+/* transaction css start */
+.transaction {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+
+.transaction .heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.transaction .btn-group .dropdown-toggle {
+    background: rgb(243, 237, 237);
+}
+
+.transaction .btn-group .dropdown-menu {
+    min-width: 0;
+    font-size: 12px;
+    background-color: rgb(247, 236, 206);
+}
+
+.transaction .transcation-table thead {
+    font-size: 12px;
+}
+
+.transaction .transcation-table tbody {
+    border-top: 0.2px solid grey;
+}
+
+.transaction .transcation-table tbody td {
+    font-size: 12px;
+}
+
+/* transaction css end */
+
+/* notification section start */
+.notification {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+
+.notification .heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.notification .heading a {
+    font-size: 12px;
+}
+
+.notification .updates {
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    height: 35vh;
+}
+
+.notification .updates li {
+    font-size: 12px;
+}
+
+/* width */
+::-webkit-scrollbar {
+    width: 3px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #302f2f;
+}
+
+/* notification section end */
+
+/* report css start */
+.report {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+
+.report .heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.report .btn-group .dropdown-toggle {
+    background: rgb(243, 237, 237);
+}
+
+.report .btn-group .dropdown-menu {
+    min-width: 0;
+    font-size: 12px;
+    background-color: rgb(247, 236, 206);
+}
+
+.report .report-images {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 60px;
+}
+
+.report .report-images .report-list {
+    font-size: 12px;
+    text-shadow: 2px 2px 3px rgb(150, 148, 148);
+}
+
+.report .report-images .report-list ul li {
+    padding: 2px 0;
+}
+
+/* report css end */
+
+/* benefits css start */
+.benefits {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    height: 41%;
+}
+
+.benefits .heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.benefits .btn-group .dropdown-toggle {
+    background: rgb(243, 237, 237);
+}
+
+.benefits .btn-group .dropdown-menu {
+    min-width: 0;
+    font-size: 12px;
+    background-color: rgb(247, 236, 206);
+}
+
+.benefits .benefit-list .indicator {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.benefits .benefit-list .indicator img {
+    width: 25vw;
+    height: 5px;
+}
+
+.benefits .benefit-list .indicator p {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.benefits .benefit-list .list-heading {
+    width: 65%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    font-size: 12px;
+    justify-content: space-between;
+}
+
+.benefits .benefit-list .list-heading p {
+    font-weight: 600;
+}
+
+.indicator-list {
+    height: 8vh;
+}
+
+/* benefits css end */

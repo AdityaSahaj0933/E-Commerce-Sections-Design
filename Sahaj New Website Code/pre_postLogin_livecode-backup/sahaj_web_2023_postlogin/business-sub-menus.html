@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <style>
+        .main {
+            width: 60%;
+        }
+
+        .card-container {
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .iconcard {
+            justify-content: center;
+            align-items: center;
+            padding-top: 20px;
+            width: 160px;
+            height: 120px;
+        }
+
+        .iconcard:hover {
+            border: 1px solid gold;
+            cursor: pointer;
+        }
+
+        .iconcard img {
+            width: 30px;
+            height: 30px;
+            margin-top: 5px;
+        }
+
+        .iconcard .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .iconcard .card-title {
+            font-size: 12px;
+            width: 100px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .iconcard .card-text {
+            font-size: 13px;
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <section>
+        <div class="container mt-5  p-3 shadow bg-body rounded main">
+            <h6 class="">My Business</h6>
+            <div class="card-container py-2 px-2">
+                <div class="card iconcard">
+                    <img src="business-img/My wallets.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">My Wallets</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="business-img/Ledger.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Ledger</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="business-img/reports.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Reports</p>
+                    </div>
+                </div>
+                <div class="card iconcard">
+                    <img src="business-img/duplicate-reciept.svg" alt="..." loading="lazy">
+                    <div class="card-body">
+                        <p class="card-title">Duplicate Reciept Generator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

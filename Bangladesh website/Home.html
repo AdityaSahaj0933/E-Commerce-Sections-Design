@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="./home.css">
+    
+
+
+    <!-- Custom css start  -->
+    <style>
+        .custom-card {
+            transition: transform 0.2s, background-color 0.2s;
+            height: 240px;
+        }
+
+        .custom-card:hover {
+            transform: scale(1.1);
+            background-color: #fae079;
+            /* Change the color when hovered */
+        }
+    </style>
+    <!-- Custom css End  -->
+
+</head>
+
+<body>
+
+    <!-- Navbar section start -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light p-0" style="height: 45px;">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav" style="justify-content: right;">
+            <ul class="navbar-nav" style="float: right;">
+                <li class="nav-item">
+                    <a class="nav-link" href="./Home.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./CenterRegistration.html">Center</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./Registration.html">Entrepreneur</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        English
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                        <a class="dropdown-item" href="./Home.html">English</a>
+                        <a class="dropdown-item" href="./Homeben.html">বাংলা</a>
+                    </div>
+                </li>
+                <li>
+                    <a class="navbar-brand" href="" style="padding: 0;">
+                        <img src="./img/my-gov.png" alt="">
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <!-- Navbar section end -->
+
+
+    <!-- Navbar sliding banner start  -->
+
+    <div class="sliding-banner">
+        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="./img/4.webp" class="d-block w-100" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Lorem ipsum dolor sit.</h5>
+                        <p>Some representative placeholder content for the first slide.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="./img/5.webp" class="d-block w-100" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Lorem ipsum dolor sit.</h5>
+                        <p>Some representative placeholder content for the second slide.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="./img/Untitled design.png" class="d-block w-100" alt="...">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Lorem ipsum dolor sit.</h5>
+                        <p>Some representative placeholder content for the third slide.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    <!-- Navbar sliding banner End  -->
+
+
+    <Section>
+        <div class="container icon py-3">
+            <div class="row">
+                <div class="col-sm-3 text-center">
+                    <div class="content-box"><img src="./img/entrepreneur.png" style="width: 25%">
+                        <div class="content-box-sub">
+                            <h5>16473 people</h5>
+                            <p>entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 text-center">
+                    <div class="content-box"><img src="./img/center.png" style="width: 25%">
+                        <div class="content-box-sub">
+                            <h5>8799 t</h5>
+                            <p>Digital Center</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 text-center">
+                    <div class="content-box"><img src="./img/service-taken.png" style="width: 25%;">
+                        <div class="content-box-sub">
+                            <h5>796190998 t</h5>
+                            <p>Service delivery</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3 text-center">
+                    <div class="content-box"><img src="./img/service.png" style="width: 25%;">
+                        <div class="content-box-sub">
+                            <h5>355 t</h5>
+                            <p>service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Section>
+
+    <section>
+        <div class="containerBox">
+            <div class="card">
+                <div class="serviceName">
+                    <h2>New Service</h2>
+                </div>
+                <div class="service">
+                    <ul>
+                        <li><a>Travel(Online)</a></li>
+                        <li><a>International Airline Ticketing (Air World)</a></li>
+                        <li><a>Health Care (ATN CareClues Medicare)</a></li>
+                        <li><a>Agricultural Information & Services (ACI Formulations Limited)</a></li>
+                        <li><a>Insurance Premium Collection (Life Insurance Corporation)</a></li>
+                        <li><a>E-TIN Registration (National Board of Revenue)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="serviceName">
+                    <h2>Notice/Letter</h2>
+                </div>
+                <div class="service">
+                    <ul>
+                        <li><a>'Entrepreneur Mobile Apps'</a></li>
+                        <li><a>Circular of Union Digital Centre</a></li>
+                        <li><a>Circular of Municipal Digital Center</a></li>
+                        <li><a>Nagar Digital Center circular</a></li>
+                        <li><a>Registration and regular report uploading of
+                                all entrepreneurs on 'Ekseba' platform.</a></li>
+                        <li><a>E-TIN Registration (National Board of Revenue)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <div class="serviceName">
+                    <h2>Important links</h2>
+                </div>
+                <div class="service">
+                    <ul>
+                        <li><a>Aspire to Innovate (ATU) programme</a></li>
+                        <li><a>National data transmission</a></li>
+                        <li><a>Free Reading</a></li>
+                        <li><a>MY GOV- My government</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="row">
+            <div class="col-md-6 best left" style=" background-color: #cecece;padding:30px;line-height: 9px;">
+                <h5 class="text-center">Top Earning Entrepreneur of January</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <img src="./img/entrepreneur.png" alt="Soma Akhter">
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-6">
+                        <p>Soma Akhter</p>
+                        <p>Manikarchar Union Digital Center 01</p>
+                        <p>Division: Chittagong</p>
+                        <p>District: Comilla</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="col-md-6 best left" style=" background-color: #7ed63f;padding: 30px;line-height: 9px;">
+                <h5 class="text-center">Best Service Provider Entrepreneur of the Month for January</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <img src="./img/entrepreneur.png" alt="Soma Akhter">
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-6">
+                        <p>Misbaur Rahman</p>
+                        <p>Dighalbagh Union Digital Center 01</p>
+                        <p>Division: Sylhet</p>
+                        <p>District: Habiganj</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-8" style="background-color: #68aa38;height: 5px;"></div>
+            <div class="col-md-4" style="background-color: rgb(52, 18, 83);"></div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row py-3">
+                <div class="col-md-4">
+                    <h4>About Us</h4>
+                    <p>Bangladesh runs through a holistic economic and 
+                        social inclusion model which ensures achievement of Economic Empowerment,</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <ul class="list-unstyled quickLinks">
+                        <li><a href="Home.html">Home</a></li>
+                        <li><a href="./CenterRegistration.html">Center Registartion</a></li>
+                        <li><a href="./Registration.html">Entrepreneur Regestration</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h4>Contact Us</h4>
+                    <p>123 Bangladesh Street<br> Bangladesh, NY 12345<br> Phone: (123) 456-7890<br> Email:
+                        info@Bangladeshwebsite.com</p>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center">
+                    <p>&copy; 2024 Bangladesh Website. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Scripts -->
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

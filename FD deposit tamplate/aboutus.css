@@ -1,0 +1,38 @@
+.card-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.iconcard{
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    width: 180px;
+
+}
+.iconcard img{
+    width: 30px;
+    height: 30px;
+}
+.iconcard .card-body{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.iconcard .card-title{
+    font-size: 15px;
+}
+.iconcard .card-text{
+    font-size: 13px;
+}
+.container{
+    padding-top: 50px;
+}
+
+/* privacy policy page css */
+.policy-heading{
+    background-image: url('../img2/Rectangle\ 17976.png');
+}

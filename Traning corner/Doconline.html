@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Training Corner</title>
+    <style>
+        .bordered-box {
+            border: 2px solid #ffc107;
+            padding: 5px;
+            /* background-color:#ffc107 ; */
+        }
+
+        .heading {
+            font-size: 18px;
+        }
+
+        p {
+            margin: 0;
+            padding: 0;
+            font-size: 17px;
+        }
+
+        div {
+            margin: 0;
+            padding: 0;
+            /* background-color:gold; */
+        }
+
+        /* FAQ section start */
+
+        .faq-section .heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .faq-section figure:hover {
+            color: gold;
+        }
+
+        .faq-section img {
+            border-radius: 5px;
+        }
+
+        .faq-section img:hover {
+            background: gold;
+        }
+
+        .faq-section .blockquote {
+            display: flex;
+            gap: 30vw;
+            justify-items: end;
+        }
+
+        .faq-section .blockquote i {
+            margin-left: auto;
+            width: 5vw;
+        }
+
+        .faq-section .blockquote img {
+            width: 2vw;
+        }
+
+        /* .faq-section figcaption {
+            display: none;
+        } */
+
+        .faq-section ul p {
+            width: 60vw;
+        }
+
+        .mob-faq {
+            display: none;
+        }
+
+        /* FAQ section end */
+    </style>
+</head>
+
+<body>
+    <div class="container mt-5 mb-3">
+        <section class="bordered-box">
+            <div class="px-2 my-3">
+                <h4 class="text-center">Doconline</h4>
+                <h2 class="heading">Description</h2>
+                <div class="py-4">
+                    <p class="py-2">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit
+                        amet, consectetur adipisicing elit. Nihil, saepe.</p>
+                    <p class="py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Cupiditate, id!</p>
+                    <p class="py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet
+                        consectetur adipisicing elit. Numquam, magni!</p>
+                </div>
+
+                <h4 class="mt-3">Downloads</h4>
+
+                <div class="py-4" style="display: flex;justify-content:left;gap: 65px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                </div>
+
+                <h4 class="my-2">Videos</h4>
+                <div style="display: flex;justify-content:left;gap: 50px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                </div>
+            </div>
+            <div class="faq-section my-4 py-2">
+                <h4 class="text-center">Frequently Asked Questions</h4>
+                <figure class="border-bottom w-75 mx-auto faq-figure mt-3 pt-2">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">01<span class="mx-2 fs-6">
+                                    <p>Do you also deliver medicines at home?
+                                    </p>
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        DocOnline has tied-up with Med Plus, which facilitates the delivery of medicines to your doorstep.
+                    </figcaption>
+                </figure>
+                <figure class="border-bottom w-75 mx-auto faq-figure">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">02<span class="mx-2 fs-6">
+                                    <p>If a patient is not satisfied with first doctor e-consultation, then what would be the second option?
+                                    </p>
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        As we follow a set protocol for treatment with a group of highly qualified and experienced doctors, 
+                        we assure only of the  best quality of treatment. 
+                        However, in the unlikely event where you are not satisfied after a consultation,
+                         you can book another consultation where  you’ll be assigned another doctor.
+                          After every consultation, your medical history is updated so that the subsequent
+                           doctor  can take off from exactly where the previous consultation had ended.
+                    </figcaption>
+                </figure>
+                <figure class="border-bottom w-75 mx-auto faq-figure">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">03<span class="mx-2 fs-6">
+                                    <p>How do I keep track of my medical records?
+                                    </p>
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        After completion of consultation call, the doctor generates a prescription, 
+                        which gets updated to your medical records. 
+                        In  case of a chat, you always have access to the chat history.
+                    </figcaption>
+                </figure>
+
+
+
+                <figure class="border-bottom w-75 mx-auto faq-figure">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">04<span class="mx-2 fs-6">
+                                    <p>How do I get an appointment? What happens if I miss my appointment?
+                                    </p>
+
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        DocOnline at present allows for Two (2) days advance doctor Bookings/appointments. 
+                        There are two types of  appointments – (1) Waiting and (2) Scheduled Waiting Appointment:
+                         Connects you to the doctor in the immediately next available time slot within 15 minutes. 
+                          Scheduled Appointment: You get to book a time slot for a doctor consultation in advance as per your convenience. 
+                           If you miss an appointment, you can check the immediate time slots for doctor consultation that are available. 
+                           Subsequently, you can also book an appointment. DocOnline also provides One
+                            Time Consult option and subscription model in which you can avail unlimited doctor 
+                            consultations for your subscription period.
+
+                    </figcaption>
+                </figure>
+
+                <figure class="border-bottom w-75 mx-auto faq-figure">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">05<span class="mx-2 fs-6">
+                                    <p>Who can use DocOnline services? Can I get a doctor of my choice?
+                                    </p>
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        DocOnline can be used by anyone above the age of 16 years with a secure identification process. 
+                        Users can also book appointments on behalf of their children if they are under 16 years of age.
+                         DocOnline is an Online Doctor Consultation Platform. 
+                         We ensure standardization of quality services and deliver satisfactory  
+                         doctor consultation services to the end user.
+                          All our doctors are highly qualified & experienced in treating the various medical 
+                           concerns pertaining to preventive healthcare.
+
+                    </figcaption>
+                </figure>
+                
+                <div class="button text-center mt-3">
+                    <a href="#"><button class="btn btn-warning">View All Questions</button></a>
+                </div>
+
+            </div>
+
+        </section>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

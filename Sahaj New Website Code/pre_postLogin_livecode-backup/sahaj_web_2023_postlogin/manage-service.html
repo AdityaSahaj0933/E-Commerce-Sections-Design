@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <style>
+        body {
+            background: rgb(240, 234, 234);
+        }
+
+        .intro {
+            background: url('./bg.png');
+            background-repeat: no-repeat;
+            width: auto;
+            height: auto;
+        }
+
+        .wallet-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 55%;
+        }
+
+        .wallet-group img {
+            width: 250px;
+        }
+
+        .default-services {
+            background: white;
+            border-radius: 8px;
+        }
+
+        .service-tables table thead {
+            background-color: gold;
+            border-radius: 8px;
+            padding: 0 10px;
+        }
+
+        .service-tables table thead tr th {
+            padding: 8px 48px;
+
+        }
+
+        .service-tables table tbody tr td {
+            padding: 20px 50px;
+
+        }
+
+        .service-tables table thead tr {
+            border-style: hidden;
+
+        }
+
+        table th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        table th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .service-tables table tbody .table-data {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <section class="intro mt-5 py-5 px-5">
+            <img src="Sahaj Mitr.png" alt="">
+            <div class="my-5 pt-4 wallet-group">
+                <img src="wallet-group.svg" alt="">
+                <a href="" class="btn btn-danger py-1">Add New Plan</a>
+            </div>
+        </section>
+        <section class="default-services px-3 py-3">
+            <div class="heading">
+                <h6>Default Services</h6>
+            </div>
+            <div class="service-tables py-3">
+                <table class="table px-2">
+                    <thead>
+                        <tr>
+                            <th scope="col">Services</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Payment Due</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white">
+                            <td class="table-data">
+                                <img src="wallet-color-icon.svg" alt="" style="width: 32px;">
+                                <div style="line-height: 2px;">
+                                    <p style="font-size: 13px;font-weight: 600;">ITR Filling</p>
+                                    <p style="font-size: 11px;" class="text-muted">E-Governance Services</p>
+                                </div>
+                            </td>
+                            <td style="line-height: 1px;">
+                                <p class="text-success" style="font-size: 13px;font-weight: 600;">Active</p>
+                                <p style="font-size: 11px;" class="text-muted">Ends 14 May 2023</p>
+                            </td>
+                            <td style="line-height: 1px;">
+                                <p class="text-success" style="font-size: 13px;font-weight: 600;">₹ 281.48</p>
+                                <p style="font-size: 11px;" class="text-muted">2 billings</p>
+                            </td>
+                            <td style="line-height: 1px;">
+                                <p style="font-size: 13px;font-weight: 600;">21 days</p>
+                                <p style="font-size: 11px;" class="text-muted">14 May 2023  </p>
+                            </td>
+                            <td>
+                                <a href="" class="btn btn-outline-danger" style="font-size: 13px;font-weight: 600;">Pay Now</a>
+                            </td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="table-data">
+                                <img src="wallet-color-icon.svg" alt="" style="width: 32px;">
+                                <div style="line-height: 2px;">
+                                    <p style="font-size: 13px;font-weight: 600;">ITR Filling</p>
+                                    <p style="font-size: 11px;" class="text-muted">E-Governance Services</p>
+                                </div>
+                            </td>
+                            <td style="line-height: 2px;">
+                                <p class="text-success" style="font-size: 13px;font-weight: 600;">Active</p>
+                                <p style="font-size: 11px;" class="text-muted">Ends 14 May 2023</p>
+                            </td>
+                            <td style="line-height: 2px;">
+                                <p class="text-success" style="font-size: 13px;font-weight: 600;">₹ 281.48</p>
+                                <p style="font-size: 11px;" class="text-muted">2 billings</p>
+                            </td>
+                            <td style="line-height: 2px;">
+                                <p style="font-size: 13px;font-weight: 600;">21 days</p>
+                                <p style="font-size: 11px;" class="text-muted">14 May 2023  </p>
+                            </td>
+                            <td>
+                                <a href="" class="btn btn-outline-danger" style="font-size: 13px;font-weight: 600;">Pay Now</a>
+                            </td>
+                        </tr>
+                        <tr class="bg-white">
+                            <td class="table-data">
+                                <img src="wallet-color-icon.svg" alt="" style="width: 32px;">
+                                <div style="line-height: 2px;">
+                                    <p style="font-size: 13px;font-weight: 600;">ITR Filling</p>
+                                    <p style="font-size: 11px;" class="text-muted">E-Governance Services</p>
+                                </div>
+                            </td>
+                            <td style="line-height: 2px;">
+                                <p class="text-success" style="font-size: 13px;font-weight: 600;">Active</p>
+                                <p style="font-size: 11px;" class="text-muted">Ends 14 May 2023</p>
+                            </td>
+                            <td style="line-height: 2px;">
+                                <p class="text-success" style="font-size: 13px;font-weight: 600;">₹ 281.48</p>
+                                <p style="font-size: 11px;" class="text-muted">2 billings</p>
+                            </td>
+                            <td style="line-height: 2px;">
+                                <p style="font-size: 13px;font-weight: 600;">21 days</p>
+                                <p style="font-size: 11px;" class="text-muted">14 May 2023  </p>
+                            </td>
+                            <td>
+                                <a href="" class="btn btn-outline-danger" style="font-size: 13px;font-weight: 600;">Pay Now</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

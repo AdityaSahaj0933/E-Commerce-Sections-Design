@@ -1,0 +1,304 @@
+<meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&amp;display=swap" rel="stylesheet" /><script src="https://kit.fontawesome.com/29e6f26f59.js" crossorigin="anonymous"></script>
+<style type="text/css">.b{
+    height: 200px;
+}
+.cardContainer{
+    display: flex;
+    flex-wrap: wrap;
+
+}
+.cardParent{
+    display: flex;
+flex-direction: column;
+
+-webkit-box-shadow: 1px 1px 5px 0px rgba(217,210,217,1);
+-moz-box-shadow: 1px 1px 5px 0px rgba(217,210,217,1);
+box-shadow: 1px 1px 5px 0px rgba(217,210,217,1);
+width: 25%;
+margin-left: 4%;
+margin-top: 4%;
+
+}
+
+.induction .mainCard .subCard{
+    height: 25px;
+    font-size: 0.9rem;
+    margin: 2%;
+    margin-top: 4%;
+}
+.heading{
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.1rem;
+}
+i{
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 1.4rem;
+}
+.head{
+    text-align: center;
+    font-size: xx-large;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.1rem;
+}
+#fs{
+    width: 25%;
+    height: 250px;
+}
+#fs .mainCard{
+
+}
+#fs .mainCard .subCard{
+  margin: 3%;
+}
+#fs .heading{
+    width: 97%;
+    font-family: 'Oswald', sans-serif;
+}
+.tempHead{
+    text-align: center;
+
+}
+.color{
+    color: #ff3838;
+}
+.mainCard{
+    display: flex;
+    flex-direction: row;
+
+    height: max-content;
+    width: 100%;
+
+flex-wrap: wrap;
+
+}
+.mainCard .subCard{
+    height: 25px;
+    width: max-content;
+border: 1.5px solid #fdcb6e;
+border-radius: 7px;
+display: flex;
+justify-content: center;
+align-items: center;
+    margin: 5%;
+}
+.subCard a{
+    margin: 5px;
+    padding: 5px;
+    text-decoration: none;
+    font-size: 0.9.2rem;
+    letter-spacing: 1.1px;
+    color: #2c3e50;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: bold;
+}
+.mainCard .subCard:hover{
+    background-color: #ed1c24;
+}
+.subCard a:hover{
+
+    color: #ecf0f1;
+}
+
+.cardParent .heading{
+    font-size: x-large;
+    height: max-content;
+    padding: 5px;
+
+    width: 97.5%;
+background-color: #ffcb05;;
+color: #ed1c24;
+    text-align: center;
+
+}
+</style>
+<div class="head">Our <span style="color:#ed1c24">Services</span></div>
+<!--divs of links inside a card div-->
+
+<div class="cardContainer"><!-- card 1, banking -->
+<div class="cardParent">
+<div class="heading">Banking</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/bbps-dmt">BBPS &amp; DMT</a></div>
+
+<div class="subCard"><a href="/aeps">AePS</a></div>
+
+<div class="subCard"><a href="/business-correspondence">Business</a></div>
+
+<div class="subCard"><a href="/sahaj-dmt">Sahaj-dmt</a></div>
+
+<div class="subCard"><a href="/matm-service">mATM</a></div>
+
+<div class="subCard"><a href="/new-sahaj-aeps-service">New Sahaj AEPS</a></div>
+</div>
+</div>
+<!-- card 2, ELEARNING -->
+
+<div class="cardParent"><!--card parent for holding main card and main card heading-->
+<div class="heading">E-Learning</div>
+
+<div class="mainCard">
+<div class="subCard"><a href="/tech-mahindra">Tech-Mahindra</a></div>
+
+<div class="subCard"><a href="/el-sahaj-kaushal">Sahaj Kaushal</a></div>
+
+<div class="subCard"><a href="/nielit">NIELIT</a></div>
+
+<div class="subCard"><a href="/sahaj-elearning">Sahaj-ELEARNING</a></div>
+</div>
+</div>
+<!-- card 3, BILL PAYMENT -->
+
+<div class="cardParent">
+<div class="heading">Bill Payment</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/uppcl-services">UPPCL-Services</a></div>
+
+<div class="subCard"><a href="/bbps-bill">BBPS-Bill</a></div>
+
+<div class="subCard"><a href="/nb-sb">NB-SB</a></div>
+
+<div class="subCard"><a href="/mobile-dth-recharge1">Mobile / DTH recharge</a></div>
+</div>
+</div>
+<!-- card 4, ENTERTAINMENT -->
+
+<div class="cardParent">
+<div class="heading">Entertainment</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/hoichoi1">Hoichoi</a></div>
+
+<div class="subCard"><a href="/zee-51">Zee5</a></div>
+
+<div class="subCard"><a href="/epicon-service">Epicon</a></div>
+</div>
+</div>
+<!-- card 5, TRAINING VEDIO -->
+
+<div class="cardParent">
+<div class="heading">Training Video</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/quiz-r-r">Training Vedio</a></div>
+</div>
+</div>
+<!-- card 6, GOVERMENT SERVICES -->
+
+<div class="cardParent b">
+<div class="heading">Goverment Services</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/mo-seva-kendra">Mo Seva Kendra</a></div>
+
+<div class="subCard"><a href="/nicup">NICUP</a></div>
+</div>
+</div>
+<!-- card 7, EGI -->
+
+<div class="cardParent">
+<div class="heading">EGI</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/fastag1">Fastag</a></div>
+</div>
+</div>
+<!-- card 8, travel -->
+
+<div class="cardParent">
+<div class="heading">Travel &amp; Tourism</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/irctc1">IRCTC</a></div>
+
+<div class="subCard"><a href="#">Red Bus</a></div>
+</div>
+</div>
+<!-- card 9, EARN MORE -->
+
+<div class="cardParent b">
+<div class="heading">Earn More</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/kaaryaindia">Happyjobs </a></div>
+
+<div class="subCard"><a href="/amazon-easy">Amazon Easy</a></div>
+
+<div class="subCard"><a href="/elogi1">Elogi</a></div>
+</div>
+</div>
+<!-- card 10, services -->
+
+<div class="cardParent  b">
+<div class="heading">Pan-tax2Win</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/pan">PAN</a></div>
+
+<div class="subCard"><a href="/tax2win1">TAX2WIN</a></div>
+</div>
+</div>
+<!--card 11 Miscellaneous -->
+
+<div class="cardParent b">
+<div class="heading">Miscellaneous</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/contacts">Contact</a></div>
+</div>
+</div>
+<!--card 12 Induction -->
+
+<div class="cardParent induction">
+<div class="heading">Induction</div>
+<!--card parent for holding main card and main card heading-->
+
+<div class="mainCard">
+<div class="subCard"><a href="/sahaj-induction">Sahaj Induction</a></div>
+
+<div class="subCard"><a href="/fast-recharge">Fast Recharge</a></div>
+
+<div class="subCard"><a href="/pin-password-setting">Pin &amp; Password Setting</a></div>
+
+<div class="subCard"><a href="/new-sm-registration">New SM Registration</a></div>
+</div>
+</div>
+<!-- card 13, financial services -->
+
+<div class="cardParent" id="fs"><!--card parent for holding main card and main card heading-->
+<div class="heading">Financial Services</div>
+
+<div class="mainCard">
+<div class="subCard"><a href="/royal-sundaram-general-insurance-rsgi-">RSGI</a></div>
+
+<div class="subCard"><a href="/bajaj-allianz-general-insurance-bagic-">BAGIC</a></div>
+
+<div class="subCard"><a href="/hdfc-life-jeevan-suraksha">HDFC Life</a></div>
+
+<div class="subCard"><a href="/religare-health-">Care Health Insurance</a></div>
+<!--  -->
+
+<div class="subCard"><a href="/liberty-general-insurance">Liberty-general-insurance</a></div>
+
+<div class="subCard"><a href="/kotak-mahindra-general-insurance-health-">Kotak Mahindra </a></div>
+</div>
+</div>
+</div>
