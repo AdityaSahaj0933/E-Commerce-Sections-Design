@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Training Corner</title>
+    <style>
+        .bordered-box {
+            border: 2px solid #ffc107;
+            padding: 5px;
+            /* background-color:#ffc107 ; */
+        }
+
+        .heading {
+            font-size: 18px;
+        }
+
+        p {
+            margin: 0;
+            padding: 0;
+            font-size: 17px;
+        }
+
+        div {
+            margin: 0;
+            padding: 0;
+            /* background-color:gold; */
+        }
+
+        /* FAQ section start */
+
+        .faq-section .heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .faq-section figure:hover {
+            color: gold;
+        }
+
+        .faq-section img {
+            border-radius: 5px;
+        }
+
+        .faq-section img:hover {
+            background: gold;
+        }
+
+        .faq-section .blockquote {
+            display: flex;
+            gap: 30vw;
+            justify-items: end;
+        }
+
+        .faq-section .blockquote i {
+            margin-left: auto;
+            width: 5vw;
+        }
+
+        .faq-section .blockquote img {
+            width: 2vw;
+        }
+
+        /* .faq-section figcaption {
+            display: none;
+        } */
+
+        .faq-section ul p {
+            width: 60vw;
+        }
+
+        .mob-faq {
+            display: none;
+        }
+
+        /* FAQ section end */
+    </style>
+</head>
+
+<body>
+    <div class="container mt-5 mb-3">
+        <section class="bordered-box">
+            <div class="px-2 my-3">
+                <h4 class="text-center">MATM</h4>
+                <h2 class="heading">Description</h2>
+                <div class="py-4">
+                    <p class="py-2">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit
+                        amet, consectetur adipisicing elit. Nihil, saepe.</p>
+                    <p class="py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit, amet
+                        consectetur adipisicing elit. Cupiditate, id!</p>
+                    <p class="py-2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet
+                        consectetur adipisicing elit. Numquam, magni!</p>
+                </div>
+
+                <h4 class="mt-3">Downloads</h4>
+
+                <div class="py-4" style="display: flex;justify-content:left;gap: 65px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                    <img src="./icons8-pdf-48 (1).png" alt="Download icon" style="width: 50px;">
+                </div>
+
+                <h4 class="my-2">Videos</h4>
+                <div style="display: flex;justify-content:left;gap: 50px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                    <img src="./download (1).png" alt="Download icon" style="width: 70px;">
+                </div>
+            </div>
+            <div class="faq-section my-4 py-2">
+                <h4 class="text-center">Frequently Asked Questions</h4>
+                <figure class="border-bottom w-75 mx-auto faq-figure mt-3 pt-2">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">01<span class="mx-2 fs-6">
+                                    <p>If an SM already has a PAXD180 or a Morefun MP63 device, can it be on-boarded?
+                                    </p>
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        Agents already having existing Pax or Morefun devices cannot be further on-boarded using  old devices. They have to purchase readily from us & get on-boarded accordingly.
+
+                    </figcaption>
+                </figure>
+                <figure class="border-bottom w-75 mx-auto faq-figure">
+                    <blockquote class="blockquote ps-2">
+                        <ul class="list-unstyled mt-3">
+                            <li class="text mt-2 d-flex fs-6 fw-bold">02<span class="mx-2 fs-6">
+                                    <p>What is the Withdrawal limit in Micro ATMs Service?
+                                    </p>
+                                </span>
+                            </li>
+                        </ul>
+                    </blockquote>
+                    <figcaption class="blockquote-footer answer pb-2 ps-4 text-dark">
+                        1 time swipe or chip-in max. cash withdrawal limit of Rs.10K. Overall cash withdrawal limit will be  dependent on the Customer’s Bank account type & card variant, i.e. if an account holder can withdraw  Rs.1 Lakh for ATM transactions, he can do the same with mATM too in 10 installments of Rs.10k each.
+                    </figcaption>
+                </figure>
+
+                <div class="button text-center mt-3">
+                    <a href="#"><button class="btn btn-warning">View All Questions</button></a>
+                </div>
+
+            </div>
+
+        </section>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

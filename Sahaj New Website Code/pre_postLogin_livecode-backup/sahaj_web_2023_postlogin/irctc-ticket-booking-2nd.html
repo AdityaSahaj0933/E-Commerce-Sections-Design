@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+    <style>
+        body {
+            background: rgb(228, 225, 225);
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+        }
+
+        .input-group input::placeholder {
+            font-size: 12px;
+        }
+
+        .form-select {
+            font-size: 14px;
+        }
+
+        .form-label {
+            font-size: 14px;
+        }
+
+        .date {
+            font-size: 10px;
+            color: black;
+            width: auto;
+            padding: 5px auto;
+        }
+
+        .input-group i {
+            position: absolute;
+            padding: 5px 10px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .train-thead {
+            background: rgb(11, 11, 15);
+            color: white;
+            font-size: 13px;
+        }
+
+        table th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        table th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .table-data p {
+            font-size: 13px;
+            margin-bottom: 0px;
+        }
+
+        .table-data small {
+            font-size: 12px;
+
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <div class="container">
+        <section class="mt-5">
+            <table class="table px-2">
+                <thead class="train-thead" style="font-size: 13px;">
+                    <tr>
+                        <th scope="col">Train Name</th>
+                        <th scope="col">Departs</th>
+                        <th scope="col">Arrives</th>
+                        <th scope="col">Duration</th>
+                        <th scope="col">Quota & Class</th>
+                        <th scope="col">Boarding/Arrival</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr class="bg-white px-2 py-2">
+                        <td class="table-data">
+                            <p><b>Nagercoli Exp</b></p>
+                            <small>#17235</small><br>
+                            <small class="text-success">GNWL1/RAC8</small><br>
+                        </td>
+                        <td class="table-data">
+                            <p><b>05:15 PM</b></p>
+                            <small>07-Feb-2022</small><br>
+                            <small class="text-muted">SMVT BENGALURU</small><br>
+                        </td>
+                        <td class="table-data">
+                            <p><b>03:28 AM</b></p>
+                            <small>VPT</small><br>
+                            <small class="text-muted">SMVT BENGALURU</small><br>
+                        </td>
+                        <td class="table-data">
+                            <p><b>10h 13m</b></p>
+                        </td>
+                        <td class="table-data">
+                            <small>General Quota</small><br>
+                            <small>A/C Sleeper(2A)</small>
+                        </td>
+                        <td class="table-data">
+                            <small>Virudhunagar jn/</small><br>
+                            <small>SBC Bangalore</small>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="bg-white px-3" style="border-radius: 8px;">
+            <div class="heading pt-3">
+                <h6>Add Passenger Details <span class="text-muted" style="font-size: 10px;"> (Maximum 6)</span></h6>
+            </div>
+            <div class="row py-3">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Name<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Age<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Age">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="gender" class="form-label" style="font-size: 11px;font-weight: 500;">Gender<span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="gender" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Male</option>
+                            <option value="ms">Female</option>
+                            <option value="mrs">Others</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="Berth-Preference" class="form-label" style="font-size: 11px;font-weight: 500;">Berth
+                            Preference<span class="text-danger">*</span></label>
+                        <select class="form-select" id="Berth-Preference" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Upper</option>
+                            <option value="ms">Lower</option>
+                            <option value="mrs">Middle</option>
+                            <option value="mrs">Side Upper</option>
+                            <option value="mrs">Side Lower</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="country" class="form-label" style="font-size: 11px;font-weight: 500;">Country<span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="country" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">India</option>
+                            <option value="ms">Us</option>
+                            <option value="mrs">Uk</option>
+                            <option value="mrs">Canada</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="child-birth" class="form-label" style="font-size: 11px;font-weight: 500;">Child
+                            Berth (Age 5 to 11)<span class="text-danger">*</span></label>
+                        <select class="form-select" id="child-birth" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Yes</option>
+                            <option value="ms">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row py-1">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Name<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Age<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Age">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="gender" class="form-label" style="font-size: 11px;font-weight: 500;">Gender<span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="gender" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Male</option>
+                            <option value="ms">Female</option>
+                            <option value="mrs">Others</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="Berth-Preference" class="form-label" style="font-size: 11px;font-weight: 500;">Berth
+                            Preference<span class="text-danger">*</span></label>
+                        <select class="form-select" id="Berth-Preference" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Upper</option>
+                            <option value="ms">Lower</option>
+                            <option value="mrs">Middle</option>
+                            <option value="mrs">Side Upper</option>
+                            <option value="mrs">Side Lower</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="country" class="form-label" style="font-size: 11px;font-weight: 500;">Country<span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="country" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">India</option>
+                            <option value="ms">Us</option>
+                            <option value="mrs">Uk</option>
+                            <option value="mrs">Canada</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="child-birth" class="form-label" style="font-size: 11px;font-weight: 500;">Child
+                            Berth (Age 5 to 11)<span class="text-danger">*</span></label>
+                        <select class="form-select" id="child-birth" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Yes</option>
+                            <option value="ms">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row pt-1 pb-3">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Name<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Age<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Age">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="gender" class="form-label" style="font-size: 11px;font-weight: 500;">Gender<span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="gender" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Male</option>
+                            <option value="ms">Female</option>
+                            <option value="mrs">Others</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="Berth-Preference" class="form-label" style="font-size: 11px;font-weight: 500;">Berth
+                            Preference<span class="text-danger">*</span></label>
+                        <select class="form-select" id="Berth-Preference" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Upper</option>
+                            <option value="ms">Lower</option>
+                            <option value="mrs">Middle</option>
+                            <option value="mrs">Side Upper</option>
+                            <option value="mrs">Side Lower</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="country" class="form-label" style="font-size: 11px;font-weight: 500;">Country<span
+                                class="text-danger">*</span></label>
+                        <select class="form-select" id="country" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">India</option>
+                            <option value="ms">Us</option>
+                            <option value="mrs">Uk</option>
+                            <option value="mrs">Canada</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="child-birth" class="form-label" style="font-size: 11px;font-weight: 500;">Child
+                            Berth (Age 5 to 11)<span class="text-danger">*</span></label>
+                        <select class="form-select" id="child-birth" style="font-size: 11px;line-height: 22px;">
+                            <option selected>Select</option>
+                            <option value="mr">Yes</option>
+                            <option value="ms">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="py-3">
+                <a href="" class="btn btn-outline-danger" style="font-size: 12px;font-weight: 500;">Add More
+                    Passengers</a>
+            </div>
+        </section>
+        <section class="bg-white mt-3 px-3 py-3" style="border-radius: 8px;">
+            <div class="pt-3">
+                <h6>Travel Insurance</h6>
+                <p style="font-size: 11px;font-weight: 500;">Do you want to take Travel Insurance ?(Rs 0.35/Person)</p>
+            </div>
+            <div style="font-size: 12px;font-weight: 500;">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1"
+                        value="option1">
+                    <label class="form-check-label" for="inlineRadio1">Yes and I accept the <span
+                            class="text-danger">Terms & Conditions</span></label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2"
+                        value="option2">
+                    <label class="form-check-label" for="inlineRadio2">No</label>
+                </div>
+            </div>
+        </section>
+        <section class="bg-white mt-3 px-3 py-3" style="border-radius: 8px;">
+            <div class="pt-3">
+                <h6>GST Details <span class="text-muted" style="font-size: 11px;"> (optional)</span></h6>
+            </div>
+            <div class="row py-2">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">GST
+                            Identification Number</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="GSTIN">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-white mt-3 px-3 py-3" style="border-radius: 8px;">
+            <div class="pt-3">
+                <h6>Passenger Information</h6>
+            </div>
+            <div class="row py-2">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Mobile Number<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Mobile Number">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="origin" class="form-label" style="font-size: 11px;font-weight: 500;">Email Adress<span
+                                class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Email Adress">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+
+</html>

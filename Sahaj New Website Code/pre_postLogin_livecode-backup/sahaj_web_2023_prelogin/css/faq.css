@@ -1,0 +1,157 @@
+.intro {
+    background-image: url("../img2/faq-background.png");
+    width: 100%;
+    margin: auto;
+    padding: 80px 0;
+}
+
+.intro .input-group {
+    width: 40%;
+    margin: auto;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 0;
+
+}
+
+.sidebar {
+    display: none;
+}
+
+.intro .input-group input {
+    height: 50px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 10px 0 rgba(0, 0, 0, 0.19);
+}
+
+.intro .input-group span {
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 10px 0 rgba(0, 0, 0, 0.19);
+
+}
+
+.intro .input-group img {
+    height: 40px;
+}
+
+.intro .btn-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    width: 74%;
+    margin: auto;
+}
+
+.img-container .icon-img {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 2px 10px;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    border-radius: 5px;
+    background-color: rgb(236, 232, 232);
+}
+
+.img-container .icon-img:hover {
+    background-color: rgb(19, 14, 37);
+    color: white;
+}
+
+/* FAQ section start */
+
+.faq-section .heading {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.faq-section figure:hover {
+    color: gold;
+}
+
+.faq-section img {
+    border-radius: 5px;
+}
+
+.faq-section img:hover {
+    background: gold;
+}
+
+.faq-section .blockquote {
+    display: flex;
+    gap: 30vw;
+    justify-items: end;
+}
+
+.faq-section .blockquote i {
+    margin-left: auto;
+    width: 5vw;
+}
+
+.faq-section .blockquote img {
+    width: 2vw;
+}
+
+.faq-section figcaption {
+    display: none;
+}
+
+.faq-section ul p {
+    width: 60vw;
+}
+.mob-faq{
+    display: none;
+}
+
+/* FAQ section end */
+
+
+/* mobile screen size */
+@media screen and (min-width: 280px) and (max-width: 550px) {
+    .faq-section .arrow img {
+        width: 20px;
+    }
+
+    .faq-section ul p {
+        width: 50vw;
+    }
+
+    .intro .input-group {
+        width: 70%;
+
+    }
+    .desk-faq{
+        display: none;
+    }
+    .mob-faq{
+        display: flex;
+    }
+    .dropdown-toggle{
+        background-color: rgb(19, 14, 37);
+        color: white;
+    }
+    .sidebar {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(23, 23, 45);
+        padding: 10px 2px;
+    }
+
+    .sidebar .icon-container {
+        display: flex;
+        flex-direction: row;
+        gap: 45px;
+
+    }
+}

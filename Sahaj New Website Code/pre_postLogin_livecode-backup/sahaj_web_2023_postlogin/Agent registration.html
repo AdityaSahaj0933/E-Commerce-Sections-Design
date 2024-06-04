@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Details</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+    <style>
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+        .input-group input::placeholder {
+            color: black;
+            font-size: 14px;
+
+        }
+
+        .asterisk-fn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 80px;
+            color: #f00
+        }
+        .asterisk-fn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 80px;
+            color: #f00
+        }
+        .asterisk-md::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 97px;
+            color: #f00
+        }
+        .asterisk-ln::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 80px;
+            color: #f00
+        }
+        .asterisk-mn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 115px;
+            color: #f00
+        }
+        .asterisk-sp::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 85px;
+            color: #f00
+        }
+        .asterisk-sp::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 85px;
+            color: #f00
+        }
+        .asterisk-ad::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 119px;
+            color: #f00
+        }
+        .asterisk-adrs::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 65px;
+            color: #f00
+        }
+        .asterisk-pn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 133px;
+            color: #f00
+        }
+        .asterisk-la::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:75px;
+            color: #f00
+        }
+        
+        .asterisk-pan::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:76px;
+            color: #f00
+        }
+        .asterisk-brn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:130px;
+            color: #f00
+        }
+        .asterisk-acn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:118px;
+            color: #f00
+        }
+        .asterisk-acn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:118px;
+            color: #f00
+        }
+        .asterisk-ifs::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:76px;
+            color: #f00
+        }
+        .asterisk-accn::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:108px;
+            color: #f00
+        }
+        .asterisk-bna::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left:85px;
+            color: #f00
+        }
+        .form-select {
+            font-size: 14px;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <div class="container  mt-5">
+        <section class="bg-white shadow px-3 py-3">
+            <div class="heading">
+                <h6>Agent Details</h6>
+                <h6>AEPS Wallet balance: <span class="text-danger">₹ 199.5.00</span></h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-fn">
+                            <input type="text" id="First Name" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="First Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="Middle Nmae" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Middle Nmae">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-ln">
+                            <input type="text" id="Last Name" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Last Name">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-mn">
+                            <input type="text" id="customermobile" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Mobile Number">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4 py-2">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-sp">
+                            <input type="text" id="Shop Name" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Shop Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-ad">
+                            <input type="text" id="customerpassword" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Aadhaar Number">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white mt-5 px-3 py-3 shadow">
+            <div class="heading">
+                <h6>Address</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-adrs">
+                            <input type="text" id="Address" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Address">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="Country">
+                            <option selected disabled> Country </option>
+                            <option value="mr">India</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-pn">
+                            <input type="text" id="Pin Code/Zip Code" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Pin Code/Zip Code">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="State">
+                            <option selected disabled>State </option>
+                            <option value="mr">Patna</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="City/Town">
+                            <option selected disabled>City/Town </option>
+                            <option value="mr">Noida</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Latitude" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Latitude">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-lon">
+                            <input type="text" id="Longitude" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Longitude">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="Pan Number">
+                            <option selected disabled>Pan Number </option>
+                            <!-- <option value="mr">Mr.</option>
+                            <option value="ms">Ms.</option>
+                            <option value="mrs">Mrs.</option>
+                            <option value="dr">Dr.</option> -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col">
+                    <button type="button" class="btn btn-outline-danger my-2">Get Current Location</button>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="bg-white mt-5 px-3 py-3 mb-4 shadow">
+            <div class="heading">
+                <h6>Bank Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-brn">
+                            <input type="text" id="Bank Branch Name" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Bank Branch Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-acn">
+                            <input type="text" id="Account Number" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Account Number">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-ifs">
+                            <input type="text" id="IFSC Code" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="IFSC Code">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-accn">
+                            <input type="text" id="Account Name" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Account Name">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-bna">
+                            <input type="text" id="Bank Name" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Bank Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="Account Type">
+                            <option selected disabled>Account Type</option>
+                            <option value="mr">Saving Account</option>
+                            <option value="ms">Salary Account</option>
+                           
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Longitude" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="Longitude">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="Pan Number">
+                            <option selected disabled>Pan Number </option>
+                            <!-- <option value="mr">Mr.</option>
+                            <option value="ms">Ms.</option>
+                            <option value="mrs">Mrs.</option>
+                            <option value="dr">Dr.</option> -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+
+</html>

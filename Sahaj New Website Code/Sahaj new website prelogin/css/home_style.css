@@ -1,0 +1,748 @@
+.main {
+    margin-top: 65px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* carousel css start */
+
+.login-carousel .carousel .carousel-inner .carousel-item img {
+    height: 50vw;
+}
+
+.login-carousel .carousel-control {
+    border: 1px solid rgb(0, 0, 0);
+    height: 35px;
+    width: 70px;
+    border-radius: 5px;
+}
+
+.login-carousel .carousel-control img {
+    width: 40px;
+    height: 20px;
+}
+
+.login-carousel .carousel-button {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: absolute;
+    background: none;
+    margin: auto;
+
+}
+
+.login-carousel .carousel-control {
+    display: flex;
+    opacity: 10;
+    justify-content: center;
+    margin-top: 45vw;
+    /* margin-right: 25vw; */
+    gap: 10px;
+}
+
+.login-carousel .carousel-control button {
+    background-color: transparent;
+}
+
+.login-carousel .carousel-control img {
+    width: 40px;
+}
+
+
+/* carousel css ends */
+
+
+/* sidebar css start */
+
+.sidebar {
+    width: 50px;
+    height: auto;
+    position: fixed;
+    right: 95.5vw;
+    top: 32vw;
+    border-bottom: none;
+}
+
+.icon-container {
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(38, 38, 57);
+    width: auto;
+    height: auto;
+    gap: 15px;
+    border-radius: 10px;
+}
+.icon-container img{
+    width: 22px;
+}
+
+
+/* sidebar css end */
+
+/* form section start */
+
+.login-carousel {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-form {
+    position: absolute;
+    height: auto;
+    text-align: center;
+    background-color: rgb(38, 38, 57);
+    padding-top: 5vw;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 35px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 85px;
+    
+}
+
+.form-control {
+    background: none;
+    border: 1px solid white;
+    border-radius: 4px;
+    color: white;
+    height: auto;
+    width: 20vw;
+}
+
+
+.login-form a {
+    color: white;
+}
+
+/* form section end */
+
+/* service section start */
+
+.service-section {
+    /* margin-top: 20vw; */
+    width: 80%;
+    margin: auto;
+}
+
+.service-section .heading {
+    font-family: 'Montserrat', sans-serif;
+}
+.service-section .row{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 6vw;
+}
+.services {
+    width: inherit;
+}
+
+.service-container {
+    margin-top: 4vw;
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+    align-items: center;
+    flex-direction: row;
+    width: auto;
+}
+
+.service-container .card {
+    width: auto;
+    border: none;
+    height: auto;
+}
+
+.service-container .card-body{
+    height: inherit;
+}
+.card:hover {
+    background-color: rgb(250, 246, 224);
+    border-radius: 5px;
+}
+
+.service-container .card-body .button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.service-container .card-body .card-title{
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.service-container .button-container a {
+    border: 1px solid black;
+    border-radius: 8px;
+    margin: 2px;
+    font-size: 13px;
+}
+
+.service-container .button-container a:hover {
+    background-color: gold;
+}
+
+
+/* service section end */
+
+/* sahaj mitr css start */
+.mob-sahaj-mitr {
+    display: none;
+}
+
+.sahaj-mitr {
+    width: 80%;
+    margin: auto;
+    height: auto;
+}
+
+.sahaj-mitr #phone-layout {
+    height: 450px;
+    top: 40px;
+    left: 35px;
+    border-radius: 10px;
+}
+
+.sahaj-mitr .caption {
+    margin-top: 50px;
+}
+
+/* sahaj mitr css end */
+
+/* join us css start */
+
+.sahaj-partner {
+    width: 80%;
+    margin: auto;
+    height: auto;
+}
+
+.sahaj-partner .img-container img {
+    height: auto;
+    width: auto;
+    height: 60vh;
+}
+
+.sahaj-partner .caption {
+    margin-top: 30px;
+
+}
+
+.sahaj-partner .video {
+    display: flex;
+    gap: 15px;
+}
+
+.sahaj-partner .video img {
+    width: 90px;
+    height: 90px;
+}
+.video-button {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.video-button .modal-dialog {
+    max-width: 1155px;
+    margin: 8px auto;
+}
+
+.video-button .modal-body {
+    position: relative;
+    padding: 0px;
+}
+
+.video-button .close {
+    position: absolute;
+    right: -35px;
+    top: 1px;
+    z-index: 999;
+    border-radius: 50%;
+    font-size: 30px;
+    opacity: 1;
+    background-color: #333;
+    color: #fff;
+    width: 30px;
+}
+
+.video-button .close:hover {
+    background-color: #fff;
+    color: #333;
+}
+
+.video-button .close span {
+    position: relative;
+    top: -2px;
+}
+
+.video-button .play-btn {
+    width: 60px;
+    height: 60px;
+    background: #FF0000;
+    border-radius: 50%;
+    position: relative;
+    display: block;
+    margin: 20px 0px;
+    box-shadow: 0px 0px 25px 3px #fff;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.video-button .play-btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    -webkit-transform: translateX(-40%) translateY(-50%);
+    transform: translateX(-40%) translateY(-50%);
+    transform-origin: center center;
+    width: 0;
+    height: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 25px solid #fff;
+    z-index: 1;
+    -webkit-transition: all 400ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    transition: all 400ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    border-radius: 5px;
+}
+
+.video-button .play-btn:before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    -webkit-animation-delay: 0s;
+    animation-delay: 0s;
+    -webkit-animation: pulsate1 2s;
+    animation: pulsate1 2s;
+    -webkit-animation-direction: forwards;
+    animation-direction: forwards;
+    -webkit-animation-iteration-count: infinite;
+    animation-iteration-count: infinite;
+    -webkit-animation-timing-function: steps;
+    animation-timing-function: steps;
+    opacity: 1;
+    border-radius: 50%;
+    border: 5px solid #FF0000;
+    top: -25%;
+    left: -25%;
+    background: rgba(198, 16, 0, 0);
+}
+
+@-webkit-keyframes pulsate1 {
+    0% {
+        -webkit-transform: scale(0.6);
+        transform: scale(0.6);
+        opacity: 1;
+        box-shadow: inset 0px 0px 25px 3px rgba(255, 255, 255, 0.75), 0px 0px 25px 10px rgba(255, 255, 255, 0.75);
+    }
+
+    100% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        opacity: 0;
+        box-shadow: none;
+
+    }
+}
+
+@keyframes pulsate1 {
+    0% {
+        -webkit-transform: scale(0.6);
+        transform: scale(0.6);
+        opacity: 1;
+        box-shadow: inset 0px 0px 25px 3px rgba(255, 255, 255, 0.75), 0px 0px 25px 10px rgba(255, 255, 255, 0.75);
+    }
+
+    100% {
+        -webkit-transform: scale(1, 1);
+        transform: scale(1);
+        opacity: 0;
+        box-shadow: none;
+
+    }
+}
+
+
+/* join us css end */
+
+/* count css start */
+
+.count {
+    display: flex;
+    gap: 90px;
+    width: 70%;
+    margin: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.count img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+/* count css end */
+
+/* sm-pm-spm card css start */
+
+.mitr-card {
+    width: 90%;
+    margin: auto;
+    border-radius: 10px;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.sm-card {
+    background-color: rgb(243, 241, 241);
+    height: 405px;
+    border: none;
+}
+
+#sm {
+    background-image: url("../img2/Myproject542.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+#pm {
+    background-image: url("../img2/Myproject551.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+#spm {
+    background-image: url("../img2/Myproject561.png");
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+
+.sm-card:hover {
+    background: rgb(38, 38, 57);
+    color: white;
+    transition: all ease 0.5s;
+    transform: scale(1.2);
+}
+
+.mitr-card .btn-container {
+    display: flex;
+    gap: 7px;
+    flex-grow: 0;
+    z-index: 3;
+
+}
+
+.mitr-card .sm-card .card-text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* sm-pm-spm card css end */
+
+/* client css start */
+
+.client-section {
+    width: 90%;
+    margin: auto;
+}
+
+.client-section .img-grid {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* client css end */
+
+/* help section slider css start */
+
+.help-section .carousel .carousel-inner .item-body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60%;
+    height: auto;
+    margin: auto;
+    gap: 50px;
+    background: rgb(243, 240, 240);
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.help-section .carousel .carousel-inner .carousel-item img {
+    height: 30vh;
+    width: 15vw;
+}
+.help-section .carousel-button{
+   display: flex;
+   gap: 20px;
+   padding-left: 24vw;
+}
+.help-section .carousel-button  .carousel-control{
+    border: 1px solid black;
+    margin-top: 20px;
+    width: auto;
+    height: fit-content;
+}
+.help-section .carousel-button  .carousel-control img{
+    width: 25px;
+}
+.help-section .carousel-button  .carousel-control:hover{
+    background: gold;
+}
+
+.mob-help-section{
+    display: none;
+}
+/* help section slider css end */
+
+
+/* news section start */
+.news-section .heading {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.news-section .news-card-container {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    max-width: 90%;
+    margin: auto;
+    width: max-content;
+}
+
+.news-section .news-btn {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+.news-card{
+    border: none;
+}
+
+/* news section end */
+
+/* message section start */
+
+.message-section {
+    background: rgb(21, 22, 44);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    height: auto;
+}
+
+.message-section .img-comma {
+    padding-left: 53px;
+}
+
+.message-section .img-comma img {
+    width: 5vw;
+    height: 7vh;
+}
+
+.message-section .msg-text p {
+    line-height: 50px;
+}
+
+/* message section end */
+
+/* FAQ section start */
+
+.faq-section .heading {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.faq-section figure:hover {
+    color: gold;
+}
+
+.faq-section img {
+    border-radius: 5px;
+}
+
+.faq-section img:hover {
+    background: gold;
+}
+
+.faq-section .blockquote {
+    display: flex;
+    gap: 30vw;
+    justify-items: end;
+}
+
+.faq-section .blockquote i {
+    margin-left: auto;
+    width: 5vw;
+}
+
+.faq-section .blockquote img {
+    width: 2vw;
+}
+
+.faq-section figcaption {
+    display: none;
+}
+.faq-section ul p {
+    width: 60vw;
+}
+
+/* FAQ section end */
+
+/* for mobile devices */
+
+@media screen and (min-width: 280px) and (max-width: 550px) {
+    .login-carousel {
+        display: flex;
+        flex-direction: column;
+    }
+    .login-carousel .carousel-button{
+        display: none;
+    }
+    .carousel-button {
+        display: none;
+    }
+
+    .sidebar {
+        position: static;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .sidebar .icon-container {
+        flex-direction: row;
+        gap: 55px;
+        border-radius: 0px;
+    }
+
+    .login-form {
+        margin-top: 0;
+        padding-top: 7vw;
+        width: 100%;
+        position: static;
+    }
+
+    .form-control {
+        width: 60vw;
+        border: none;
+        border-radius: 0;
+        border-bottom: 1px solid white;
+    }
+
+    .sahaj-mitr {
+        display: none;
+    }
+
+    .mob-sahaj-mitr {
+        display: flex;
+        flex-direction: column;
+        width: 80%;
+        margin: auto;
+    }
+
+    .mob-sahaj-mitr #phone-layout {
+        height: 400px;
+
+    }
+    .mob-sahaj-mitr .mob-section{
+        display: flex;
+    }
+    .mob-sahaj-mitr .mob-section .btn{
+        margin: 10px auto;
+        width: auto;
+        height: auto;
+    }
+    .sahaj-partner .img-container img {
+        height: auto;
+        width: 70vw;
+    }
+    .count {
+        display: flex;
+        gap: 28px;
+        width: 100%;
+        margin: auto;
+        justify-content: center;
+    }
+    .help-section{
+        display: none;
+    }
+    .mob-help-section{
+        display: block;
+    }
+    .mob-help-section .carousel .carousel-inner .item-body{
+        width: 85%;
+        margin: auto;
+    }
+    .mob-help-section .carousel .carousel-inner .item-body .mob-slide-div{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+    .faq-section .arrow img{
+        width: 20px;
+    }
+    .faq-section ul p {
+        width: 50vw;
+    }
+
+
+}
+
+/* for ipad and tablets */
+
+@media screen and (min-width: 600px) and (max-width: 800px) {
+
+    .login-carousel {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .carousel-button {
+        display: none;
+    }
+
+    .sidebar {
+        position: static;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .sidebar .icon-container {
+        flex-direction: row;
+        gap: 55px;
+        border-radius: 0px;
+    }
+
+    .login-form {
+        margin-top: 0;
+        padding-top: 7vw;
+        width: 100%;
+        position: static;
+    }
+}
+@media screen and (min-width: 800px) and (max-width: 950px) {
+    .login-form {
+        margin-top: 10px;
+        padding-top: 7vw;
+        height: 33vh;
+    }
+    .sahaj-mitr{
+        width: 100%;
+    }
+}

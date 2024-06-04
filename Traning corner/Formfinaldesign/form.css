@@ -1,0 +1,76 @@
+/* progressbar css start */
+
+.progressSteps{
+    display: flex;
+    justify-content: center;
+}
+.progressSteps .pstep{
+    border: 2px solid gold;
+    border-radius: 50%;
+    color: black;
+}
+.progressSteps .stepline{
+    width: 15%;
+    height: 8px;
+    border: 2px solid gold;
+    margin-top: 20px;
+}
+.pstepDone{
+    background: gold;
+    color: white;
+}
+
+
+/* progressbar css start */
+.heading {
+    display: flex;
+    /* font-size: 30px; */
+    font-size: 1.3rem;
+}
+
+.input-group input::placeholder {
+    color: black;
+    font-size: 14px;
+
+}
+
+.step-content {
+    display: none;
+}
+
+.step-content.active {
+    display: block;
+}
+
+.stepsCount {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #555;
+}
+
+.step.active {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.stepsCount {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.stepp {
+    background-color: gray;
+}
+
+.act {
+    display: block;
+    background-color: #007bff;
+}

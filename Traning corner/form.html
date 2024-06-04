@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        .heading {
+            display: flex;
+            /* font-size: 30px; */
+            font-size: 1.3rem;
+        }
+
+        .input-group input::placeholder {
+            color: black;
+            font-size: 14px;
+
+        }
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+             .stepsCount {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .step.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .stepsCount{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+.stepp{
+    background-color:gray;
+}
+ .act{
+    display: block;
+    background-color: #007bff;
+}
+    </style>
+
+
+</head>
+
+<body>
+
+    <div class="container  mt-5">
+        <div class="stepsCount">
+            <!-- <div id='s1' class="act">Step 1</div>
+            <div id="s2" class="stepp ">Step 2</div>
+            <div id="s3" class="stepp ">Step 3</div> -->
+        </div>
+        <section  id="step1" class="bg-white shadow px-3 py-3 step-content active">
+            <div class="heading">
+                <h6>Personal Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Mobile Number<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-fn">
+                            <input type="text" id="mobilenumber" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Full Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-md">
+                            <input type="text" id="fullName" class="form-control" aria-describedby="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Date of Birth<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ln">
+                            <input type="date" id="dob" class="form-control" aria-describedby="passwordHelpInline" placeholder="
+                                ">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Email ID<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-mn">
+                            <input type="text" id="customermobile" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4 py-2">
+                
+                <div class="col-md-3">
+                    <div><label for="field1">WhatsApp Number</label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-sp">
+                            <input type="text" id="WhatsApp Number" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Alternate Number</label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ad">
+                            <input type="text" id="Alternate Number" class="form-control"aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Languages Spoken<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Languages Spoken">
+                            <option value="mr">English</option>
+                            <option value="mr">Hindi</option>
+                            <option value="mr">Bengali</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Spouse's Name</label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Spouse's Name">
+                            <!-- <option selected disabled> Spouse's Name
+                            </option> -->
+                            <option value="mr">Husband Name</option>
+                            <option value="mr">Wife Name</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row mt-4 py-2">
+                <div class="col-md-3">
+                    <div><label for="field1">Fathers Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-sp">
+                            <input type="text" id="Fathers Name" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Mothers Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ad">
+                            <input type="text" id="Mothers Name
+                            " class="form-control" aria-describedby="passwordHelpInline" placeholder="
+
+                                ">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Marital Status</label></div>
+
+                    <div class="form-group">
+                        <select class="form-select" id="Languages Spoken">
+                            <!-- <option selected disabled> Marital Status
+                            </option> -->
+                            <option value="mr">Married</option>
+                            <option value="mr"> Unmarried</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1"> Highest Education<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Highest Education">
+                            <!-- <option selected disabled> Highest Education
+                            </option> -->
+                            <option value="mr">SSC</option>
+                            <option value="mr"> HSCC</option>
+                            <option value="mr"> Graduate</option>
+                            <option value="mr"> Masters</option>
+                            <option value="mr"> Professional</option>
+                            <option value="mr"> Others</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4 py-2">
+                <div class="col-md-3">
+                    <div><label for="field1">Family Mambers</label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Family Mambers">
+                            <!-- <option selected disabled> Family Mambers</option> -->
+                            <option value="mr"> Brother</option>
+                            <option value="mr">Sister</option>
+                            <option value="mr">Son</option>
+                            <option value="mr">Daughter</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button id="step1btn" class="btn btn-warning mt-5" onclick="nextStep(1)">Next</button>
+            <!-- <button class="btn btn-secondary" onclick="prevStep(1)">Previous</button> -->
+        </section>
+
+        <section id="step2" class="bg-white  px-3 py-3 shadow step-content">
+            <div class="heading">
+                <h6>Address Details</h6>
+            </div>
+
+            <div class="row mt-3">
+
+                <div class="col-md-3">
+                    <div><label for="field1">Type<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Type">
+                            <!-- <option selected disabled> Type </option> -->
+                            <option value="mr">Rural</option>
+                            <option value="mr">Urban</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Postal Code<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-adrs">
+                            <input type="text" id="Postal Code" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">State<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-pn">
+                            <input type="text" id="State" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">District<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-pn">
+                            <input type="text" id="District" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row mt-3">
+
+                <div class="col-md-3">
+                    <div><label for="field1">Block<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Block" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Teshil Address</label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-lon">
+                            <input type="text" id="Tehsil Address" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Village Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-lon">
+                            <input type="text" id="Village Name " class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-warning mt-5"  onclick="prevStep(2)">Previous</button>
+            <button class="btn btn-warning mt-5 mx-2"  onclick="nextStep(2)">Next</button>
+        </section>
+
+
+
+        <section  id="step3" class="bg-white mt-5 px-3 py-3 mb-4 shadow step-content ">
+            <div class="heading">
+                <h6>Shop Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Shop Name<span class="text-danger">*</span></label></div>
+
+                    <div class="form-group">
+                        <div class="input-group asterisk-brn">
+                            <input type="text" id="Shop Name" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Nature of Business<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Nature of Business">
+                            <!-- <option selected disabled> Nature of Business </option> -->
+                            <option value="mr">Chemists</option>
+                            <option value="mr">Departmental</option>
+                            <option value="mr">Grocery</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+                    <div><label for="field1">Shop Postal Code<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ifs">
+                            <input type="text" id="Shop Postal Code" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Shop State<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-accn">
+                            <input type="text" id="Shop State" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Shop District<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-bna">
+                            <input type="text" id="Shop District" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Shop Block<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Shop Block" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Shop Tehsil</label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Shop Tehsil" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Shop GP<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Shop GP" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-warning mt-5" onclick="prevStep(3)">Previous</button>
+            <button class="btn btn-warning mt-5 mx-2"  onclick="nextStep(3)">Next</button>
+        </section>
+
+
+        <section id="step4" class="bg-white mt-5 px-3 py-3 mb-4 shadow step-content ">
+            <div class="heading">
+                <h6>Document Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Pan Number<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-brn">
+                            <input type="text" id="Pan Number" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Shop Postal Code<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ifs">
+                            <input type="text" id="Aadhaar Number" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Pan Card Scanned Copy<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-accn">
+                            <input type="text" id="Pan Card Scanned Copy " class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Aadhaar Card Scanned Copy<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-bna">
+                            <input type="text" id="Aadhaar Card Scanned Copy" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Other POI ID Type and Number<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Other POI ID Type and Number">
+                            <!-- <option selected disabled> Other POI ID Type and Number </option> -->
+                            <option value="mr">Election Card</option>
+                            <option value="mr">Driving License</option>
+                            <option value="mr">Passport</option>
+                        </select>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <div><label for="field1">Other POI ID Type and Copy<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Other POI ID Type and Copy">
+                            <!-- <option selected disabled> Other POI ID Type and Copy </option> -->
+                            <option value="mr">Election Card</option>
+                            <option value="mr">Driving License</option>
+                            <option value="mr">Passport</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+                    <div><label for="field1">GST Number<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="GST Number" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Date of Birth<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Shop Establishement Certificate" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Shop Establishement Certificate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-warning mt-5 mx-2" href="" onclick="prevStep(4)">Previous</button>
+            <button class="btn btn-warning mt-5" href="" onclick="nextStep(4)">Next</button>
+        </section>
+
+
+
+
+        <section  id="step5" class="bg-white mt-5 px-3 py-3 mb-4 shadow step-content ">
+            <div class="heading">
+                <h6>Income Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Current Occupation<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Current Occupation">
+                            <!-- <option selected disabled> Current Occupation </option> -->
+                            <option value="mr">Self Employed</option>
+                            <option value="mr">Salaried</option>
+                            <option value="mr">Retired</option>
+                            <option value="mr">HouseWife</option>
+                            <option value="mr">Student</option>
+                            <option value="mr">Politician</option>
+                            <option value="mr">Unemployed</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+                    <div><label for="field1">Current Employed<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ifs">
+                            <input type="text" id="Current Employed" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Current Employed">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Current Business Experience<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-accn">
+                            <input type="text" id="Current Business Experience " class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Source Of Income<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Sources Of Income">
+                            <!-- <option selected disabled> Sources Of Income </option> -->
+                            <option value="mr">Agriculture</option>
+                            <option value="mr">Shop</option>
+                            <option value="mr">Teaching</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Total Family Income<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Total Family Income" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-warning mt-5" href="" onclick="prevStep(5)">Previous</button>
+            <button class="btn btn-warning mt-5 mx-2" href="" onclick="nextStep(5)">Next</button>
+        </section>
+
+
+        <section  id="step6" class="bg-white mt-5 px-3 py-3 mb-4 shadow step-content ">
+            <div class="heading">
+                <h6>Bank Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Bank Name<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-ifs">
+                            <input type="text" id="Bank Name" class="form-control" aria-describedby="passwordHelpInline"
+                                placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">IFSC Code<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-accn">
+                            <input type="text" id="IFSC Code " class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Account Number<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Account Number" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Bank Type<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <select class="form-select" id="Bank Type">
+                            <!-- <option selected disabled> Bank Type</option> -->
+                            <option value="mr">Current</option>
+                            <option value="mr">Saving</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-warning mt-5" href="" onclick="prevStep(6)">Previous</button>
+            <button class="btn btn-warning mt-5 mx-2" href="" onclick="nextStep(6)">Next</button>
+        </section>
+
+
+        <section id="step7" class="bg-white mt-5 px-3 py-3 mb-4 shadow step-content ">
+            <div class="heading">
+                <h6>Social Details</h6>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div><label for="field1">Facebook Link<span class="text-danger">*</span></label></div>
+
+                    <div class="form-group">
+                        <div class="input-group asterisk-ifs">
+                            <input type="text" id="Facebook Link" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Instagram Link<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-accn">
+                            <input type="text" id="Instagram Link " class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div><label for="field1">Twitter Link<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Twitter Link" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div><label for="field1">Linkedin Link<span class="text-danger">*</span></label></div>
+                    <div class="form-group">
+                        <div class="input-group asterisk-la">
+                            <input type="text" id="Linkedin Link" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-warning mt-5" href="" onclick="prevStep(7)">Previous</button>
+
+            <!-- <button class="btn btn-warning" href="" onclick="mandatory('7')">Next</button> -->
+        </section>
+      
+
+    </div>
+    <script>
+     
+        function mandatory() {
+            var mobilenumber = $('#mobilenumber').val();
+            var fullName =$('#fullName').val();
+            var dob = $('#dob').val();
+            console.log(mobilenumber,fullName,dob);
+            if(mobilenumber=="" && fullName=="" && dob==""){
+                $('#mobilenumber').css('border-color','red');
+                $('#fullName').css('border-color','red');
+                $('#dob').css('border-color','red');
+                
+            }else{
+                window.alert("Form submitted successfully.")
+            }
+        }
+        // let currentStep=1
+        
+        function nextStep(currentStep) {
+
+            var mobilenumber = $('#mobilenumber').val();
+            var fullName =$('#fullName').val();
+            var dob = $('#dob').val();
+            console.log(mobilenumber,fullName,dob);
+            if(mobilenumber=="" && fullName=="" && dob==""){
+                $('#mobilenumber').css('border-color','red');
+                $('#fullName').css('border-color','red');
+                $('#dob').css('border-color','red');
+                
+            }else{
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+            // document.getElementById(`s${currentStep}`).classList.remove('act');
+
+            console.log(currentStep)
+            console.log(  document.getElementById(`step${currentStep + 1}`))
+            document.getElementById(`step${currentStep + 1}`).classList.add('active');
+            // document.getElementById(`s${currentStep + 1}`).classList.add('act');
+                // window.alert("Form submitted successfully.")
+            }
+
+            // alert("runss"+ currentStep)
+  
+
+        }
+
+        function prevStep(currentStep) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            // document.getElementById(`s${currentStep}`).classList.remove('act');
+
+            document.getElementById(`step${currentStep - 1}`).classList.add('active');
+            // document.getElementById(`s${currentStep - 1}`).classList.add('act');
+
+        }
+
+    
+
+
+    </script>
+
+</body>
+
+</html>

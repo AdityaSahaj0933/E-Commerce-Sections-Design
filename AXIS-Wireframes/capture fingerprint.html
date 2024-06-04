@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capture fingerprint</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+    <style>
+       
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container bg-white mt-5 shadow py-4" style="border: 3px solid #97144d;">
+        <div class="heading">
+            <h6>Axis Bank Account Opening Service</h6>
+            <img src="./Axis_Bank_logo 1.svg" alt="" style="width: 150px;">
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-3  my-4">
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#exampleModal">Capture Finger</button>
+            </div>
+            <!-- <div class="col-auto mt-4">
+            </div> -->
+            <div class="col-md-3 mt-4">
+                <div class="form-group">
+                    <select class="form-select" id="Select Relationship">
+                        <option selected disabled> Select Fingerprint Scanning Device </option>
+                        <option value="mr">Morpho</option>
+                        <option value="ms">Mantra</option>
+                        <option value="mrs">Secugen</option>
+                        <option value="dr">Startek</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <a href="Nominee.html" type="button" class="btn btn-warning my-3">Proceed to the page</a>
+        
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header" style="border: none;">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <img src="./success-svgrepo-com (1) 1.svg" alt="" style="width: 40px;">
+                        <h5 class="my-2">Fingerprint Successfully Captured</h5>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

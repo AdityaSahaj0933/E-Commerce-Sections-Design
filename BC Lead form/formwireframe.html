@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+
+<body>
+    <form action="#" id="myForm">
+        <div class="container  mt-5">
+            <section class="bg-white shadow px-3 py-3 mb-5">
+                <div class="heading">
+                    <h6>BC Specific Information</h6>
+
+                </div>
+                <div class="row mt-3">
+
+                    <div class="col-md-3">
+                        <div><label for="field1">SM ID<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-fn">
+                                <input type="text" id="SMID" class="form-control" aria-describedby="passwordHelpInline"
+                                    placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">SM Name<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-md">
+                                <input type="text" id="SMName" class="form-control" aria-describedby="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <div><label for="field1">SM Name<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-md">
+                                <input type="text" id="SMName" class="form-control" aria-describedby="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Area<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="Area" class="form-control" aria-describedby="passwordHelpInline"
+                                    placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Center Name<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="CenterName" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4 py-2">
+                    <div class="col-md-3">
+                        <div><label for="field1">Center Address</label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-sp">
+                                <input type="text" id="CenterAddress" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Block/House/Apt No.</label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-sp">
+                                <input type="text" id="CenterAddress" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-3">
+                        <div><label for="field1">Street Name</label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-sp">
+                                <input type="text" id="CenterAddress" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-3">
+                        <div><label for="field1">City/Town/Gram Panchayat</label></div>
+                        <div class="form-group">
+                            <select class="form-select" id="State">
+                                <option value="select">Select</option>
+                                <option value="mr">UP</option>
+                                <option value="mr">Bihar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <div><label for="field1">State</label></div>
+                            <div class="form-group">
+                                <select class="form-select" id="State">
+                                    <option value="select">Select</option>
+                                    <option value="mr">UP</option>
+                                    <option value="mr">Bihar</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <div><label for="field1">District</label></div>
+                            <div class="form-group">
+                                <select class="form-select" id="District">
+                                    <option selected disabled> Select </option>
+                                    <option value="mr">Noida</option>
+                                    <option value="mr">patna</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <div><label for="field1">Village Name<span class="text-danger">*</span></label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="VillageNmae" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div><label for="field1">Pincode<span class="text-danger">*</span></label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="Pincode" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4 py-2">
+
+                        <div class="col-md-3">
+                            <div><label for="field1">Current Business<span class="text-danger">*</span></label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="CurrentBusiness" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div><label for="field1">Number of years in Business<span
+                                        class="text-danger">*</span></label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="Business" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div><label for="field1">Number of employees<span class="text-danger">*</span></label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="CurrentBusiness" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <div><label for="field1">Annual Income<span class="text-danger">*</span></label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="CurrentBusiness" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <div><label for="field1">Education Qualification<span class="text-danger">*</span></label>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-mn">
+                                    <input type="text" id="Education" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="mt-3">Select Bank for becoming a BC </h6>
+
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <div><label for="field1">Bank Name</label></div>
+                            <div class="form-group">
+                                <select class="form-select" id="State">
+                                    <option value="select">Select</option>
+                                    <option value="mr">Axis</option>
+                                    <option value="mr">HDFC</option>
+                                    <option value="mr">Kotak</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div><label for="field1">Nearest Branch detail </label></div>
+                            <div class="form-group">
+                                <select class="form-select" id="Branchdetail">
+                                    <option value="select">Select</option>
+                                    <option value="mr">Branch1</option>
+                                    <option value="mr">Branch2</option>
+                                    <option value="mr">Branch3</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="mt-3">Other Details </h6>
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <div><label for="field1">Family Member</label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-sp">
+                                    <input type="text" id="FamilyMember" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div><label for="field1"> Name of the Bank</label></div>
+                            <div class="form-group">
+                                <div class="input-group asterisk-sp">
+                                    <input type="text" id="Bankname" class="form-control"
+                                        aria-describedby="passwordHelpInline" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h6 class="mt-3"> Upload Documents</h6>
+
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-warning mt-3" onclick="validateName()"> IIBF UPLOAD
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-warning mt-3" onclick="validateName()"> PVC Certificate
+                                UPLOAD
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-warning mt-3" onclick="validateName()"> Passport Size
+                                Photo
+                                UPLOAD
+                            </button>
+                        </div>
+                        <!-- <div class="col-md-3">
+                            <button type="submit" class="btn btn-warning mt-3" onclick="validateName()">Educational Certificate
+                                UPLOAD
+                            </button>
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-danger mt-3" onclick="validateName()">Submit</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="bg-white shadow px-3 py-3 mb-5">
+
+                <h6 class="heading">BC Specific Information Preview</h6>							
+            
+                <div class="row mt-3">
+                    <div class="col-md-3">
+                        <div><label for="field1">Area<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="Area" class="form-control" aria-describedby="passwordHelpInline"
+                                    placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Center Name<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="CenterName" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Center Address</label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-sp">
+                                <input type="text" id="CenterAddress" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">SM ID<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-fn">
+                                <input type="text" id="SMID" class="form-control" aria-describedby="passwordHelpInline"
+                                    placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-3">
+                        <div><label for="field1">State</label></div>
+                        <div class="form-group">
+                            <select class="form-select" id="State">
+                                <option value="select">Select</option>
+                                <option value="mr">UP</option>
+                                <option value="mr">Bihar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Current Business<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="CurrentBusiness" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Number of years in Business<span class="text-danger">*</span></label>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="Business" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Number of employees<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="CurrentBusiness" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+
+                    <div class="col-md-3">
+                        <div><label for="field1">Annual Income<span class="text-danger">*</span></label></div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="CurrentBusiness" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div><label for="field1">Education Qualification<span class="text-danger">*</span></label>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-group asterisk-mn">
+                                <input type="text" id="Education" class="form-control"
+                                    aria-describedby="passwordHelpInline" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </section>
+        </div>
+    </form>
+</body>
+
+</html>

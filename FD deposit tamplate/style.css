@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap');
+
+
+.heading {
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+.OfferRowstyles__innerContainer--1mUaE {
+    padding: 15px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+
+
+.OfferRowstyles__rate--rqFpR .OfferRowstyles__number--3PAX1 {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font-size: 30px;
+    font-weight: 3500;
+    line-height: 1.1;
+}
+.OfferRowstyles__col--nzHy0:not(.OfferRowstyles__noBorder--2Mk8a) {
+    border-right: 1px solid #d7d7d7;
+}
+
+.OfferRowstyles__col--nzHy0 {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 0 7px;
+    min-height: 50px;
+    font-size: 15px;
+}
+
+
+
+
+
+*, :after, :before {
+    box-sizing: border-box;
+}
+* {
+    box-sizing: border-box;
+}
+
+div {
+    display: block;
+}
+.module {
+    -webkit-font-smoothing: antialiased;
+    margin-top: 60px;
+}
+
+/* body {
+    font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #404040;
+    background-color: #fff;
+} */
+/* body {
+    -webkit-font-smoothing: antialiased;
+} */
+/* html {
+    font-size: 10px;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+} */
+
+
+
+.navbar-brand {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.navbar-brand img {
+    width: 120px;
+    height: 65px;
+}
+/* added by Tirthankar */
+.compare .subheading{
+    border-bottom: 1px solid grey;
+    width: 80%;
+    display: block;
+    margin: auto;
+}
+.compare .comp-btn{
+    display: flex;
+    gap: 5%;
+    justify-content: center;
+    align-items: center;
+    
+}

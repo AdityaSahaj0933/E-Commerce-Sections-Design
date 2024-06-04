@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .hero {
+            width: 100%;
+            min-height: 74vh;
+            background-image: linear-gradient(45deg, rgb(43 24 183 / 85%), rgb(41 87 125 / 0%)), url("./comingSoon.jpg");
+            background-position: center;
+            /*background-size: cover;*/
+            padding: 10px 8%;
+            text-align: center;
+            color: #fff;
+            background-size: 100% 430px;
+            background-repeat: no-repeat;
+        }
+
+        .subscribeBtn {
+            background: linear-gradient(#6a33ff, #351a80);
+            color: #fff;
+            font-size: 16px;
+            padding: 16px 30px;
+            border-radius: 30px;
+            border: 0;
+            outline: 0;
+            cursor: pointer;
+        }
+
+        .content {
+            margin: 15% auto 0;
+        }
+
+        .content h1 {
+            font-size: 65px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            margin-left: 10%;
+        }
+
+        .content h4 {
+            font-size: 25px;
+            font-weight: 100;
+            display: flex;
+            justify-content: space-between;
+            margin-left: 10%;
+        }
+
+        .details {
+            width: 55%;
+            max-width: 600px;
+            height: 55px;
+            background: #fff;
+            margin: 0px 0 0 36px;
+            display: flex;
+            align-items: center;
+            border-radius: 40px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+            padding: 0;
+            justify-content: space-between;
+        }
+
+        .details input {
+            display: flex;
+            padding: 14px 12px;
+            font-size: 16px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+        }
+
+        .details .subscribeBtn {
+            padding: 0px;
+            width: 33%;
+            height: 55px;
+            border-radius: 40px;
+        }
+
+        .details input::placeholder {
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <div class="content">
+            <h1>Coming Soon</h1>
+            <h4>Get Notified When Service Starts</h4>
+            <div class="details"><input placeholder="Email Address" type="email" /><button class="subscribeBtn"
+                    type="submit">Subscribe</button></div>
+        </div>
+    </div>
+</body>
+
+</html>

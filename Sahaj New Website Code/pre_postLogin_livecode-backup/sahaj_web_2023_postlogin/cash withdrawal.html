@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Withdrawal</title>
+
+    <!-- bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+    <style>
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+
+
+        .input-group input::placeholder {
+            color: black;
+            font-size: 14px;
+
+        }
+
+        .asterisk::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 115px;
+            color: #f00
+        }
+
+        .asterisk-C::after {
+            content: '*';
+            position: absolute;
+            top: 3px;
+            left: 100px;
+            color: #f00
+        }
+
+        .form-select {
+            font-size: 14px;
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+
+    <div class="container bg-white mt-5 shadow">
+        <div class="heading py-3">
+            <h6>Cash Withdrawal</h6>
+            <h6>AEPS Wallet balance: <span class="text-danger"> ₹ 199.5.00</span> </h6>
+        </div>
+        <section>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Aadhar Number">
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Customer Name">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Mobile Number">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Email">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="row mt-4">
+
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="input-group asterisk-C">
+                            <input type="text" id="customerid" class="form-control"
+                                aria-describedby="passwordHelpInline" placeholder="Cash Amount">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="titleSelect">
+                            <option selected disabled>Bank Name </option>
+                            <option value="mr">Axis</option>
+                            <option value="ms">HDFC</option>
+                           
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <select class="form-select" id="titleSelect">
+                            <option selected disabled>Select Device Type </option>
+                            <option value="mr">Mantra</option>
+                            <option value="ms">Mantra Iris</option>
+                            <option value="mrs">Startok</option>
+                            <option value="dr">Morpho</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-outline-danger">Capture Finger</button>
+                </div>
+            </div>
+        </section>
+        <button type="button" class="btn btn-danger my-3">Submit</button>
+
+    </div>
+
+</body>
+
+</html>
