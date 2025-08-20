@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Trip Explorer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .navbar {
+            transition: background 0.5s ease;
+            background: transparent;
+            padding: 0px;
+        }
+        .navbar-nav{
+            gap: 8px !important;
+        }
+
+        .navbar.scrolled {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.65));
+            transition: background 0.3s ease;
+        }
+
+
+        .hero {
+            position: relative;
+            background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80") no-repeat center center/cover;
+            height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 150px;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            /* Overlay with 50% opacity */
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+
+        .trip-card {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            ;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .trip-card:hover {
+            box-shadow: 0 4px 15px rgba(255, 115, 0, 0.3);
+        }
+
+        .trip-card i {
+            color: var(--clr);
+        }
+
+        /* Navbar glass effect */
+        .glass-navbar {
+            background-color: rgba(255, 255, 255, 0.1);
+            /* Transparent background */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        /* Nav links hover */
+        .navbar-nav .nav-link {
+            position: relative;
+            padding: 3px 4px !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #f0ad4e !important;
+            /* Change to your highlight color */
+        }
+
+        /* Dropdown menu styling */
+        .dropdown-menu {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-menu {
+            border-radius: 18px;
+            padding: 10px;
+
+        }
+
+        .dropdown-item {
+            padding: 8px 16px;
+            border-radius: 18px;
+        }
+
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #FF7300;
+            color: #ffffff;
+        }
+
+        .common-button {
+            text-decoration: none;
+            line-height: 1;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, .05);
+            background-color: #fff;
+            color: #121212;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .common-button-decor {
+            position: absolute;
+            inset: 0;
+            background-color: var(--clr);
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+            z-index: 0;
+        }
+
+        .common-button-content {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .common-button__icon {
+            width: 48px;
+            height: 40px;
+            background-color: var(--clr);
+            display: grid;
+            place-items: center;
+        }
+
+        .common-button__text {
+            display: inline-block;
+            transition: color 0.2s;
+            padding: 2px 1.5rem;
+            padding-left: 0.75rem;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        .common-button:hover .common-button__text {
+            color: #fff;
+        }
+
+        .common-button:hover .common-button-decor {
+            transform: translateX(0);
+        }
+
+
+
+
+
+        /* .common-background-button:hover {
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            border: 2px solid #FF7300;
+            color: #FF7300;
+        } */
+
+
+        .travel-categories-section {
+            width: 100%;
+            overflow: scroll;
+            border-radius: 18px;
+        }
+
+        .travel-categories-form-section {
+            border-radius: 18px !important;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            /* transparent white */
+            backdrop-filter: blur(18px);
+            /* blur effect */
+            -webkit-backdrop-filter: blur(12px);
+            /* Safari support */
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            /* border: 2px solid #FF7300; */
+            /* subtle border */
+        }
+
+
+        .hide-scrollbar {
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* IE and Edge */
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari, Opera */
+        }
+
+        .lobcard-custom {
+            min-height: 100px !important;
+            min-width: 200px;
+            border-radius: 18px;
+            border: none;
+        }
+
+        .lobcard-custom .card-text {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .lobcard-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .lobcard-bottom-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .lobcard-custom:hover .lobcard-bottom-img {
+            transform: scale(1.1) translate(-6px, -3px);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+
+        .trip-tab.active {
+            background-color: #FF7300;
+            color: rgb(255, 255, 255) !important;
+        }
+
+        .special-fare-card:hover {
+            cursor: pointer;
+        }
+
+        /* Hide default button styling and hover effect */
+        .trip-tab {
+            cursor: pointer;
+            background-color: transparent !important;
+            border: none;
+            padding: 0.5rem 1rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Radio circle style */
+        .radio-circle {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #FF7300;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            color: #FF7300;
+        }
+
+        .radio-circle:hover {
+            color: #FF7300 !important;
+        }
+
+        /* Fill circle only on active tab */
+        .trip-tab.active .radio-circle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 8px;
+            height: 8px;
+            background-color: #FF7300;
+            border-radius: 50%;
+        }
+
+
+
+        .upcoming-open-trips-container {
+            border: 2px solid #FF7300;
+            border-radius: 16px;
+            padding: 3rem 2rem 2rem;
+            position: relative;
+            margin-top: 4rem;
+            background-color: #fff;
+        }
+
+        .upcoming-open-trips-heading {
+            position: absolute;
+            top: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            padding: 0 1rem;
+        }
+
+        .upcoming-search-btn {
+            position: absolute;
+            bottom: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gradient-button {
+            display: inline-block;
+            color: #FF7300;
+            border: 2px solid #FF7300;
+            border-radius: 10px;
+            padding: 0.55rem 1.3rem;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(255, 115, 0, 0.3);
+        }
+
+        .gradient-button:hover {
+            background: #FF7300;
+            color: #fff;
+            border-color: #FF7300;
+            box-shadow: 0 6px 18px rgba(255, 115, 0, 0.4);
+        }
+
+        .secret-place-container-parent {
+            position: relative;
+            border: 2px solid #FF7300;
+            border-radius: 18px;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .secret-place-container-heading {
+            position: absolute;
+            top: -1.5rem;
+            background-color: white;
+            padding: 0 1rem;
+        }
+
+        .secret-place-container {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 280px;
+            height: 380px;
+        }
+
+        /* Black background overlay */
+        .overlay-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 99%);
+        }
+
+        .secret-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .secret-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(252, 85, 0, 0.8), transparent);
+            color: #fff;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .secret-place-container:hover .secret-overlay {
+            transform: translateY(0);
+        }
+
+        .secret-heading {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            color: #fff;
+            z-index: 100;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .secret-description {
+            color: #fff;
+            font-size: 0.85rem;
+            margin: 5px 0 0;
+        }
+
+        .swiper-slide {
+            width: 300px !important;
+        }
+
+
+        .collage-card {
+            position: relative;
+            color: white;
+            padding: 20px;
+            height: 250px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .collage-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2));
+            z-index: 0;
+        }
+
+        .collage-card h5,
+        .collage-card a {
+            position: relative;
+            z-index: 1;
+        }
+
+        .collage-card a {
+            text-decoration: none;
+            color: #FFB74D;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .collage-card a:hover {
+            color: #FFA000;
+        }
+
+        .download-app-wrapper {
+            background-color: aqua;
+            border-radius: 18px;
+        }
+
+        .download-app-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .download-app-subtitle {
+            font-size: 1.1rem;
+            color: #495057;
+        }
+
+        .download-app-image {
+            max-width: 350px;
+        }
+
+        .download-app-qr {
+            max-width: 120px;
+        }
+
+        .custom-store-button .common-button-content {
+            width: 100%;
+            border: 2px solid #FF7300;
+        }
+
+        .custom-store-button:hover .common-button-content {
+            color: #ffffff;
+        }
+
+        .store-subtitle {
+            font-size: 10px;
+            /* color: #ccc; */
+            margin-bottom: 1px;
+            letter-spacing: 0.5px;
+        }
+
+        .store-title {
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1;
+            /* color: white; */
+        }
+
+        @media (max-width: 576px) {
+            .custom-store-button {
+                justify-content: center;
+            }
+        }
+
+        .btn-google {
+            background-color: #111;
+            border: 1px solid #000;
+            padding: 16px 16px 6px 48px;
+            font-size: 16px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-google:hover {
+            background-color: #333;
+            text-decoration: none;
+        }
+
+        .btn-google::before {
+            content: "";
+            background-image: url('https://4.bp.blogspot.com/-52U3eP2JDM4/WSkIT1vbUxI/AAAAAAAArQA/iF1BeARv2To-2FGQU7V6UbNPivuv_lccACLcB/s30/nexus2cee_ic_launcher_play_store_new-1.png');
+            background-size: cover;
+            width: 30px;
+            height: 30px;
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+        }
+
+        .btn-google::after {
+            content: "GET IT ON";
+            font-size: 10px;
+            font-weight: 400;
+            position: absolute;
+            top: 4px;
+            left: 48px;
+            color: #ccc;
+        }
+
+        .btn-apple {
+            background-color: #111;
+            border: 1px solid #000;
+            padding: 16px 16px 6px 48px;
+            font-size: 16px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-apple:hover {
+            background-color: #333;
+            text-decoration: none;
+        }
+
+        .btn-apple::before {
+            content: "";
+            background-image: url('../IMG/apple-logo-png_seeklogo-9833-removebg-preview.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 26px;
+            height: 30px;
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #ffffff !important;
+        }
+
+        .btn-apple::after {
+            content: "Download on the";
+            font-size: 10px;
+            font-weight: 400;
+            position: absolute;
+            top: 4px;
+            left: 48px;
+            color: #eee;
+        }
+
+        .download-app-section {
+            position: relative;
+            background: url('https://images.pexels.com/photos/13570156/pexels-photo-13570156.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center/cover;
+            color: white;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        /* Overlay for darkening the background */
+        .download-app-section .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            /* semi-transparent black */
+            z-index: 10;
+        }
+
+        /* Make sure content is above the overlay */
+        .content-wrapper {
+            position: relative;
+            z-index: 15;
+        }
+
+        /* Optional: adjust heading and text color for visibility */
+        .info-wrapper h2 {
+            color: #fff;
+        }
+
+        .info-wrapper p {
+            color: #ddd;
+        }
+
+
+        .faq-section-container {
+            border: 2px solid #FF7300;
+            border-radius: 16px;
+            padding: 3rem 2rem 2rem;
+            position: relative;
+            background-color: #fff;
+
+        }
+
+        .faq-section-container-heading {
+            position: absolute;
+            top: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            padding: 0 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Transparent Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-white" href="#">
+                <img src="./IMG/OpentripOrangeLogo-removebg-preview.png" alt="OpenTrip Logo" width="135" height="80"
+                    class="d-inline-block align-middle" />
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#">
+                            <!-- <i class="bi bi-house-door me-1"></i> -->
+                            Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <!-- <i class="bi bi-info-circle me-1"></i> -->
+                             About Us
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-buildings me-2"></i>Company
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-lightbulb me-2"></i>Vision
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-people me-2"></i>Team
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-heart-pulse me-2"></i>Corporate Social Responsibility
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-megaphone me-2"></i>Press
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <!-- <i class="bi bi-box-seam me-1"></i> -->
+                             Products
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-airplane me-2"></i>Flight</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-building me-2"></i>Hotels</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-geo-alt me-2"></i>Domestic</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-globe2 me-2"></i>International
+                                    Holidays</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-map me-2"></i>Short Tours</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-bus-front me-2"></i>Bus</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-train-front me-2"></i>Rail</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-taxi-front me-2"></i>Taxi</a></li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <!-- <i class="bi bi-gear me-1"> </i> -->
+                            Services
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-currency-exchange me-2"></i>Forex</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i
+                                        class="bi bi-file-earmark-person me-2"></i>Passport</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-clipboard-check me-2"></i>Visa</a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <!-- <i class="bi bi-geo-alt me-1"></i>  -->
+                            Locate Us
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-shop-window me-2"></i>Sahaj Store
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-building me-2"></i>Opentrip Store
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-geo-alt me-2"></i>Opentrip Office
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#">
+                            <!-- <i class="bi bi-pencil-square me-1"></i> -->
+                            Blog</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <!-- <i class="bi bi-telephone-fill me-1"></i> -->
+                             Contact Us
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-telephone-outbound me-2"></i>Call Us
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-phone-vibrate me-2"></i>Click to Call
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-chat-left-dots me-2"></i>Chat
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-envelope-open me-2"></i>Email
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                            <!-- <i class="bi bi-translate me-1"></i> -->
+                            Language
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    English
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    Hindi
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    Odia
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    Bangla
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">More...
+                                </a>
+                            </li>
+                        </ul>
+
+                    </li>
+                    <li class="nav-item">
+                        <button class="common-button" style="--clr: #FF7300;">
+                            <span class="common-button-decor"></span>
+                            <div class="common-button-content">
+                                <div class="common-button__icon">
+                                    <i class="bi bi-box-arrow-in-right text-white fs-5"></i>
+                                </div>
+                                <span class="common-button__text">Login</span>
+                            </div>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero d-flex flex-column">
+        <!-- Travel Categories Section -->
+        <div class="travel-categories-section container d-flex flex-nowrap overflow-auto hide-scrollbar gap-3 py-3">
+            <!-- Flights -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Flights</h5>
+                    <p class="card-text text-muted mb-0">
+                        Get up to 25% off on domestic and international flights
+                    </p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_flights_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Flights_icon" />
+            </div>
+
+            <!-- Hotels -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Hotels</h5>
+                    <p class="card-text text-muted mb-0">
+                        Up to 30% on 10L+ stays
+                    </p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_hotels_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Hotels_icon" />
+            </div>
+
+            <!-- Buses -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Buses</h5>
+                    <p class="card-text text-muted mb-0">
+                        Flat 12% off on first booking
+                    </p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_bus_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Buses_icon" />
+            </div>
+
+            <!-- Trains -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Trains</h5>
+                    <p class="card-text text-muted mb-0">New on Cleartrip</p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_trains_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Trains_icon" />
+            </div>
+
+            <!-- Packages -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Packages</h5>
+                    <p class="card-text text-muted mb-0">
+                        Thailand, Dubai, Kashmir and more starting 13999
+                    </p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_packages_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Packages_icon" />
+            </div>
+
+            <!-- Packages -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Packages</h5>
+                    <p class="card-text text-muted mb-0">
+                        Thailand, Dubai, Kashmir and more starting 13999
+                    </p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_packages_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Packages_icon" />
+            </div>
+
+            <!-- Packages -->
+            <div class="card h-100 position-relative overflow-hidden lobcard-custom text-start p-3">
+                <div class="card-body position-relative z-1 p-0">
+                    <h5 class="card-title fw-bold fs-4 mb-2 text-dark">Packages</h5>
+                    <p class="card-text text-muted mb-0">
+                        Thailand, Dubai, Kashmir and more starting 13999
+                    </p>
+                </div>
+                <img src="https://rukmini-ct.flixcart.com/f_auto,w_148,h_95,dpr_4/offermgmt-prod/offermgmt/images/banner/desktop_lob_packages_nov.png"
+                    class="position-absolute bottom-0 end-0 lobcard-bottom-img" alt="Packages_icon" />
+            </div>
+        </div>
+
+        <!-- <div class="hero-content">
+            <h1>Explore the World with Open Trips</h1>
+            <p class="lead">
+                Discover curated group adventures and connect with new friends.
+            </p>
+            <a href="#" class="btn btn-primary btn-lg mt-3">Start Your Journey</a>
+        </div> -->
+
+        <div class="travel-categories-form-section container bg-white py-2 px-4 shadow rounded mb-5">
+
+            <!-- Trip Type Tabs -->
+            <div
+                class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3">
+
+                <!-- Nav Tabs -->
+                <ul class="nav nav-pills mb-2 mb-md-0" id="tripTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <span class="nav-link trip-tab active" id="oneway-tab" data-value="oneway">
+                            <span class="radio-circle"></span> One Way
+                        </span>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <span class="nav-link trip-tab" id="roundtrip-tab" data-value="roundtrip">
+                            <span class="radio-circle"></span> Round Trip
+                        </span>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <span class="nav-link trip-tab" id="multicity-tab" data-value="multicity">
+                            <span class="radio-circle"></span> Multi City
+                        </span>
+                    </li>
+                </ul>
+
+                <!-- Description -->
+                <p class="mb-0 ms-md-3 small pe-3">Some info about the Flight.</p>
+            </div>
+
+            <!-- Flight Search Form -->
+            <div class="position-relative" style="height: 100%; min-height: 200px;">
+                <form class="h-100">
+                    <div class="row g-4">
+                        <!-- Left Side: From & To -->
+                        <div class="col-md-6">
+                            <div class="row g-2">
+                                <!-- From City -->
+                                <div class="col-6 position-relative">
+                                    <label for="fromCity" class="form-label text-start d-block">From</label>
+                                    <input type="text" id="fromCity"
+                                        class="form-control text-dark fs-5 py-2 text-start w-100"
+                                        placeholder="Enter Departure City">
+                                    <small class="text-muted fw-semibold d-block text-start mt-2 small ps-2">
+                                        E.g., DEL, Delhi Airport
+                                    </small>
+
+                                    <!-- Swap Button -->
+                                    <button type="button"
+                                        class="btn btn-outline-secondary rounded-circle position-absolute"
+                                        title="Swap Cities"
+                                        style="top: 50%; left: 100%; transform: translateX(-50%) translateY(-50%); background-color: white; z-index: 100;">
+                                        <i class="bi bi-arrow-left-right"></i>
+                                    </button>
+                                </div>
+
+                                <!-- To City -->
+                                <div class="col-6 position-relative">
+                                    <label for="fromCity" class="form-label text-start d-block">To</label>
+                                    <input type="text" id="fromCity"
+                                        class="form-control text-dark fs-5 text-start w-100 ps-4"
+                                        placeholder="Enter Departure City">
+                                    <small class="text-muted fw-semibold d-block text-start mt-2 small ps-2">
+                                        E.g., BLR, Bengaluru Airport
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Right Side: Departure, Return, Travellers -->
+                        <div class="col-md-6">
+                            <div class="row g-3">
+                                <!-- Departure -->
+                                <div class="col-md-4">
+                                    <label for="departure" class="form-label text-start">Departure</label>
+                                    <input type="date" id="departure"
+                                        class="form-control text-dark fs-6 py-2 text-start w-100">
+                                </div>
+
+                                <!-- Return -->
+                                <div class="col-md-4">
+                                    <label for="return" class="form-label">Return</label>
+                                    <input type="date" id="return"
+                                        class="form-control text-dark fs-6 py-2 text-start w-100">
+                                </div>
+
+                                <!-- Travellers & Class -->
+                                <div class="col-md-4">
+                                    <label for="travellers" class="form-label">Travellers & Class</label>
+                                    <input type="text" id="travellers"
+                                        class="form-control text-dark fs-6 py-2 text-start w-100"
+                                        placeholder="e.g., 1 Adult, Economy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Search Button -->
+                    <div class="position-absolute bottom-0 start-0 end-0 text-center p-1">
+                        <button class="common-button" style="--clr: #FF7300;">
+                            <span class="common-button-decor"></span>
+                            <div class="common-button-content">
+                                <div class="common-button__icon">
+                                    <i class="bi bi-search text-white fs-5"></i>
+                                </div>
+                                <span class="common-button__text">Search Flights</span>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Trip Cards -->
+    <section class="py-5 d-flex">
+        <div class="upcoming-open-trips-container container position-relative">
+            <!-- Heading overlapping top border -->
+            <h2 class="upcoming-open-trips-heading text-center fw-bold">Upcoming Open Trips</h2>
+
+            <!-- Description -->
+            <p class="mx-auto text-center text-muted mb-4" style="max-width: 600px;">
+                Explore our curated selection of upcoming trips, perfect for solo travelers, friends, or family.
+                Discover destinations, dates, and deals tailored to your wanderlust.
+            </p>
+
+            <!-- Trip Cards -->
+            <div class="row g-3">
+                <!-- Repeat this block for each trip -->
+                <div class="col-md-3">
+                    <div class="card trip-card border-0"
+                        style="border-radius: 18px; background-color: #fff; overflow: hidden;">
+                        <img src="https://images.pexels.com/photos/1271619/pexels-photo-1271619.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            class="card-img-top" alt="Trip 1"
+                            style="border-top-left-radius: 18px; border-top-right-radius: 18px; height: 180px; object-fit: cover;" />
+
+                        <div class="card-body px-4 py-3">
+                            <h5 class="card-title fw-bold mb-2 text-dark">Hiking</h5>
+
+                            <p class="mb-1 text-muted small">
+                                <i class="bi bi-calendar-event me-1" style="color: #FF7300;"></i> 15–30 Aug 2025
+                            </p>
+                            <p class="mb-3 small">
+                                <i class="bi bi-geo-alt-fill me-1" style="color: #FF7300;"></i> Peru, Argentina
+                            </p>
+
+                            <p class="card-text text-secondary mb-4" style="font-size: 0.95rem;">
+                                Explore ancient Incan trails, breathtaking valleys.
+                            </p>
+
+                            <a href="#" class="gradient-button">Join Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card trip-card border-0"
+                        style="border-radius: 18px; background-color: #fff; overflow: hidden;">
+                        <img src="https://images.pexels.com/photos/1274922/pexels-photo-1274922.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            class="card-img-top" alt="Trip 1"
+                            style="border-top-left-radius: 18px; border-top-right-radius: 18px; height: 180px; object-fit: cover;" />
+
+                        <div class="card-body px-4 py-3">
+                            <h5 class="card-title fw-bold mb-2 text-dark">Bali Adventure</h5>
+
+                            <p class="mb-1 text-muted small">
+                                <i class="bi bi-calendar-event me-1" style="color: #FF7300;"></i> 15–20 June 2025
+                            </p>
+                            <p class="mb-3 small">
+                                <i class="bi bi-geo-alt-fill me-1" style="color: #FF7300;"></i> Bali, Indonesia
+                            </p>
+
+                            <p class="card-text text-secondary mb-4" style="font-size: 0.95rem;">
+                                Discover pristine beaches, vibrant local culture.
+                            </p>
+
+                            <a href="#" class="gradient-button">Join Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card trip-card border-0"
+                        style="border-radius: 18px; background-color: #fff; overflow: hidden;">
+                        <img src="https://images.pexels.com/photos/439440/pexels-photo-439440.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            class="card-img-top" alt="Trip 2"
+                            style="border-top-left-radius: 18px; border-top-right-radius: 18px; height: 180px; object-fit: cover;" />
+
+                        <div class="card-body px-4 py-3">
+                            <h5 class="card-title fw-bold mb-2 text-dark">Trekking in Nepal</h5>
+
+                            <p class="mb-1 text-muted small">
+                                <i class="bi bi-calendar-event me-1" style="color: #FF7300;"></i> 1–15 October 2025
+                            </p>
+                            <p class="mb-3 small">
+                                <i class="bi bi-geo-alt-fill me-1" style="color: #FF7300;"></i> Nepal, Himalayas
+                            </p>
+
+                            <p class="card-text text-secondary mb-4" style="font-size: 0.95rem;">
+                                Embark on a thrilling trek through the rugged Himalayan trails.
+                            </p>
+
+                            <a href="#" class="gradient-button">Join Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card trip-card border-0"
+                        style="border-radius: 18px; background-color: #fff; overflow: hidden;">
+                        <img src="https://images.pexels.com/photos/1004359/pexels-photo-1004359.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            class="card-img-top" alt="Trip 3"
+                            style="border-top-left-radius: 18px; border-top-right-radius: 18px; height: 180px; object-fit: cover;" />
+
+                        <div class="card-body px-4 py-3">
+                            <h5 class="card-title fw-bold mb-2 text-dark">Santorini Getaway</h5>
+
+                            <p class="mb-1 text-muted small">
+                                <i class="bi bi-calendar-event me-1" style="color: #FF7300;"></i> 10–17 August 2025
+                            </p>
+                            <p class="mb-3 small">
+                                <i class="bi bi-geo-alt-fill me-1" style="color: #FF7300;"></i> Santorini, Greece
+                            </p>
+
+                            <p class="card-text text-secondary mb-4" style="font-size: 0.95rem;">
+                                Relax on the famous white-sand beaches, visit the ancient ruins.
+                            </p>
+
+                            <a href="#" class="gradient-button">Join Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Search Button overlapping bottom border -->
+            <div class="upcoming-search-btn text-center">
+                <div class="common-button-content">
+                    <button class="common-button" style="--clr: #FF7300; border: 2px solid #FF7300;">
+                        <span class="common-button-decor"></span>
+                        <div class="common-button-content">
+                            <div class="common-button__icon">
+                                <i class="bi bi-grid text-white fs-5"></i>
+                            </div>
+                            <span class="common-button__text">View All</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="container my-5">
+        <div class="row g-3" id="service-collage">
+            <!-- Cards will be injected dynamically here -->
+        </div>
+    </section>
+
+
+    <section class="py-5">
+        <div class="container secret-place-container-parent">
+            <!-- Top Header and Navigation -->
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="secret-place-container-heading">Explore Secret Places</h3>
+                <!-- Description -->
+                <p class="text-start text-muted" style="max-width: 600px;    margin-bottom: 0px;">
+                    Explore our curated selection of upcoming trips, perfect for solo travelers, friends, or family.
+                    Discover destinations, dates, and deals tailored to your wanderlust.
+                </p>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-dark btn-sm gradient-button" id="swiper-prev"
+                        style="border-radius: 18px;">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-outline-dark btn-sm gradient-button" id="swiper-next"
+                        style="border-radius: 18px;">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+
+                    <!-- Card 1 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/1232594/pexels-photo-1232594.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Mountain View" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Majestic Alps</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Discover the majestic peaks of the Alps. Hike through breathtaking alpine meadows,
+                                    enjoy the serene beauty of glacial lakes, and witness the dramatic mountain scenery
+                                    that will leave you in awe.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/2827374/pexels-photo-2827374.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Forest Escape" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Enchanted Forest Retreat</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Escape into the heart of a mystical forest, where towering trees, vibrant foliage,
+                                    and the soothing sound of birdsong await. Perfect for those looking to disconnect
+                                    from the noise and reconnect with nature.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/697244/pexels-photo-697244.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Secret Cove" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Secluded Beach Cove</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Tucked away from the bustling crowds, this hidden beach cove offers crystal-clear
+                                    waters, golden sands, and the perfect place to unwind. Ideal for sunbathing,
+                                    swimming, or just enjoying the peace of the ocean.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/119777/pexels-photo-119777.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Mountain Range" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">The Grand Canyon</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    A natural wonder like no other, the Grand Canyon offers stunning vistas, unique rock
+                                    formations, and unforgettable hiking experiences. Marvel at the beauty of one of the
+                                    earth’s greatest landscapes.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/287240/pexels-photo-287240.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Snowy Peak" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Snow-Capped Mountains</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Journey to the snow-capped peaks of the Andes, where snowboarding, skiing, and
+                                    pristine mountain vistas await. Escape to an adventure that combines thrills and
+                                    natural beauty like no other.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/307008/pexels-photo-307008.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Desert Adventure" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Desert Oasis</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Experience the vastness of the desert as you explore towering sand dunes, ancient
+                                    oases, and clear desert skies. A place of solitude, beauty, and adventure awaits you
+                                    in the heart of the desert.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/2108845/pexels-photo-2108845.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Tropical Paradise" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Tropical Island Getaway</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Escape to an idyllic tropical island, where white sandy beaches, turquoise waters,
+                                    and lush palm trees offer the ultimate relaxation experience. Enjoy water sports,
+                                    fresh seafood, and stunning sunsets.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/586687/pexels-photo-586687.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Waterfalls" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Hidden Waterfall Paradise</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Discover a hidden gem where waterfalls cascade down lush mountainsides into
+                                    crystal-clear pools. Hike through the jungle, swim in refreshing natural pools, and
+                                    enjoy the tranquility of untouched nature.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 9 -->
+                    <div class="swiper-slide">
+                        <div class="secret-place-container">
+                            <img src="https://images.pexels.com/photos/2087391/pexels-photo-2087391.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Cultural Experience" class="secret-img">
+                            <!-- Black background overlay -->
+                            <div class="overlay-bg"></div>
+                            <h5 class="secret-heading">Cultural Journey in Peru</h5>
+                            <div class="secret-overlay">
+                                <p class="secret-description">
+                                    Immerse yourself in the rich history and culture of Peru. Explore ancient Incan
+                                    ruins, visit vibrant local markets, and enjoy breathtaking views of the Andes as you
+                                    experience the unique beauty of this diverse country.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Download App Section -->
+    <section class="py-5">
+        <div class="container download-app-section py-5 px-4">
+            <div class="overlay"></div>
+            <div class="content-wrapper">
+                <div class="container">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap">
+
+                        <!-- Info Wrapper -->
+                        <div class="info-wrapper">
+                            <h2>Download Our App</h2>
+                            <p class="max-wdth-600px">Get the best experience with our mobile application — book tickets
+                                instantly, explore
+                                exclusive deals.</p>
+
+
+                            <!-- App Buttons -->
+                            <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+                                <a class="btn btn-google d-inline-block position-relative text-white text-decoration-none"
+                                    href="https://play.google.com/store/apps/details?id=com.yatra.base"
+                                    title="Google Play" target="_blank">Google Play</a>
+
+                                <a class="btn btn-apple d-inline-block position-relative text-white text-decoration-none"
+                                    href="https://www.apple.com/in/app-store/" title="Apple Store" target="_blank">Apple
+                                    Store</a>
+                            </div>
+                        </div>
+
+                        <!-- QR Wrapper -->
+                        <div class="qr-wrapper ms-3 mt-3 mt-sm-0">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://example.com"
+                                alt="QR Code" class="img-fluid" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section py-5">
+        <div class="container faq-section-container">
+            <h2 class="text-center faq-section-container-heading mb-4">Frequently Asked Questions</h2>
+            <!-- Description -->
+            <p class="mx-auto text-center text-muted mb-4" style="max-width: 600px;">
+                Explore our curated selection of upcoming trips, perfect for solo travelers, friends, or family.
+                Discover destinations, dates, and deals tailored to your wanderlust.
+            </p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="accordion" id="faqColumn1">
+                        <!-- FAQ 1–10 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    What is the purpose of the app?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqColumn1">
+                                <div class="accordion-body">The app helps you book travel tickets, access offers, and
+                                    manage bookings on the go.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    Is the app free to download?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqColumn1">
+                                <div class="accordion-body">Yes, the app is completely free to download on both Android
+                                    and iOS platforms.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq21-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq21">
+                                    Can I earn rewards or loyalty points?
+                                </button>
+                            </h2>
+                            <div id="faq21" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, registered users earn loyalty points on bookings which
+                                    can be redeemed later.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq22-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq22">
+                                    Is the app available in multiple languages?
+                                </button>
+                            </h2>
+                            <div id="faq22" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, the app supports several regional and international
+                                    languages for better accessibility.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq23-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq23">
+                                    Can I download my ticket or itinerary?
+                                </button>
+                            </h2>
+                            <div id="faq23" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, tickets and itineraries are available for download
+                                    directly from the app after booking.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq24-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq24">
+                                    Will I get updates on delays or schedule changes?
+                                </button>
+                            </h2>
+                            <div id="faq24" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, we send real-time notifications in case of schedule
+                                    updates or delays.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq25-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq25">
+                                    Is there a referral program?
+                                </button>
+                            </h2>
+                            <div id="faq25" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, you can invite friends and earn credits through our
+                                    referral program.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq26-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq26">
+                                    Can I check travel restrictions on the app?
+                                </button>
+                            </h2>
+                            <div id="faq26" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, travel guidelines and restrictions are displayed based
+                                    on your selected destination.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq27-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq27">
+                                    Can I use the app offline?
+                                </button>
+                            </h2>
+                            <div id="faq27" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Basic features are available offline, but booking and
+                                    updates require an internet connection.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq28-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq28">
+                                    How do I reset my password?
+                                </button>
+                            </h2>
+                            <div id="faq28" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Click “Forgot Password” on the login screen to receive a
+                                    reset link via email.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="accordion" id="faqColumn2">
+                        <!-- FAQ 11–20 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq11-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq11">
+                                    Does the app support multiple languages?
+                                </button>
+                            </h2>
+                            <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, the app supports multiple regional languages for user
+                                    convenience.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq12-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq12">
+                                    How do I contact customer support?
+                                </button>
+                            </h2>
+                            <div id="faq12" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">You can contact support directly through the app’s Help
+                                    section or via our website.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq13-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq13">
+                                    Can I book international flights through the app?
+                                </button>
+                            </h2>
+                            <div id="faq13" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, the app allows you to search and book both domestic and
+                                    international flights easily.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq14-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq14">
+                                    Does the app provide booking reminders?
+                                </button>
+                            </h2>
+                            <div id="faq14" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, the app will notify you of upcoming bookings and travel
+                                    schedules.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq15-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq15">
+                                    Can I cancel or modify my bookings through the app?
+                                </button>
+                            </h2>
+                            <div id="faq15" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, you can cancel or modify your bookings directly from
+                                    the app under 'My Bookings'.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq16-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq16">
+                                    Is my payment information safe?
+                                </button>
+                            </h2>
+                            <div id="faq16" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Absolutely. We use secure encryption protocols to protect
+                                    your personal and payment information.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq17-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq17">
+                                    What payment methods are supported?
+                                </button>
+                            </h2>
+                            <div id="faq17" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">We accept credit/debit cards, UPI, net banking, and popular
+                                    wallets like Paytm and PhonePe.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq18-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq18">
+                                    Can I save my favorite destinations?
+                                </button>
+                            </h2>
+                            <div id="faq18" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, you can save destinations and easily access them for
+                                    future bookings.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq19-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq19">
+                                    Does the app offer exclusive deals?
+                                </button>
+                            </h2>
+                            <div id="faq19" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">Yes, you’ll find app-only deals and discounts not available
+                                    elsewhere.</div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq20-heading">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq20">
+                                    How do I update the app?
+                                </button>
+                            </h2>
+                            <div id="faq20" class="accordion-collapse collapse" data-bs-parent="#faqColumn2">
+                                <div class="accordion-body">You can update the app via the Google Play Store or Apple
+                                    App Store as new versions are released.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">
+                &copy; 2025 OpenTrip. Made with
+                <i class="bi bi-heart-fill text-danger"></i> for travelers.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-..."
+        crossorigin="anonymous"></script>
+    <script>
+        // Scroll change background
+        window.addEventListener("scroll", () => {
+            const navbar = document.querySelector(".navbar");
+            navbar.classList.toggle("scrolled", window.scrollY > 50);
+        });
+    </script>
+    <script>
+        const servicesData = [
+            {
+                title: "Adventure Tours",
+                image: "https://images.pexels.com/photos/1371360/pexels-photo-1371360.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-6"
+            },
+            {
+                title: "Luxury Retreats",
+                image: "https://images.pexels.com/photos/2533092/pexels-photo-2533092.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-6"
+            },
+            {
+                title: "India Gate",
+                image: "https://images.pexels.com/photos/19927023/pexels-photo-19927023/free-photo-of-india-gate-at-night.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load",
+                link: "#",
+                col: "col-md-2"
+            },
+            {
+                title: "Jungle Safaris",
+                image: "https://images.pexels.com/photos/917510/pexels-photo-917510.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-3"
+            },
+            {
+                title: "Long Drives",
+                image: "https://images.pexels.com/photos/754595/pexels-photo-754595.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-4"
+            },
+            {
+                title: "Ships & Cruises",
+                image: "https://images.pexels.com/photos/358229/pexels-photo-358229.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-3"
+            },
+            {
+                title: "Wellness Spas",
+                image: "https://images.pexels.com/photos/2409681/pexels-photo-2409681.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-4"
+            },
+            {
+                title: "Beach Vacations",
+                image: "https://images.pexels.com/photos/975761/pexels-photo-975761.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-8"
+            },
+            {
+                title: "Holidays",
+                image: "https://images.pexels.com/photos/883758/pexels-photo-883758.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-5"
+            },
+            {
+                title: "Sandy Beach",
+                image: "https://images.pexels.com/photos/3811336/pexels-photo-3811336.jpeg?auto=compress&cs=tinysrgb&w=1200&lazy=load",
+                link: "#",
+                col: "col-md-4"
+            },
+            {
+                title: "Beach Holidays",
+                image: "https://images.pexels.com/photos/1687122/pexels-photo-1687122.jpeg?auto=compress&cs=tinysrgb&w=1200",
+                link: "#",
+                col: "col-md-3"
+            }
+        ];
+
+        const collageContainer = document.getElementById("service-collage");
+
+        servicesData.forEach(service => {
+            const card = document.createElement("div");
+            card.className = `${service.col}`;
+
+            card.innerHTML = `
+               <div class="collage-card" style="background-image: url('${service.image}'); height:280px; background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 18px; overflow: hidden; position: relative;">
+    <h5 style="position: absolute; bottom: 50px; left: 20px; margin: 0; color:white">${service.title}</h5>
+    <a href="${service.link}" style="position: absolute; bottom: 20px; left: 20px; color: #FFB74D; font-weight: 500; text-decoration: none;">Visit here →</a>
+</div>
+
+            `;
+
+            collageContainer.appendChild(card);
+        });
+    </script>
+
+
+    <!-- Swiper + Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper Init Script -->
+    <script>
+        const swiper = new Swiper(".mySwiper", {
+            slidesPerView: "auto",
+            spaceBetween: 0,
+            navigation: {
+                nextEl: "#swiper-next",
+                prevEl: "#swiper-prev",
+            },
+        });
+    </script>
+</body>
+
+</html>
