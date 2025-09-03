@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gas Bill Payment</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="common_styles.css" />
+  </head>
+  <body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <i class="bi bi-fire"></i> MyApp
+        </a>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-2">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="custom-breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">All Services</a></li>
+          <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Gas</li>
+        </ol>
+      </nav>
+
+      <div class="mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow rounded-3 p-3">
+              <div class="card-body">
+                <h3 class="text-center mb-5">Gas Bill Payment</h3>
+
+                <!-- Operator -->
+                <div class="form-group">
+                  <input
+                    list="gasList"
+                    id="gasOperator"
+                    class="custom-input"
+                    placeholder="Please select Gas Provider"
+                  />
+                  <label for="gasOperator" class="form-label-slide">
+                    Select Gas Provider :
+                  </label>
+                  <datalist id="gasList">
+                    <option value="Indane Gas"></option>
+                    <option value="HP Gas"></option>
+                    <option value="Bharat Gas"></option>
+                    <option value="Adani Gas"></option>
+                  </datalist>
+                  <div id="operatorError" class="form-error"></div>
+                </div>
+
+                <!-- Customer ID -->
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="customerId"
+                    class="custom-input"
+                    placeholder="Enter Customer ID / BP Number / Consumer Code"
+                  />
+                  <label for="customerId" class="form-label-slide">
+                    Customer ID / BP Number / Consumer Code :
+                  </label>
+                  <div id="customerError" class="form-error"></div>
+                </div>
+
+                <!-- Amount -->
+                <div class="form-group">
+                  <input
+                    type="number"
+                    id="amount"
+                    class="custom-input"
+                    placeholder="Enter Amount"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                  />
+                  <label for="amount" class="form-label-slide">Amount :</label>
+                  <div id="amountError" class="form-error"></div>
+                </div>
+
+                <!-- Pay Button -->
+                <div style="text-align: right">
+                  <button
+                    type="button"
+                    class="btn btn-warning"
+                    onclick="payGas()"
+                  >
+                    Pay
+                  </button>
+                </div>
+
+                <!-- Error Message -->
+                <div class="alert alert-danger mt-4 d-none" id="invalidCustomer">
+                  Incorrect/invalid customer account !!
+                </div>
+
+                <!-- Receipt -->
+                <div class="alert alert-success mt-4 d-none" id="receipt">
+                  <h5>Payment Successful ✅</h5>
+                  <p><strong>Provider:</strong> <span id="rOperator"></span></p>
+                  <p><strong>Customer ID:</strong> <span id="rCustomer"></span></p>
+                  <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+                  <p><strong>Status:</strong> Amount debited from SKASH wallet</p>
+                  <p><em>SKASH pin verified & payment confirmed</em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function payGas() {
+        const operator = document.getElementById("gasOperator").value.trim();
+        const customerId = document.getElementById("customerId").value.trim();
+        const amount = document.getElementById("amount").value.trim();
+
+        // Reset
+        document.getElementById("operatorError").textContent = "";
+        document.getElementById("customerError").textContent = "";
+        document.getElementById("amountError").textContent = "";
+        document.getElementById("invalidCustomer").classList.add("d-none");
+        document.getElementById("receipt").classList.add("d-none");
+
+        if (!operator) {
+          document.getElementById("operatorError").textContent =
+            "Please select a Gas Provider !!";
+          return;
+        }
+        if (!customerId) {
+          document.getElementById("customerError").textContent =
+            "Please enter Customer ID / BP No / Consumer Code !!";
+          return;
+        }
+        if (!amount || isNaN(amount) || amount <= 0) {
+          document.getElementById("amountError").textContent =
+            "Enter a valid amount !!";
+          return;
+        }
+
+        // Mock invalid case
+        if (customerId.startsWith("99")) {
+          document.getElementById("invalidCustomer").classList.remove("d-none");
+          return;
+        }
+
+        // Success
+        document.getElementById("rOperator").textContent = operator;
+        document.getElementById("rCustomer").textContent = customerId;
+        document.getElementById("rAmount").textContent = amount;
+        document.getElementById("receipt").classList.remove("d-none");
+      }
+    </script>
+  </body>
+</html>

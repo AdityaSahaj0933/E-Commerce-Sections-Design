@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electricity Bill Payment</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="common_styles.css" />
+  </head>
+  <body class="bg-light">
+    <!-- Example Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <i class="bi bi-bootstrap-fill"></i> MyApp
+        </a>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-2">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="custom-breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">All Services</a></li>
+          <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Electricity Bill Payment
+          </li>
+        </ol>
+      </nav>
+
+      <div class="mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow rounded-3 p-3">
+              <div class="card-body">
+                <h3 class="text-center mb-5">Electricity Bill Payment</h3>
+
+                <!-- Electricity Board -->
+                <div class="form-group">
+                  <input
+                    list="boardList"
+                    id="board"
+                    class="custom-input"
+                    placeholder="Please select your electricity board"
+                  />
+                  <label for="board" class="form-label-slide">
+                    Select Electricity Board :
+                  </label>
+                  <datalist id="boardList">
+                    <option value="Adani Electricity"></option>
+                    <option value="Tata Power"></option>
+                    <option value="BSES Rajdhani"></option>
+                    <option value="BSES Yamuna"></option>
+                    <option value="MSEB"></option>
+                  </datalist>
+                  <div id="boardError" class="form-error"></div>
+                </div>
+
+                <!-- Customer ID -->
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="customerId"
+                    class="custom-input"
+                    placeholder="Enter your Customer ID"
+                  />
+                  <label for="customerId" class="form-label-slide">
+                    Customer ID :
+                  </label>
+                  <div id="customerError" class="form-error"></div>
+                </div>
+
+                <!-- Bill Details Section (Shown after fetching) -->
+                <div class="alert alert-info d-none" id="billSection">
+                  <p><strong>Bill Amount:</strong> ₹<span id="billAmount"></span></p>
+                  <p><strong>Due Date:</strong> <span id="dueDate"></span></p>
+                </div>
+
+                <!-- No Dues Message -->
+                <div class="alert alert-success d-none" id="noDues">
+                  <strong>No dues ✅</strong>
+                </div>
+
+                <!-- Pay Now -->
+                <div style="text-align: right">
+                  <button
+                    type="button"
+                    class="btn btn-warning"
+                    onclick="fetchBill()"
+                    id="fetchBtn"
+                  >
+                    Fetch Bill
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-warning d-none"
+                    onclick="processPayment()"
+                    id="payBtn"
+                  >
+                    Pay Now
+                  </button>
+                </div>
+
+                <!-- Receipt -->
+                <div class="alert alert-success mt-4 d-none" id="receipt">
+                  <h5>Payment Successful ✅</h5>
+                  <p><strong>Board:</strong> <span id="rBoard"></span></p>
+                  <p><strong>Customer ID:</strong> <span id="rCustomerId"></span></p>
+                  <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+                  <p><strong>Status:</strong> Amount debited from SKASH wallet</p>
+                  <p><em>Commission credited to SM’s SKASH</em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function fetchBill() {
+        const board = document.getElementById("board").value.trim();
+        const customerId = document.getElementById("customerId").value.trim();
+
+        document.getElementById("boardError").textContent = "";
+        document.getElementById("customerError").textContent = "";
+
+        if (!board) {
+          document.getElementById("boardError").textContent =
+            "Please select an electricity board !!";
+          return;
+        }
+        if (!customerId) {
+          document.getElementById("customerError").textContent =
+            "Please enter a valid customer ID !!";
+          return;
+        }
+
+        // Simulated backend response
+        const hasDues = Math.random() > 0.5; // randomly show dues or no dues
+
+        document.getElementById("billSection").classList.add("d-none");
+        document.getElementById("noDues").classList.add("d-none");
+
+        if (!hasDues) {
+          document.getElementById("noDues").classList.remove("d-none");
+          document.getElementById("payBtn").classList.add("d-none");
+          return;
+        }
+
+        // Show bill details
+        const billAmount = Math.floor(Math.random() * 1000) + 200;
+        const dueDate = new Date();
+        dueDate.setDate(dueDate.getDate() + 7);
+
+        document.getElementById("billAmount").textContent = billAmount;
+        document.getElementById("dueDate").textContent =
+          dueDate.toLocaleDateString();
+
+        document.getElementById("billSection").classList.remove("d-none");
+        document.getElementById("payBtn").classList.remove("d-none");
+      }
+
+      function processPayment() {
+        const board = document.getElementById("board").value.trim();
+        const customerId = document.getElementById("customerId").value.trim();
+        const amount = document.getElementById("billAmount").textContent;
+
+        setTimeout(() => {
+          document.getElementById("rBoard").textContent = board;
+          document.getElementById("rCustomerId").textContent = customerId;
+          document.getElementById("rAmount").textContent = amount;
+          document.getElementById("receipt").classList.remove("d-none");
+        }, 800);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FASTag Recharge</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="common_styles.css" />
+  </head>
+  <body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <i class="bi bi-truck-front-fill"></i> MyApp
+        </a>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-2">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="custom-breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">All Services</a></li>
+          <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            FASTag Recharge
+          </li>
+        </ol>
+      </nav>
+
+      <div class="mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow rounded-3 p-3">
+              <div class="card-body">
+                <h3 class="text-center mb-5">FASTag Recharge</h3>
+
+                <!-- Bank/Issuer -->
+                <div class="form-group">
+                  <input
+                    list="issuerList"
+                    id="issuer"
+                    class="custom-input"
+                    placeholder="Please select issuer/bank"
+                  />
+                  <label for="issuer" class="form-label-slide">
+                    Select Issuer / Bank :
+                  </label>
+                  <datalist id="issuerList">
+                    <option value="HDFC Bank FASTag"></option>
+                    <option value="ICICI Bank FASTag"></option>
+                    <option value="Axis Bank FASTag"></option>
+                    <option value="Paytm Payments Bank FASTag"></option>
+                    <option value="SBI FASTag"></option>
+                  </datalist>
+                  <div id="issuerError" class="form-error"></div>
+                </div>
+
+                <!-- Vehicle Registration -->
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="vehicleNo"
+                    class="custom-input"
+                    placeholder="Enter Vehicle Registration No."
+                  />
+                  <label for="vehicleNo" class="form-label-slide">
+                    Vehicle Registration No. :
+                  </label>
+                  <div id="vehicleError" class="form-error"></div>
+                </div>
+
+                <!-- Amount -->
+                <div class="form-group">
+                  <input
+                    type="number"
+                    id="amount"
+                    class="custom-input"
+                    placeholder="Enter Amount"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                  />
+                  <label for="amount" class="form-label-slide">Amount :</label>
+                  <div id="amountError" class="form-error"></div>
+                </div>
+
+                <!-- Confirm Button -->
+                <div style="text-align: right">
+                  <button type="button" class="btn btn-warning" onclick="confirmFastag()">
+                    Confirm
+                  </button>
+                </div>
+
+                <!-- Error for invalid vehicle -->
+                <div class="alert alert-danger mt-4 d-none" id="vehicleInvalid">
+                  Incorrect/invalid Customer account !!
+                </div>
+
+                <!-- Receipt -->
+                <div class="alert alert-success mt-4 d-none" id="receipt">
+                  <h5>FASTag Payment Successful ✅</h5>
+                  <p><strong>Issuer:</strong> <span id="rIssuer"></span></p>
+                  <p><strong>Vehicle No:</strong> <span id="rVehicle"></span></p>
+                  <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+                  <p><strong>Status:</strong> Redirecting to SKASH page...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function confirmFastag() {
+        const issuer = document.getElementById("issuer").value.trim();
+        const vehicleNo = document.getElementById("vehicleNo").value.trim();
+        const amount = document.getElementById("amount").value.trim();
+
+        document.getElementById("issuerError").textContent = "";
+        document.getElementById("vehicleError").textContent = "";
+        document.getElementById("amountError").textContent = "";
+        document.getElementById("vehicleInvalid").classList.add("d-none");
+        document.getElementById("receipt").classList.add("d-none");
+
+        if (!issuer) {
+          document.getElementById("issuerError").textContent =
+            "Please select an issuer/bank !!";
+          return;
+        }
+        if (!vehicleNo) {
+          document.getElementById("vehicleError").textContent =
+            "Please enter vehicle registration number !!";
+          return;
+        }
+        if (!amount || isNaN(amount) || amount <= 0) {
+          document.getElementById("amountError").textContent =
+            "Enter a valid amount !!";
+          return;
+        }
+
+        // Mock error check: if vehicle no is too short, show error
+        if (vehicleNo.length < 6) {
+          document.getElementById("vehicleInvalid").classList.remove("d-none");
+          return;
+        }
+
+        // Success flow
+        document.getElementById("rIssuer").textContent = issuer;
+        document.getElementById("rVehicle").textContent = vehicleNo;
+        document.getElementById("rAmount").textContent = amount;
+
+        document.getElementById("receipt").classList.remove("d-none");
+
+        // Mock redirect to SKASH page
+        setTimeout(() => {
+          alert("Redirecting to SKASH page for payment...");
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile Postpaid Recharge</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Common Styles -->
+    <link rel="stylesheet" href="common_styles.css" />
+
+    <style>
+      .dropdown-menu {
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      /* Allow the label to float even if it's not immediately after the input */
+      .form-group .custom-input:focus ~ .form-label-slide,
+      .form-group .custom-input:not(:placeholder-shown) ~ .form-label-slide {
+        top: -8px;
+        left: 12px;
+        font-size: 0.75rem;
+        color: var(--primary-color);
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <!-- Example Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <i class="bi bi-bootstrap-fill"></i> MyApp
+        </a>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-2">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="custom-breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">All Services</a></li>
+          <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Mobile Postpaid Recharge
+          </li>
+        </ol>
+      </nav>
+
+      <div class="mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow rounded-3 p-3">
+              <div class="card-body">
+                <h3 class="text-center mb-5">Mobile Postpaid Recharge</h3>
+
+                <!-- Biller -->
+                <div class="form-group">
+                  <input
+                    list="billerList"
+                    id="biller"
+                    class="custom-input"
+                    placeholder="Please select the biller"
+                  />
+                  <label for="biller" class="form-label-slide">
+                    Select Biller (Operator) :
+                  </label>
+                  <datalist id="billerList">
+                    <option value="Airtel"></option>
+                    <option value="Jio"></option>
+                    <option value="Vi (Vodafone Idea)"></option>
+                    <option value="BSNL"></option>
+                  </datalist>
+                  <div id="billerError" class="form-error"></div>
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="mobile"
+                    maxlength="10"
+                    class="custom-input"
+                    placeholder="Please enter your mobile number"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)"
+                  />
+                  <label for="mobile" class="form-label-slide"
+                    >Mobile Number :</label
+                  >
+                  <div id="mobileError" class="form-error"></div>
+                </div>
+
+                <!-- Demo DropDown -->
+                <div class="form-group dropdown">
+                  <input
+                    type="text"
+                    id="demo-dropDown"
+                    class="custom-input dropdown-toggle"
+                    placeholder="Please enter your Demo DropDown"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  />
+                  <ul
+                    class="dropdown-menu w-100"
+                    aria-labelledby="demo-dropDown"
+                  >
+                    <li><a class="dropdown-item" href="#">Option 1</a></li>
+                    <li><a class="dropdown-item" href="#">Option 2</a></li>
+                    <li><a class="dropdown-item" href="#">Option 3</a></li>
+                    <li><a class="dropdown-item" href="#">Option 3</a></li>
+                  </ul>
+                  <!-- fix 'for' -->
+                  <label for="demo-dropDown" class="form-label-slide"
+                    >Demo DropDown :</label
+                  >
+                  <!-- give the error a unique id -->
+                  <div id="demoDropDownError" class="form-error"></div>
+                </div>
+
+                <!-- Demo DropDown -->
+                <!-- <div class="form-group">
+                  <input
+                    type="text"
+                    id="demo-dropDown"
+                    maxlength="10"
+                    class="custom-input"
+                    placeholder="Please enter your Demo DropDown"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)"
+                  />
+                  <label for="mobile" class="form-label-slide"
+                    >Demo DropDown :</label
+                  >
+                  <div id="demo-dropDown" class="form-error"></div>
+                </div> -->
+
+                <!-- Recharge + Plans -->
+                <div
+                  class="form-group d-flex align-items-stretch"
+                  style="gap: 10px; margin-bottom: 0px"
+                >
+                  <!-- Plans -->
+                  <div
+                    class="dropdown flex-grow-1"
+                    style="flex: 0 0 59%; height: 45px !important"
+                  >
+                    <button
+                      class="btn btn-outline-primary dropdown-toggle w-100 h-100"
+                      type="button"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      View Plans
+                    </button>
+                    <ul class="dropdown-menu custom-dropdown w-100">
+                      <li>
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          onclick="selectPlan(199)"
+                          >₹199 – 1GB/day (28 days)</a
+                        >
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          onclick="selectPlan(399)"
+                          >₹399 – 1.5GB/day (56 days)</a
+                        >
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          onclick="selectPlan(599)"
+                          >₹599 – 2GB/day (84 days)</a
+                        >
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Amount -->
+                  <div class="form-group" style="flex: 0 0 39%">
+                    <input
+                      type="number"
+                      id="amount"
+                      class="custom-input"
+                      placeholder="Enter Amount"
+                      maxlength="10"
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)"
+                    />
+                    <label for="amount" class="form-label-slide"
+                      >Amount :</label
+                    >
+                    <div id="amountError" class="form-error"></div>
+                  </div>
+                </div>
+
+                <!-- Pay Now -->
+                <div style="text-align: right">
+                  <button
+                    type="button"
+                    class="btn btn-warning"
+                    onclick="processRecharge()"
+                  >
+                    Pay Now
+                  </button>
+                </div>
+
+                <!-- Receipt -->
+                <div class="alert alert-success mt-4 d-none" id="receipt">
+                  <h5>Payment Successful ✅</h5>
+                  <p><strong>Biller:</strong> <span id="rBiller"></span></p>
+                  <p><strong>Mobile No:</strong> <span id="rMobile"></span></p>
+                  <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+                  <p>
+                    <strong>Status:</strong> Amount debited from SKASH wallet
+                  </p>
+                  <p><em>Commission credited to SM’s SKASH</em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function selectPlan(amount) {
+        document.getElementById("amount").value = amount;
+        document.getElementById("amountError").textContent = "";
+      }
+
+      function processRecharge() {
+        let valid = true;
+
+        const biller = document.getElementById("biller").value.trim();
+        const mobile = document.getElementById("mobile").value.trim();
+        const amount = document.getElementById("amount").value.trim();
+
+        document.getElementById("billerError").textContent = "";
+        document.getElementById("mobileError").textContent = "";
+        document.getElementById("amountError").textContent = "";
+
+        if (!biller) {
+          document.getElementById("billerError").textContent =
+            "Please select a biller !!";
+          valid = false;
+        }
+        if (!/^\d{10}$/.test(mobile)) {
+          document.getElementById("mobileError").textContent =
+            "Enter a valid 10-digit mobile number !!";
+          valid = false;
+        }
+        if (!amount || amount <= 0) {
+          document.getElementById("amountError").textContent =
+            "Enter a valid amount !!";
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        setTimeout(() => {
+          document.getElementById("rBiller").textContent = biller;
+          document.getElementById("rMobile").textContent = mobile;
+          document.getElementById("rAmount").textContent = amount;
+          document.getElementById("receipt").classList.remove("d-none");
+        }, 800);
+      }
+    </script>
+
+    <script>
+      document
+        .querySelectorAll("#demo-dropDown + .dropdown-menu .dropdown-item")
+        .forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("demo-dropDown").value = this.textContent;
+          });
+        });
+    </script>
+    <!-- <script>
+      const billers = ["Airtel", "Jio", "Vi (Vodafone Idea)", "BSNL"];
+      const input = document.getElementById("billerInput");
+      const dropdown = document.getElementById("billerDropdown");
+      const selectedText = document.getElementById("selectedBiller");
+
+      // Show matching billers
+      input.addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+        dropdown.innerHTML = "";
+
+        if (query.length >= 2) {
+          const matches = billers.filter((biller) =>
+            biller.toLowerCase().includes(query)
+          );
+
+          if (matches.length > 0) {
+            matches.forEach((match) => {
+              const li = document.createElement("li");
+              li.innerHTML = `<a class="dropdown-item" href="#">${match}</a>`;
+              li.onclick = () => {
+                input.value = match;
+                selectedText.textContent = "Selected Biller: " + match;
+                dropdown.innerHTML = "";
+              };
+              dropdown.appendChild(li);
+            });
+          } else {
+            const li = document.createElement("li");
+            li.innerHTML = `<span class="dropdown-item disabled">No matches found</span>`;
+            dropdown.appendChild(li);
+          }
+        }
+      });
+    </script> -->
+  </body>
+</html>

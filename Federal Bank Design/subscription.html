@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Payment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="common_styles.css" />
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="bi bi-box"></i> MyApp</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow rounded-3 p-3">
+        <div class="card-body">
+          <h3 class="text-center mb-5">Subscription Payment</h3>
+
+          <!-- Subscription -->
+          <div class="form-group">
+            <input list="subList" id="subscription" class="custom-input" placeholder="Please select Subscription" />
+            <label for="subscription" class="form-label-slide">Select Subscription :</label>
+            <datalist id="subList">
+              <option value="Netflix"></option>
+              <option value="Amazon Prime"></option>
+              <option value="Disney+ Hotstar"></option>
+            </datalist>
+            <div id="subError" class="form-error"></div>
+          </div>
+
+          <!-- Mobile/Plan -->
+          <div class="form-group">
+            <input type="text" id="plan" class="custom-input" placeholder="Enter Mobile/Plan/Pack Name"/>
+            <label for="plan" class="form-label-slide">Plan/Pack :</label>
+            <div id="planError" class="form-error"></div>
+          </div>
+
+          <!-- Amount -->
+          <div class="form-group">
+            <input type="number" id="amount" class="custom-input" placeholder="Enter Amount" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+            <label for="amount" class="form-label-slide">Amount :</label>
+            <div id="amountError" class="form-error"></div>
+          </div>
+
+          <!-- Pay -->
+          <div class="text-end">
+            <button type="button" class="btn btn-warning" onclick="paySub()">Pay</button>
+          </div>
+
+          <!-- Receipt -->
+          <div class="alert alert-success mt-4 d-none" id="receipt">
+            <h5>Payment Successful ✅</h5>
+            <p><strong>Subscription:</strong> <span id="rSub"></span></p>
+            <p><strong>Plan:</strong> <span id="rPlan"></span></p>
+            <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+            <p><em>Validity & benefits applied. SKASH debited, Master Wallet deducted, Money receipt generated, Commission credited ✅</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function paySub(){
+  const sub=document.getElementById("subscription").value.trim();
+  const plan=document.getElementById("plan").value.trim();
+  const amount=document.getElementById("amount").value.trim();
+
+  document.getElementById("subError").textContent="";
+  document.getElementById("planError").textContent="";
+  document.getElementById("amountError").textContent="";
+  document.getElementById("receipt").classList.add("d-none");
+
+  if(!sub){document.getElementById("subError").textContent="Please select Subscription !!";return;}
+  if(!plan){document.getElementById("planError").textContent="Enter Plan/Pack !!";return;}
+  if(!amount || isNaN(amount) || amount<=0){document.getElementById("amountError").textContent="Enter valid amount !!";return;}
+
+  document.getElementById("rSub").textContent=sub;
+  document.getElementById("rPlan").textContent=plan;
+  document.getElementById("rAmount").textContent=amount;
+  document.getElementById("receipt").classList.remove("d-none");
+}
+</script>
+</body>
+</html>

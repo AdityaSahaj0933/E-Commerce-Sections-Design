@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Payment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Hospital Payment</a>
+    </div>
+  </nav>
+
+  <!-- Secondary Nav -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light border">
+    <div class="container-fluid">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="all_services.html">All Services</a>
+      <a class="nav-link text-danger" href="logout.html">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="card shadow-lg">
+      <div class="card-header bg-success text-white">
+        Hospital Bill Payment
+      </div>
+      <div class="card-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Patient ID / Reference No / Mobile</label>
+            <input type="text" class="form-control" placeholder="Enter details" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Patient Name</label>
+            <input type="text" class="form-control" placeholder="Enter Patient Name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Bill Amount</label>
+            <input type="number" class="form-control" placeholder="Enter Amount" required>
+          </div>
+          <button type="submit" class="btn btn-warning w-100 mb-2">Continue</button>
+          <button type="submit" class="btn btn-success w-100">Confirm & Pay</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

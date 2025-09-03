@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPS Contribution</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="common_styles.css" />
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="bi bi-wallet2"></i> MyApp</a>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow p-3">
+        <div class="card-body">
+          <h3 class="text-center mb-5">NPS Contribution</h3>
+
+          <!-- Operator -->
+          <div class="form-group">
+            <input list="billerList" id="biller" class="custom-input" placeholder="Please select Biller/Operator" />
+            <label for="biller" class="form-label-slide">Select Biller :</label>
+            <datalist id="billerList">
+              <option value="Protean CRA"></option>
+              <option value="Karvy CRA"></option>
+            </datalist>
+            <div id="billerError" class="form-error"></div>
+          </div>
+
+          <!-- PRAN/Mobile -->
+          <div class="form-group">
+            <input type="text" id="pran" class="custom-input" placeholder="Enter PRAN (12 digits) / Mobile (10 digits)" />
+            <label for="pran" class="form-label-slide">PRAN / Mobile :</label>
+            <div id="pranError" class="form-error"></div>
+          </div>
+
+          <!-- DOB -->
+          <div class="form-group">
+            <input type="date" id="dob" class="custom-input"/>
+            <label for="dob" class="form-label-slide">Date of Birth :</label>
+            <div id="dobError" class="form-error"></div>
+          </div>
+
+          <!-- Tier -->
+          <div class="form-group">
+            <select id="tier" class="custom-input">
+              <option value="">Select Tier</option>
+              <option value="Tier 1">Tier 1</option>
+              <option value="Tier 2">Tier 2</option>
+            </select>
+            <label for="tier" class="form-label-slide">Tier :</label>
+            <div id="tierError" class="form-error"></div>
+          </div>
+
+          <!-- Amount -->
+          <div class="form-group">
+            <input type="number" id="amount" class="custom-input" placeholder="Enter Contribution Amount" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+            <label for="amount" class="form-label-slide">Amount :</label>
+            <div id="amountError" class="form-error"></div>
+          </div>
+
+          <!-- Pay -->
+          <div class="text-end">
+            <button type="button" class="btn btn-warning" onclick="payNPS()">Pay</button>
+          </div>
+
+          <!-- Receipt -->
+          <div class="alert alert-success mt-4 d-none" id="receipt">
+            <h5>Contribution Successful ✅</h5>
+            <p><strong>Biller:</strong> <span id="rBiller"></span></p>
+            <p><strong>PRAN/Mobile:</strong> <span id="rPran"></span></p>
+            <p><strong>Tier:</strong> <span id="rTier"></span></p>
+            <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+            <p><em>SKASH debited, Master Wallet deducted, Receipt generated, Commission credited ✅</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function payNPS(){
+  const biller=document.getElementById("biller").value.trim();
+  const pran=document.getElementById("pran").value.trim();
+  const dob=document.getElementById("dob").value.trim();
+  const tier=document.getElementById("tier").value.trim();
+  const amount=document.getElementById("amount").value.trim();
+
+  document.getElementById("billerError").textContent="";
+  document.getElementById("pranError").textContent="";
+  document.getElementById("dobError").textContent="";
+  document.getElementById("tierError").textContent="";
+  document.getElementById("amountError").textContent="";
+  document.getElementById("receipt").classList.add("d-none");
+
+  if(!biller){document.getElementById("billerError").textContent="Select biller !!";return;}
+  if(!pran || (pran.length!==12 && pran.length!==10)){document.getElementById("pranError").textContent="Enter valid PRAN/Mobile !!";return;}
+  if(!dob){document.getElementById("dobError").textContent="Enter DOB !!";return;}
+  if(!tier){document.getElementById("tierError").textContent="Select Tier !!";return;}
+  if(!amount || isNaN(amount) || amount<=0){document.getElementById("amountError").textContent="Enter valid amount !!";return;}
+
+  document.getElementById("rBiller").textContent=biller;
+  document.getElementById("rPran").textContent=pran;
+  document.getElementById("rTier").textContent=tier;
+  document.getElementById("rAmount").textContent=amount;
+  document.getElementById("receipt").classList.remove("d-none");
+}
+</script>
+</body>
+</html>

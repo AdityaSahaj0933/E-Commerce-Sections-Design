@@ -1,0 +1,168 @@
+/* ===============================
+   THEME VARIABLES
+=============================== */
+:root {
+  --primary-color: #ffc107;
+  --primary-hover: #ffca2c;
+  --text-color: #212529;
+  --secondary-color: #6c757d;
+  --error-color: #dc3545;
+  --bg-color: #fffbea;
+  --input-bg: #ffffff;
+  --border-color: #e6db9f;
+}
+
+body {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+/* ===============================
+   COMMON INPUT + FORM ELEMENTS
+=============================== */
+.form-group {
+  position: relative;
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+.custom-input,
+.dropdown .btn {
+  width: 100%;
+  height: 45px !important;
+  padding: 12px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+.custom-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: none;
+  outline: none;
+}
+
+.custom-input::placeholder {
+  color: var(--secondary-color);
+  opacity: 0.6;
+}
+
+/* Floating Label */
+.form-label-slide {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+  background: var(--input-bg);
+  padding: 0 4px;
+  transition: 0.3s ease all;
+  pointer-events: none;
+}
+
+.custom-input:focus + .form-label-slide,
+.custom-input:not(:placeholder-shown) + .form-label-slide {
+  top: -8px;
+  left: 12px;
+  font-size: 0.75rem;
+  color: var(--primary-color);
+}
+
+.form-error {
+  font-size: 0.85rem;
+  margin-top: 4px;
+  color: var(--error-color);
+}
+
+/* ===============================
+   DROPDOWNS
+=============================== */
+.custom-dropdown {
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.custom-dropdown .dropdown-item {
+  color: #212529;
+  font-weight: 500;
+}
+
+.custom-dropdown .dropdown-item:hover {
+  background-color: var(--primary-color) !important;
+  border-radius: 6px;
+  color: #000;
+}
+
+.dropdown-menu {
+  border-radius: 6px;
+  padding: 6px 6px;
+  border: 1px solid var(--primary-hover);
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: var(--primary-hover) !important;
+  border-radius: 6px;
+  color: #000;
+}
+
+/* Input group adjustments */
+.input-group .dropdown-toggle {
+  border-radius: 6px 0 0 6px;
+}
+.input-group .custom-input {
+  border-radius: 0 6px 6px 0;
+}
+
+/* ===============================
+   BUTTONS
+=============================== */
+.btn-warning {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-color);
+}
+.btn-warning:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--text-color);
+}
+
+/* ===============================
+   BREADCRUMB
+=============================== */
+.custom-breadcrumb .breadcrumb a {
+  text-decoration: none;
+  color: #0d6efd;
+}
+.custom-breadcrumb .breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   NUMBER INPUT (REMOVE SPINNERS)
+=============================== */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  -webkit-appearance: none;
+}
+
+/* Prevent autofill/focus background color change */
+input.custom-input {
+  background-color: #fff !important;
+}
+
+/* Specifically for Chrome autofill */
+input.custom-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #000 !important; /* keep text visible */
+}
