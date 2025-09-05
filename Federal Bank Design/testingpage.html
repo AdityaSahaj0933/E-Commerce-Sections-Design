@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cable TV Bill Payment</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="common_styles.css" />
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-tv"></i> MyApp</a>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-2">
+      <nav aria-label="breadcrumb" class="custom-breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">All Services</a></li>
+          <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Cable TV</li>
+        </ol>
+      </nav>
+
+      <div class="mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6 col-lg-5">
+            <div class="card shadow rounded-3 p-3">
+              <div class="card-body">
+                <h3 class="text-center mb-4">Cable TV Bill Payment</h3>
+
+                <!-- Operator dropdown -->
+                <div class="form-group dropdown mb-4">
+                  <input
+                    type="text"
+                    id="cable-operator"
+                    class="custom-input dropdown-toggle"
+                    placeholder="Select Operator"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    readonly
+                  />
+                  <ul class="dropdown-menu w-100">
+                    <li>
+                      <a class="dropdown-item" href="#" data-operator="Airtel"
+                        >Airtel</a
+                      >
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="#" data-operator="Jio"
+                        >Jio</a
+                      >
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="#" data-operator="BSNL"
+                        >BSNL</a
+                      >
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="#" data-operator="Vodafone"
+                        >Vodafone</a
+                      >
+                    </li>
+                  </ul>
+                  <label for="cable-operator" class="form-label-slide"
+                    >Select Operator :</label
+                  >
+                  <div id="cableOperatorError" class="form-error"></div>
+                </div>
+
+                <!-- Dynamic inputs container -->
+                <div id="dynamicFields"></div>
+
+                <!-- Amount field (was missing in your last snippet) -->
+                <div class="form-group mb-4">
+                  <input
+                    type="number"
+                    id="amount"
+                    class="custom-input"
+                    placeholder="Enter Amount"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                  />
+                  <label for="amount" class="form-label-slide">Amount :</label>
+                  <div id="amountError" class="form-error"></div>
+                </div>
+
+                <!-- Pay button -->
+                <div class="text-end">
+                  <button
+                    type="button"
+                    class="btn btn-warning"
+                    onclick="payCable()"
+                  >
+                    Pay
+                  </button>
+                </div>
+
+                <!-- Receipt -->
+                <div class="alert alert-success mt-4 d-none" id="receipt">
+                  <h5>Payment Successful ✅</h5>
+                  <p><strong>Operator:</strong> <span id="rOperator"></span></p>
+                  <p id="rConsumersBlock">
+                    <strong>Fields:</strong> <span id="rConsumer"></span>
+                  </p>
+                  <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+                  <p>
+                    <em
+                      >SKASH debited, Master Wallet deducted, Money receipt
+                      generated, Commission credited ✅</em
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap Bundle (must be loaded before using bootstrap Dropdown API) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Operator -> fields mapping -->
+    <script>
+      const operatorFields = {
+        Airtel: ["Customer ID", "Card Number", "Registered Mobile Number"],
+        Jio: ["Customer ID"],
+        BSNL: ["STB Number", "Card Number"],
+        Vodafone: ["Subscriber Code", "Mobile Number"],
+      };
+    </script>
+
+    <!-- Dropdown click handler + dynamic field generation -->
+    <script>
+      (function () {
+        const group = document.querySelector(".form-group.dropdown");
+        if (!group) return;
+
+        const input = group.querySelector("input.custom-input");
+        const items = group.querySelectorAll(".dropdown-menu .dropdown-item");
+        const container = document.getElementById("dynamicFields");
+        const toggler = group.querySelector("[data-bs-toggle='dropdown']");
+
+        // Helper to create fields
+        function renderFieldsFor(operator) {
+          container.innerHTML = ""; // clear old
+          const fields = operatorFields[operator] || [];
+
+          fields.forEach((field, index) => {
+            const fieldId = `consumerField${index}`;
+            const errorId = `consumerError${index}`;
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "form-group mb-4";
+
+            wrapper.innerHTML = `
+              <input type="text" id="${fieldId}" class="custom-input" placeholder="Enter ${field}" />
+              <label class="form-label-slide" for="${fieldId}">${field} :</label>
+              <div id="${errorId}" class="form-error mb-3"></div>
+            `;
+
+            container.appendChild(wrapper);
+          });
+
+          // focus first field if created
+          const first = container.querySelector("input");
+          if (first) first.focus();
+        }
+
+        items.forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            const operator = this.dataset.operator || this.textContent.trim();
+            input.value = operator;
+
+            // render dynamic inputs
+            renderFieldsFor(operator);
+
+            // clear any operator error
+            document.getElementById("cableOperatorError").textContent = "";
+
+            // hide dropdown via bootstrap api
+            const dd = bootstrap.Dropdown.getOrCreateInstance(toggler);
+            dd.hide();
+          });
+        });
+      })();
+    </script>
+
+    <!-- Validation & pay logic -->
+    <script>
+      function payCable() {
+        const operator = document.getElementById("cable-operator").value.trim();
+        const container = document.getElementById("dynamicFields");
+        const amountEl = document.getElementById("amount");
+        const amount = amountEl ? amountEl.value.trim() : "";
+
+        // reset
+        document.getElementById("cableOperatorError").textContent = "";
+        document.getElementById("amountError").textContent = "";
+        document.getElementById("receipt").classList.add("d-none");
+
+        // operator check
+        if (!operator) {
+          document.getElementById("cableOperatorError").textContent =
+            "Please select an operator !!";
+          return;
+        }
+
+        // validate dynamic fields
+        let valid = true;
+        const inputs = container.querySelectorAll("input");
+        inputs.forEach((input, i) => {
+          const err = document.getElementById("consumerError" + i);
+          if (err) err.textContent = "";
+          if (!input.value.trim()) {
+            if (err)
+              err.textContent = `Please enter ${input.placeholder.replace(
+                "Enter ",
+                ""
+              )} !!`;
+            valid = false;
+          }
+        });
+
+        // amount check
+        if (!amount || isNaN(amount) || Number(amount) <= 0) {
+          document.getElementById("amountError").textContent =
+            "Enter a valid amount !!";
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        // success: prepare receipt (show all dynamic values)
+        document.getElementById("rOperator").textContent = operator;
+        const values = Array.from(inputs).map(
+          (i) => `${i.placeholder.replace("Enter ", "")}: ${i.value.trim()}`
+        );
+        document.getElementById("rConsumer").textContent = values.join(" | ");
+        document.getElementById("rAmount").textContent =
+          Number(amount).toFixed(0);
+        document.getElementById("receipt").classList.remove("d-none");
+      }
+    </script>
+  </body>
+</html>

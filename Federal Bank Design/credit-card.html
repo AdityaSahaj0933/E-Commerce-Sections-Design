@@ -5,155 +5,394 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Credit Card Bill Payment</title>
 
-    <!-- Bootstrap 5 CSS -->
+    <!-- Bootstrap CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-
-    <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
     />
-
-    <!-- Common Styles -->
     <link rel="stylesheet" href="common_styles.css" />
+
+    <style>
+      /* Stepper */
+      .stepper {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+      }
+      .step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+      }
+      .step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -50%;
+        width: 100%;
+        height: 3px;
+        background: #ddd;
+        transform: translateY(-50%);
+        z-index: -1;
+      }
+      .step.active:not(:last-child)::after {
+        background: #ffc107;
+      }
+      .circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 5px;
+        color: #333;
+      }
+      .active .circle {
+        background: #ffc107;
+        color: #000;
+      }
+      .step-text {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .active .step-text {
+        font-weight: 600;
+        color: #ffc107;
+      }
+
+      /* Slide steps */
+      .form-step {
+        transition: transform 0.6s ease, opacity 0.6s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+      }
+      .step-container {
+        position: relative;
+        min-height: 350px;
+      }
+      .hidden-step {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(100%);
+      }
+      .active-step {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateX(0);
+      }
+      .slide-left {
+        transform: translateX(-100%);
+      }
+
+      /* Buttons */
+      .btn-custom {
+        background-color: #ffc107;
+        border: none;
+      }
+      .btn-custom:hover {
+        background-color: #e0a800;
+      }
+      .btn-outline-custom {
+        border: 1px solid #ffc107;
+        color: #ffc107;
+      }
+      .btn-outline-custom:hover {
+        background-color: #ffc107;
+        color: #000;
+      }
+
+      /* Confirm Box */
+      .confirm-box {
+        background: #fff9e6;
+        border: 1px solid #ffe58f;
+        border-radius: 8px;
+        padding: 15px;
+      }
+      .confirm-box p {
+        margin-bottom: 6px;
+      }
+      .confirm-box {
+        background: #fff9e6;
+        border: 1px solid #ffe58f;
+        border-radius: 8px;
+        padding: 15px 20px;
+      }
+
+      .confirm-box .row {
+        align-items: center;
+      }
+
+      .confirm-box .col-4 {
+        font-size: 14px;
+      }
+
+      .confirm-box .col-8 {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      /* Stepper */
+      .stepper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+      }
+
+      .step .circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-weight: 600;
+        color: #333;
+        z-index: 2;
+        position: relative;
+      }
+
+      .step.active .circle {
+        background: #ffc107;
+        color: #000;
+      }
+
+      /* Connecting line */
+      .step::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        height: 4px;
+        width: 100%;
+        background: #ddd;
+        z-index: 1;
+      }
+
+      .step:last-child::after {
+        display: none;
+      }
+
+      .step.active::after {
+        background: #ffc107;
+      }
+    </style>
   </head>
   <body class="bg-light">
-    <!-- Example Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-          <i class="bi bi-credit-card-2-front-fill"></i> MyApp
-        </a>
-      </div>
-    </nav>
+    <!-- ✅ Header -->
+    <div id="header"></div>
 
-    <div class="container-fluid mt-2">
-      <!-- Breadcrumb -->
+    <div class="container-fluid mt-2 px-4 py-2">
+      <!-- ✅ Breadcrumb -->
       <nav aria-label="breadcrumb" class="custom-breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="#">All Services</a></li>
           <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item">
+            <a href="#">Fast Recharge & Bill Payments</a>
+          </li>
           <li class="breadcrumb-item active" aria-current="page">
-            Credit Card Bill Payment
+            Credit Card
           </li>
         </ol>
       </nav>
 
-      <div class="mt-5">
-        <div class="row justify-content-center">
-          <div class="col-md-6 col-lg-5">
-            <div class="card shadow rounded-3 p-3">
-              <div class="card-body">
-                <h3 class="text-center mb-5">Credit Card Bill Payment</h3>
-
-                <!-- Credit Card Bank/Operator -->
-                <div class="form-group">
-                  <input
-                    list="bankList"
-                    id="bank"
-                    class="custom-input"
-                    placeholder="Please select bank/operator"
-                  />
-                  <label for="bank" class="form-label-slide">
-                    Select Bank / Operator :
-                  </label>
-                  <datalist id="bankList">
-                    <option value="HDFC Bank"></option>
-                    <option value="ICICI Bank"></option>
-                    <option value="SBI Card"></option>
-                    <option value="Axis Bank"></option>
-                    <option value="Kotak Mahindra Bank"></option>
-                  </datalist>
-                  <div id="bankError" class="form-error"></div>
-                </div>
-
-                <!-- Registered Mobile Number -->
-                <div class="form-group">
-                  <input
-                    type="text"
-                    id="regMobile"
-                    maxlength="10"
-                    class="custom-input"
-                    placeholder="Enter Registered Mobile Number"
-                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)"
-                  />
-                  <label for="regMobile" class="form-label-slide">
-                    Registered Mobile Number :
-                  </label>
-                  <div id="mobileError" class="form-error"></div>
-                </div>
-
-                <!-- Last 4 Digits of Card -->
-                <div class="form-group">
-                  <input
-                    type="text"
-                    id="cardLast4"
-                    maxlength="4"
-                    class="custom-input"
-                    placeholder="Enter Last 4 Digits of Credit Card"
-                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4)"
-                  />
-                  <label for="cardLast4" class="form-label-slide">
-                    Last 4 Digits of Card :
-                  </label>
-                  <div id="cardError" class="form-error"></div>
-                </div>
-
-                <!-- Amount -->
-                <div class="form-group">
-                  <input
-                    type="number"
-                    id="amount"
-                    class="custom-input"
-                    placeholder="Enter Amount"
-                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                  />
-                  <label for="amount" class="form-label-slide">Amount :</label>
-                  <div id="amountError" class="form-error"></div>
-                </div>
-
-                <!-- Buttons -->
-                <div style="text-align: right">
+      <!-- ✅ Left-aligned card -->
+      <div class="row justify-content-start">
+        <div class="col-md-6 col-lg-5">
+          <div class="card rounded-3 p-3 shadow-sm">
+            <div class="card-body">
+              <!-- Card header -->
+              <div
+                class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-4"
+              >
+                <div class="d-flex align-items-center">
                   <button
                     type="button"
-                    class="btn btn-warning"
-                    onclick="confirmPayment()"
-                    id="confirmBtn"
+                    class="btn btn-link text-dark p-0 me-2"
+                    onclick="history.back()"
                   >
-                    Confirm
+                    <i class="bi bi-arrow-left fs-4"></i>
                   </button>
-                  <button
-                    type="button"
-                    class="btn btn-warning d-none"
-                    onclick="processPayment()"
-                    id="payBtn"
-                  >
-                    Pay Now
-                  </button>
+                  <h5 class="mb-0 fw-semibold">Credit Card Bill Payment</h5>
+                </div>
+                <img
+                  src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png"
+                  alt="Logo"
+                  class="img-fluid"
+                  style="height: 45px; width: 30px"
+                />
+              </div>
+
+              <!-- Stepper -->
+              <div class="stepper mb-4">
+                <div class="step active" id="step1Indicator">
+                  <div class="circle">1</div>
+                </div>
+                <div class="step" id="step2Indicator">
+                  <div class="circle">2</div>
+                </div>
+              </div>
+
+              <!-- Steps -->
+              <div class="step-container">
+                <!-- Step 1 -->
+                <div class="form-step active-step" id="step1">
+                  <!-- Operator -->
+                  <div class="form-group dropdown position-relative">
+                    <input
+                      type="text"
+                      id="credit-bank"
+                      class="custom-input dropdown-toggle pe-5"
+                      placeholder="Please select Bank / Operator"
+                      data-bs-toggle="dropdown"
+                      readonly
+                    />
+                    <i class="bi bi-chevron-down dropdown-icon"></i>
+                    <ul class="dropdown-menu w-100">
+                      <li class="dropdown-item">HDFC Bank</li>
+                      <li class="dropdown-item">ICICI Bank</li>
+                      <li class="dropdown-item">SBI Card</li>
+                      <li class="dropdown-item">Axis Bank</li>
+                      <li class="dropdown-item">Kotak Mahindra Bank</li>
+                    </ul>
+                    <label for="credit-bank" class="form-label-slide"
+                      >Bank / Operator :</label
+                    >
+                    <div id="bankError" class="form-error text-danger"></div>
+                  </div>
+
+                  <!-- Mobile -->
+                  <div class="form-group">
+                    <input
+                      type="text"
+                      id="regMobile"
+                      class="custom-input"
+                      maxlength="10"
+                      placeholder="Enter 10-digit Mobile"
+                      oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+                    />
+                    <label for="regMobile" class="form-label-slide"
+                      >Registered Mobile :</label
+                    >
+                    <div id="mobileError" class="form-error text-danger"></div>
+                  </div>
+
+                  <div class="row">
+                    <!-- Last 4 Digits -->
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <input
+                          type="text"
+                          id="lastDigits"
+                          maxlength="4"
+                          class="custom-input"
+                          placeholder="Last 4 Digits"
+                        />
+                        <label for="lastDigits" class="form-label-slide"
+                          >Card Last 4 :</label
+                        >
+                        <div
+                          id="digitError"
+                          class="form-error text-danger"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <input
+                          type="number"
+                          id="amount"
+                          class="custom-input"
+                          placeholder="Enter Amount"
+                        />
+                        <label for="amount" class="form-label-slide"
+                          >Amount :</label
+                        >
+                        <div
+                          id="amountError"
+                          class="form-error text-danger"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="text-align: right">
+                    <button class="btn btn-custom" onclick="goToStep2()">
+                      Confirm
+                    </button>
+                  </div>
                 </div>
 
-                <!-- Confirm Page (Preview before final pay) -->
-                <div class="alert alert-info mt-4 d-none" id="confirmPage">
-                  <h5>Confirm Payment</h5>
-                  <p><strong>Bank:</strong> <span id="cBank"></span></p>
-                  <p><strong>Mobile No:</strong> <span id="cMobile"></span></p>
-                  <p><strong>Card (Last 4):</strong> **** **** **** <span id="cCard"></span></p>
-                  <p><strong>Amount:</strong> ₹<span id="cAmount"></span></p>
-                </div>
+                <!-- Step 2 -->
+                <div class="form-step hidden-step" id="step2">
+                  <h6 class="fw-semibold mb-3">Confirm Your Payment</h6>
+                  <div class="confirm-box">
+                    <div class="row mb-2">
+                      <div class="col-4 fw-semibold text-dark">Bank:</div>
+                      <div class="col-8" id="cBank"></div>
+                    </div>
+                    <div class="row mb-2">
+                      <div class="col-4 fw-semibold text-dark">Mobile:</div>
+                      <div class="col-8" id="cMobile"></div>
+                    </div>
+                    <div class="row mb-2">
+                      <div class="col-4 fw-semibold text-dark">
+                        Card Last 4:
+                      </div>
+                      <div class="col-8" id="cCard"></div>
+                    </div>
+                    <div class="row mb-1">
+                      <div class="col-4 fw-semibold text-dark">Amount:</div>
+                      <div class="col-8">₹<span id="cAmount"></span></div>
+                    </div>
+                  </div>
 
-                <!-- Receipt -->
-                <div class="alert alert-success mt-4 d-none" id="receipt">
-                  <h5>Payment Successful ✅</h5>
-                  <p><strong>Bank:</strong> <span id="rBank"></span></p>
-                  <p><strong>Mobile No:</strong> <span id="rMobile"></span></p>
-                  <p><strong>Card (Last 4):</strong> <span id="rCard"></span></p>
-                  <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
-                  <p><strong>Status:</strong> Amount debited from SKASH wallet</p>
-                  <p><em>Commission credited to SM’s SKASH</em></p>
+                  <div class="d-flex justify-content-between mt-4">
+                    <button
+                      class="btn btn-outline-custom"
+                      onclick="backToStep1()"
+                    >
+                      Back
+                    </button>
+                    <button class="btn btn-custom" onclick="processPayment()">
+                      Pay Now
+                    </button>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Receipt -->
+              <div class="alert alert-success mt-4 d-none" id="receipt">
+                <h5>Payment Successful ✅</h5>
+                <p><strong>Bank:</strong> <span id="rBank"></span></p>
+                <p><strong>Mobile:</strong> <span id="rMobile"></span></p>
+                <p><strong>Card:</strong> <span id="rCard"></span></p>
+                <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+                <p>
+                  <em
+                    >SKASH debited, Master Wallet deducted, Commission credited
+                    ✅</em
+                  >
+                </p>
               </div>
             </div>
           </div>
@@ -165,63 +404,103 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-      function confirmPayment() {
-        const bank = document.getElementById("bank").value.trim();
+      // ✅ Dropdown selection
+      document
+        .querySelectorAll("#credit-bank ~ .dropdown-menu .dropdown-item")
+        .forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("credit-bank").value = this.textContent;
+          });
+        });
+
+      // ✅ Step navigation
+      function goToStep2() {
+        const bank = document.getElementById("credit-bank").value.trim();
         const mobile = document.getElementById("regMobile").value.trim();
-        const cardLast4 = document.getElementById("cardLast4").value.trim();
+        const card = document.getElementById("lastDigits").value.trim();
         const amount = document.getElementById("amount").value.trim();
 
+        // Reset errors
         document.getElementById("bankError").textContent = "";
         document.getElementById("mobileError").textContent = "";
-        document.getElementById("cardError").textContent = "";
+        document.getElementById("digitError").textContent = "";
         document.getElementById("amountError").textContent = "";
 
+        let error = false;
         if (!bank) {
           document.getElementById("bankError").textContent =
-            "Please select bank/operator !!";
-          return;
+            "Please select bank";
+          error = true;
         }
-        if (!mobile || mobile.length !== 10) {
+        if (!mobile || mobile.length != 10) {
           document.getElementById("mobileError").textContent =
-            "Enter valid 10-digit mobile number !!";
-          return;
+            "Enter valid 10-digit number";
+          error = true;
         }
-        if (!cardLast4 || cardLast4.length !== 4) {
-          document.getElementById("cardError").textContent =
-            "Enter last 4 digits of credit card !!";
-          return;
+        if (!card || card.length != 4) {
+          document.getElementById("digitError").textContent =
+            "Enter last 4 digits";
+          error = true;
         }
-        if (!amount || isNaN(amount) || amount <= 0) {
+        if (!amount || amount <= 0) {
           document.getElementById("amountError").textContent =
-            "Enter a valid amount !!";
-          return;
+            "Enter valid amount";
+          error = true;
         }
 
-        // Fill confirmation
+        if (error) return;
+
+        // Fill confirm
         document.getElementById("cBank").textContent = bank;
         document.getElementById("cMobile").textContent = mobile;
-        document.getElementById("cCard").textContent = cardLast4;
+        document.getElementById("cCard").textContent = card;
         document.getElementById("cAmount").textContent = amount;
 
-        document.getElementById("confirmPage").classList.remove("d-none");
-        document.getElementById("payBtn").classList.remove("d-none");
+        // Animate
+        document.getElementById("step1").classList.remove("active-step");
+        document
+          .getElementById("step1")
+          .classList.add("hidden-step", "slide-left");
+        document.getElementById("step2").classList.remove("hidden-step");
+        document.getElementById("step2").classList.add("active-step");
+
+        document.getElementById("step1Indicator").classList.remove("active");
+        document.getElementById("step2Indicator").classList.add("active");
+      }
+
+      function backToStep1() {
+        document
+          .getElementById("step1")
+          .classList.remove("hidden-step", "slide-left");
+        document.getElementById("step1").classList.add("active-step");
+        document.getElementById("step2").classList.remove("active-step");
+        document.getElementById("step2").classList.add("hidden-step");
+        document.getElementById("step2Indicator").classList.remove("active");
+        document.getElementById("step1Indicator").classList.add("active");
       }
 
       function processPayment() {
-        const bank = document.getElementById("bank").value.trim();
-        const mobile = document.getElementById("regMobile").value.trim();
-        const cardLast4 = document.getElementById("cardLast4").value.trim();
-        const amount = document.getElementById("amount").value.trim();
+        const bank = document.getElementById("cBank").textContent;
+        const mobile = document.getElementById("cMobile").textContent;
+        const card = document.getElementById("cCard").textContent;
+        const amount = document.getElementById("cAmount").textContent;
 
         setTimeout(() => {
           document.getElementById("rBank").textContent = bank;
           document.getElementById("rMobile").textContent = mobile;
-          document.getElementById("rCard").textContent = cardLast4;
+          document.getElementById("rCard").textContent = card;
           document.getElementById("rAmount").textContent = amount;
-
           document.getElementById("receipt").classList.remove("d-none");
-        }, 800);
+        }, 600);
       }
+
+      // ✅ Load header dynamically
+      fetch("header.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("header").innerHTML = data;
+        });
     </script>
   </body>
 </html>

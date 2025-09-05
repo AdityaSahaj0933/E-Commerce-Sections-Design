@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .navbar .nav-link {
+      font-weight: 500;
+      color: #333 !important;
+    }
+
+    .navbar .nav-link.active {
+      color: var(--bs-primary) !important;
+    }
+
+    .navbar .dropdown-menu {
+      border-radius: 6px;
+    }
+  </style>
+  <body>
+    <!-- Common Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-3">
+      <div class="container-fluid">
+        <!-- Left Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="https://bbps.federalbank.co.in/assets/customer-ou/logo/fed.png"
+            alt="Logo"
+            height="30"
+            width="120"
+            class="me-2"
+          />
+        </a>
+
+        <!-- Menu Items -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="transactionsMenu"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Transactions
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="transactionsMenu">
+              <li><a class="dropdown-item" href="#">Recent</a></li>
+              <li><a class="dropdown-item" href="#">History</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="complaintsMenu"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Complaints
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="complaintsMenu">
+              <li><a class="dropdown-item" href="#">Raise Complaint</a></li>
+              <li><a class="dropdown-item" href="#">Track Status</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Right Side -->
+        <div class="d-flex align-items-center">
+          <button class="btn btn-outline-primary me-2">Sign In</button>
+          <button class="btn btn-light d-lg-none">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </body>
+</html>

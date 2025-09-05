@@ -21,56 +21,84 @@
     <link rel="stylesheet" href="common_styles.css" />
   </head>
   <body class="bg-light">
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#"> <i class="bi bi-wifi"></i> MyApp </a>
-      </div>
-    </nav>
+    <div id="header"></div>
 
-    <div class="container-fluid mt-2">
+    <div class="container-fluid mt-2 px-4 py-2">
       <!-- Breadcrumb -->
       <nav aria-label="breadcrumb" class="custom-breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="#">All Services</a></li>
           <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item">
+            <a href="#">Fast Recharge & Bill Payments</a>
+          </li>
           <li class="breadcrumb-item active" aria-current="page">
             Broadband Postpaid
           </li>
         </ol>
       </nav>
 
-      <div class="mt-5">
-        <div class="row justify-content-center">
+      <div class="">
+        <div class="row justify-content-start">
           <div class="col-md-6 col-lg-5">
-            <div class="card shadow rounded-3 p-3">
+            <div class="card rounded-3 p-3">
               <div class="card-body">
-                <h3 class="text-center mb-5">Broadband Postpaid</h3>
+                <!-- Header -->
+                <div
+                  class="d-flex justify-content-between align-items-center pb-2 pt-0 border-bottom"
+                  style="margin-bottom: 40px"
+                >
+                  <!-- Left: Back button + Title -->
+                  <div class="d-flex align-items-center">
+                    <button
+                      type="button"
+                      class="btn btn-link text-primary p-0 me-2"
+                      onclick="history.back()"
+                    >
+                      <i class="bi bi-arrow-left fs-4"></i>
+                    </button>
+                    <h5 class="mb-0 fw-semibold">Broadband Postpaid</h5>
+                  </div>
+
+                  <!-- Right: Logo -->
+                  <div>
+                    <img
+                      src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png"
+                      alt="Logo"
+                      class="img-fluid"
+                      style="height: 45px; width: 30px"
+                    />
+                  </div>
+                </div>
 
                 <!-- Operator -->
-                <div class="form-group dropdown">
+                <div class="form-group dropdown position-relative">
                   <input
                     type="text"
                     id="broadband-operator"
-                    class="custom-input dropdown-toggle"
+                    class="custom-input dropdown-toggle pe-5"
                     placeholder="Please enter your Broadband Operator Name"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
+                    readonly
                   />
+
+                  <!-- Dropdown icon -->
+                  <i class="bi bi-chevron-down dropdown-icon"></i>
+
                   <ul
                     class="dropdown-menu w-100"
-                    aria-labelledby="demo-dropDown"
+                    aria-labelledby="broadband-operator"
                   >
                     <li class="dropdown-item">Airtel</li>
                     <li class="dropdown-item">Jio</li>
                     <li class="dropdown-item">BSNL</li>
                     <li class="dropdown-item">Vodafone</li>
                   </ul>
-                  <!-- fix 'for' -->
-                  <label for="demo-dropDown" class="form-label-slide"
-                    >Broadband Operator :</label
-                  >
-                  <!-- give the error a unique id -->
+
+                  <label for="broadband-operator" class="form-label-slide">
+                    Broadband Operator :
+                  </label>
                   <div id="demoDropDownError" class="form-error"></div>
                 </div>
 
@@ -145,70 +173,94 @@
         </div>
       </div>
     </div>
-
-    <!-- Bootstrap Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-      function payBroadband() {
-        const operator = document
-          .getElementById("broadbandOperator")
-          .value.trim();
-        const broadbandId = document.getElementById("broadbandId").value.trim();
-        const amount = document.getElementById("amount").value.trim();
-
-        // Reset errors and messages
-        document.getElementById("operatorError").textContent = "";
-        document.getElementById("broadbandError").textContent = "";
-        document.getElementById("amountError").textContent = "";
-
-        ["invalidInput", "invalidCustomer", "receipt"].forEach((id) =>
-          document.getElementById(id).classList.add("d-none")
-        );
-
-        if (!operator) {
-          document.getElementById("operatorError").textContent =
-            "Please select a broadband operator !!";
-          return;
-        }
-        if (!broadbandId) {
-          document.getElementById("broadbandError").textContent =
-            "Please enter Broadband ID / Customer ID !!";
-          return;
-        }
-        if (broadbandId.length < 6) {
-          document.getElementById("invalidInput").classList.remove("d-none");
-          return;
-        }
-        if (!amount || isNaN(amount) || amount <= 0) {
-          document.getElementById("amountError").textContent =
-            "Enter a valid amount !!";
-          return;
-        }
-
-        // Mock error condition
-        if (broadbandId.startsWith("99")) {
-          document.getElementById("invalidCustomer").classList.remove("d-none");
-          return;
-        }
-
-        // Success
-        document.getElementById("rOperator").textContent = operator;
-        document.getElementById("rBroadband").textContent = broadbandId;
-        document.getElementById("rAmount").textContent = amount;
-        document.getElementById("receipt").classList.remove("d-none");
-      }
-    </script>
-
-    <script>
-      document
-        .querySelectorAll("#broadband-operator + .dropdown-menu .dropdown-item")
-        .forEach((item) => {
-          item.addEventListener("click", function (e) {
-            e.preventDefault();
-            document.getElementById("broadband-operator").value = this.textContent;
-          });
-        });
-    </script>
   </body>
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ✅ Payment validation
+    function payBroadband() {
+      const operator = document
+        .getElementById("broadband-operator")
+        .value.trim();
+      const broadbandId = document.getElementById("broadbandId").value.trim();
+      const amount = document.getElementById("amount").value.trim();
+
+      // Reset errors
+      document.getElementById("demoDropDownError").textContent = "";
+      document.getElementById("broadbandError").textContent = "";
+      document.getElementById("amountError").textContent = "";
+
+      // Hide system messages
+      ["invalidInput", "invalidCustomer", "receipt"].forEach((id) =>
+        document.getElementById(id).classList.add("d-none")
+      );
+
+      let hasError = false; // Track overall error state
+
+      // Validate operator
+      if (!operator) {
+        document.getElementById("demoDropDownError").textContent =
+          "Please select a broadband operator !!";
+        hasError = true;
+      }
+
+      // Validate broadband ID
+      if (!broadbandId) {
+        document.getElementById("broadbandError").textContent =
+          "Please enter Broadband ID / Customer ID !!";
+        hasError = true;
+      } else if (broadbandId.length < 6) {
+        document.getElementById("broadbandError").textContent =
+          "Broadband ID must be at least 6 characters !!";
+        hasError = true;
+      } else if (broadbandId.startsWith("99")) {
+        document.getElementById("broadbandError").textContent =
+          "Incorrect/invalid customer account !!";
+        hasError = true;
+      }
+
+      // Validate amount
+      if (!amount) {
+        document.getElementById("amountError").textContent =
+          "Please enter an amount !!";
+        hasError = true;
+      } else if (isNaN(amount) || amount <= 0) {
+        document.getElementById("amountError").textContent =
+          "Enter a valid amount !!";
+        hasError = true;
+      }
+
+      // Stop if any error exists
+      if (hasError) return;
+
+      // ✅ Success
+      document.getElementById("rOperator").textContent = operator;
+      document.getElementById("rBroadband").textContent = broadbandId;
+      document.getElementById("rAmount").textContent = amount;
+      document.getElementById("receipt").classList.remove("d-none");
+    }
+
+    // ✅ Dropdown selection → put value in input + auto-close
+    document
+      .querySelectorAll(".form-group.dropdown .dropdown-menu .dropdown-item")
+      .forEach((item) => {
+        item.addEventListener("click", function (e) {
+          e.preventDefault();
+          const input = document.getElementById("broadband-operator");
+          input.value = this.textContent;
+
+          // Close dropdown manually
+          const dropdown = bootstrap.Dropdown.getInstance(input);
+          if (dropdown) dropdown.hide();
+        });
+      });
+
+    // ✅ Load header dynamically
+    fetch("header.html")
+      .then((res) => res.text())
+      .then((data) => {
+        document.getElementById("header").innerHTML = data;
+      });
+  </script>
 </html>

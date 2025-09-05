@@ -4,62 +4,96 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cable TV Bill Payment</title>
+
+    <!-- Bootstrap CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+
+    <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
     />
+
+    <!-- Common Styles -->
     <link rel="stylesheet" href="common_styles.css" />
   </head>
   <body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#"><i class="bi bi-tv"></i> MyApp</a>
-      </div>
-    </nav>
+    <!-- ✅ Header -->
+    <div id="header"></div>
 
-    <div class="container-fluid mt-2">
-      <!-- Breadcrumb -->
+    <div class="container-fluid mt-2 px-4 py-2">
+      <!-- ✅ Breadcrumb -->
       <nav aria-label="breadcrumb" class="custom-breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="#">All Services</a></li>
           <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+          <li class="breadcrumb-item">
+            <a href="#">Fast Recharge & Bill Payments</a>
+          </li>
           <li class="breadcrumb-item active" aria-current="page">Cable TV</li>
         </ol>
       </nav>
 
-      <div class="mt-5">
-        <div class="row justify-content-center">
+      <!-- ✅ Left-aligned card -->
+      <div class="">
+        <div class="row justify-content-start">
           <div class="col-md-6 col-lg-5">
-            <div class="card shadow rounded-3 p-3">
+            <div class="card rounded-3 p-3">
               <div class="card-body">
-                <h3 class="text-center mb-5">Cable TV Bill Payment</h3>
+                <!-- Header inside card -->
+                <div
+                  class="d-flex justify-content-between align-items-center pb-2 pt-0 border-bottom"
+                  style="margin-bottom: 40px"
+                >
+                  <div class="d-flex align-items-center">
+                    <button
+                      type="button"
+                      class="btn btn-link text-primary p-0 me-2"
+                      onclick="history.back()"
+                    >
+                      <i class="bi bi-arrow-left fs-4"></i>
+                    </button>
+                    <h5 class="mb-0 fw-semibold">Cable TV Bill Payment</h5>
+                  </div>
+                  <!-- Right: Logo -->
+                  <div>
+                    <img
+                      src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png"
+                      alt="Logo"
+                      class="img-fluid"
+                      style="height: 45px; width: 30px"
+                    />
+                  </div>
+                </div>
 
-                <!-- Select Operator DropDown -->
-                <div class="form-group dropdown">
+                <!-- Operator -->
+                <div class="form-group dropdown position-relative">
                   <input
                     type="text"
                     id="cable-operator"
-                    class="custom-input dropdown-toggle"
-                    placeholder="Select Operator"
+                    class="custom-input dropdown-toggle pe-5"
+                    placeholder="Please select Cable Operator"
                     data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    readonly
                   />
-                  <ul class="dropdown-menu w-100">
-                    <li class="dropdown-item">Airtel</li>
-                    <li class="dropdown-item">Jio</li>
-                    <li class="dropdown-item">BSNL</li>
-                    <li class="dropdown-item">Vodafone</li>
-                  </ul>
-                  <label for="cable-operator" class="form-label-slide"
-                    >Select Operator :</label
+                  <i class="bi bi-chevron-down dropdown-icon"></i>
+                  <ul
+                    class="dropdown-menu w-100"
+                    aria-labelledby="cable-operator"
                   >
-                  <div id="cableOperatorError" class="form-error"></div>
+                    <li class="dropdown-item">Tata Play</li>
+                    <li class="dropdown-item">Airtel Digital TV</li>
+                    <li class="dropdown-item">Dish TV</li>
+                  </ul>
+                  <label for="cable-operator" class="form-label-slide">
+                    Cable Operator :
+                  </label>
+                  <div id="operatorError" class="form-error"></div>
                 </div>
-
-                <!-- Other inputs (Consumer ID, Amount, Pay button, Receipt) -->
 
                 <!-- Consumer ID -->
                 <div class="form-group">
@@ -67,11 +101,11 @@
                     type="text"
                     id="consumerId"
                     class="custom-input"
-                    placeholder="Enter Consumer/Card/Subscriber ID"
+                    placeholder="Enter Consumer / Card / Subscriber ID"
                   />
-                  <label for="consumerId" class="form-label-slide"
-                    >Consumer ID :</label
-                  >
+                  <label for="consumerId" class="form-label-slide">
+                    Consumer ID :
+                  </label>
                   <div id="consumerError" class="form-error"></div>
                 </div>
 
@@ -88,8 +122,8 @@
                   <div id="amountError" class="form-error"></div>
                 </div>
 
-                <!-- Pay -->
-                <div class="text-end">
+                <!-- Pay Button -->
+                <div style="text-align: right">
                   <button
                     type="button"
                     class="btn btn-warning"
@@ -121,64 +155,89 @@
       </div>
     </div>
 
-    <!-- 🔹 JavaScript Section -->
-    <!-- 🔹 Bootstrap JS must come first -->
+    <!-- Bootstrap Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- 1) Page logic -->
     <script>
+      // ✅ Payment validation
       function payCable() {
         const operator = document.getElementById("cable-operator").value.trim();
         const consumer = document.getElementById("consumerId").value.trim();
         const amount = document.getElementById("amount").value.trim();
 
-        document.getElementById("cableOperatorError").textContent = "";
+        // Reset errors
+        document.getElementById("operatorError").textContent = "";
         document.getElementById("consumerError").textContent = "";
         document.getElementById("amountError").textContent = "";
+
+        // Hide receipt
         document.getElementById("receipt").classList.add("d-none");
 
+        let hasError = false;
+
+        // Validate operator
         if (!operator) {
-          document.getElementById("cableOperatorError").textContent =
-            "Please select an operator !!";
-          return;
-        }
-        if (!consumer) {
-          document.getElementById("consumerError").textContent =
-            "Please enter Consumer/Card/Subscriber ID !!";
-          return;
-        }
-        if (!amount || isNaN(amount) || amount <= 0) {
-          document.getElementById("amountError").textContent =
-            "Enter a valid amount !!";
-          return;
+          document.getElementById("operatorError").textContent =
+            "Please select Operator !!";
+          hasError = true;
         }
 
+        // Validate consumer ID
+        if (!consumer) {
+          document.getElementById("consumerError").textContent =
+            "Enter Consumer/Card/Subscriber ID !!";
+          hasError = true;
+        } else if (consumer.length < 6) {
+          document.getElementById("consumerError").textContent =
+            "Consumer ID must be at least 6 characters !!";
+          hasError = true;
+        } else if (consumer.startsWith("99")) {
+          document.getElementById("consumerError").textContent =
+            "Incorrect/invalid customer account !!";
+          hasError = true;
+        }
+
+        // Validate amount
+        if (!amount) {
+          document.getElementById("amountError").textContent =
+            "Please enter an amount !!";
+          hasError = true;
+        } else if (isNaN(amount) || amount <= 0) {
+          document.getElementById("amountError").textContent =
+            "Enter a valid amount !!";
+          hasError = true;
+        }
+
+        if (hasError) return;
+
+        // ✅ Success
         document.getElementById("rOperator").textContent = operator;
         document.getElementById("rConsumer").textContent = consumer;
         document.getElementById("rAmount").textContent = amount;
         document.getElementById("receipt").classList.remove("d-none");
       }
-    </script>
 
-    <!-- 2) Dropdown binding -->
-    <script>
-      // Works for all .form-group.dropdown blocks on the page
-      document.querySelectorAll(".form-group.dropdown").forEach((group) => {
-        const input = group.querySelector("input.custom-input");
-        const items = group.querySelectorAll(".dropdown-menu .dropdown-item");
-
-        items.forEach((item) => {
+      // ✅ Dropdown selection → set operator in input
+      document
+        .querySelectorAll(".form-group.dropdown .dropdown-menu .dropdown-item")
+        .forEach((item) => {
           item.addEventListener("click", function (e) {
             e.preventDefault();
-            input.value = this.textContent.trim();
-            // Close the dropdown after selection (Bootstrap API)
-            const dd = bootstrap.Dropdown.getOrCreateInstance(
-              group.querySelector("[data-bs-toggle='dropdown']")
-            );
-            dd.hide();
+            const input = document.getElementById("cable-operator");
+            input.value = this.textContent;
+
+            // Close dropdown manually
+            const dropdown = bootstrap.Dropdown.getInstance(input);
+            if (dropdown) dropdown.hide();
           });
         });
-      });
+
+      // ✅ Load header dynamically
+      fetch("header.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("header").innerHTML = data;
+        });
     </script>
   </body>
 </html>
