@@ -76,6 +76,15 @@ body {
   color: var(--error-color);
 }
 
+/* Allow the label to float even if it's not immediately after the input */
+.form-group .custom-input:focus ~ .form-label-slide,
+.form-group .custom-input:not(:placeholder-shown) ~ .form-label-slide {
+  top: -8px;
+  left: 12px;
+  font-size: 0.75rem;
+  color: var(--primary-color);
+}
+
 /* ===============================
    DROPDOWNS
 =============================== */
@@ -93,6 +102,7 @@ body {
   background-color: var(--primary-color) !important;
   border-radius: 6px;
   color: #000;
+  cursor: pointer;
 }
 
 .dropdown-menu {
@@ -105,6 +115,7 @@ body {
   background-color: var(--primary-hover) !important;
   border-radius: 6px;
   color: #000;
+  cursor: pointer;
 }
 
 /* Input group adjustments */

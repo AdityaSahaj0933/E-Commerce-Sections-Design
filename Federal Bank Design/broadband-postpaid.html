@@ -24,9 +24,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-          <i class="bi bi-wifi"></i> MyApp
-        </a>
+        <a class="navbar-brand" href="#"> <i class="bi bi-wifi"></i> MyApp </a>
       </div>
     </nav>
 
@@ -50,23 +48,30 @@
                 <h3 class="text-center mb-5">Broadband Postpaid</h3>
 
                 <!-- Operator -->
-                <div class="form-group">
+                <div class="form-group dropdown">
                   <input
-                    list="broadbandList"
-                    id="broadbandOperator"
-                    class="custom-input"
-                    placeholder="Please select Broadband Operator"
+                    type="text"
+                    id="broadband-operator"
+                    class="custom-input dropdown-toggle"
+                    placeholder="Please enter your Broadband Operator Name"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
                   />
-                  <label for="broadbandOperator" class="form-label-slide">
-                    Select Broadband Operator :
-                  </label>
-                  <datalist id="broadbandList">
-                    <option value="Airtel Broadband"></option>
-                    <option value="JioFiber Broadband"></option>
-                    <option value="BSNL Broadband"></option>
-                    <option value="ACT Fibernet"></option>
-                  </datalist>
-                  <div id="operatorError" class="form-error"></div>
+                  <ul
+                    class="dropdown-menu w-100"
+                    aria-labelledby="demo-dropDown"
+                  >
+                    <li class="dropdown-item">Airtel</li>
+                    <li class="dropdown-item">Jio</li>
+                    <li class="dropdown-item">BSNL</li>
+                    <li class="dropdown-item">Vodafone</li>
+                  </ul>
+                  <!-- fix 'for' -->
+                  <label for="demo-dropDown" class="form-label-slide"
+                    >Broadband Operator :</label
+                  >
+                  <!-- give the error a unique id -->
+                  <div id="demoDropDownError" class="form-error"></div>
                 </div>
 
                 <!-- Broadband ID / Customer ID -->
@@ -111,7 +116,10 @@
                 <div class="alert alert-danger mt-4 d-none" id="invalidInput">
                   Invalid Input – Please check Broadband ID length !!
                 </div>
-                <div class="alert alert-danger mt-4 d-none" id="invalidCustomer">
+                <div
+                  class="alert alert-danger mt-4 d-none"
+                  id="invalidCustomer"
+                >
                   Incorrect/invalid customer account !!
                 </div>
 
@@ -127,7 +135,9 @@
                     <span id="rBroadband"></span>
                   </p>
                   <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
-                  <p><strong>Status:</strong> Amount debited from SKASH wallet</p>
+                  <p>
+                    <strong>Status:</strong> Amount debited from SKASH wallet
+                  </p>
                 </div>
               </div>
             </div>
@@ -188,6 +198,17 @@
         document.getElementById("rAmount").textContent = amount;
         document.getElementById("receipt").classList.remove("d-none");
       }
+    </script>
+
+    <script>
+      document
+        .querySelectorAll("#broadband-operator + .dropdown-menu .dropdown-item")
+        .forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("broadband-operator").value = this.textContent;
+          });
+        });
     </script>
   </body>
 </html>
