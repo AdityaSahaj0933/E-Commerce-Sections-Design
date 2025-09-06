@@ -4,89 +4,188 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Housing Society Payment</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
   <link rel="stylesheet" href="common_styles.css" />
+  <style>
+    .list-group.position-absolute { max-height: 150px; overflow-y: auto; z-index: 10; }
+  </style>
 </head>
 <body class="bg-light">
+<div id="header"></div>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#"><i class="bi bi-building"></i> MyApp</a>
-  </div>
-</nav>
+<div class="container-fluid mt-2 px-4 py-2">
+  <nav aria-label="breadcrumb" class="custom-breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">All Services</a></li>
+      <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+      <li class="breadcrumb-item"><a href="#">Fast Recharge & Bill Payments</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Housing Society</li>
+    </ol>
+  </nav>
 
-<div class="container mt-5">
-  <div class="row justify-content-center">
+  <div class="row justify-content-start">
     <div class="col-md-6 col-lg-5">
-      <div class="card shadow rounded-3 p-3">
+      <div class="card rounded-3 p-3">
         <div class="card-body">
-          <h3 class="text-center mb-5">Housing Society Payment</h3>
 
-          <!-- Society -->
-          <div class="form-group">
-            <input list="societyList" id="society" class="custom-input" placeholder="Please select Housing Society" />
-            <label for="society" class="form-label-slide">Select Society :</label>
-            <datalist id="societyList">
-              <option value="Sunrise Apartments"></option>
-              <option value="Green Valley"></option>
-            </datalist>
+          <!-- Card Header -->
+          <div class="d-flex justify-content-between align-items-center pb-2 border-bottom" style="margin-bottom: 40px;">
+            <div class="d-flex align-items-center">
+              <button type="button" class="btn btn-link text-primary p-0 me-2" onclick="history.back()">
+                <i class="bi bi-arrow-left fs-4"></i>
+              </button>
+              <h5 class="mb-0 fw-semibold">Housing Society Payment</h5>
+            </div>
+            <div>
+              <img src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png"
+                   alt="Logo" class="img-fluid" style="height: 45px; width: 30px"/>
+            </div>
+          </div>
+
+          <!-- Housing Society Dropdown -->
+          <div class="form-group position-relative">
+            <input type="text" id="societyInput" class="custom-input dropdown-toggle pe-5" placeholder="Select Housing Society" readonly/>
+            <i class="bi bi-chevron-down dropdown-icon"></i>
+            <ul class="dropdown-menu w-100" id="societyList">
+              <li class="dropdown-item">Green Residency</li>
+              <li class="dropdown-item">Sunshine Apartments</li>
+              <li class="dropdown-item">Lakeview Housing</li>
+            </ul>
+            <label for="societyInput" class="form-label-slide">Housing Society :</label>
             <div id="societyError" class="form-error"></div>
           </div>
 
-          <!-- Flat/Unit -->
+          <!-- Flat / Shop Number -->
           <div class="form-group">
-            <input type="text" id="flatId" class="custom-input" placeholder="Enter Flat/Shop/Unit/Mobile No"/>
-            <label for="flatId" class="form-label-slide">Flat/Unit :</label>
+            <input type="text" id="flatNumber" class="custom-input" placeholder="Enter Flat/Shop Number"/>
+            <label for="flatNumber" class="form-label-slide">Flat / Shop Number :</label>
             <div id="flatError" class="form-error"></div>
           </div>
 
-          <!-- Amount -->
+          <!-- Ward / Unit / Mobile -->
           <div class="form-group">
-            <input type="number" id="amount" class="custom-input" placeholder="Enter Amount" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-            <label for="amount" class="form-label-slide">Amount :</label>
-            <div id="amountError" class="form-error"></div>
+            <input type="text" id="wardNumber" class="custom-input" placeholder="Enter Ward / Unit / Mobile Number"/>
+            <label for="wardNumber" class="form-label-slide">Ward / Unit / Mobile :</label>
+            <div id="wardError" class="form-error"></div>
           </div>
 
-          <!-- Pay -->
+          <!-- Bill Details -->
+          <div class="alert alert-info d-none" id="billSection">
+            <p><strong>Bill Amount:</strong> ₹<span id="billAmount"></span></p>
+          </div>
+
+          <!-- No Dues -->
+          <div class="alert alert-success d-none" id="noDues">
+            <strong>No dues ✅</strong>
+          </div>
+
+          <!-- Action Buttons -->
           <div class="text-end">
-            <button type="button" class="btn btn-warning" onclick="paySociety()">Pay</button>
+            <button type="button" class="btn btn-warning" onclick="validateSociety()">Fetch Bill</button>
+            <button type="button" class="btn btn-warning d-none" id="payBtn" onclick="openPinModal()">Pay</button>
           </div>
 
           <!-- Receipt -->
           <div class="alert alert-success mt-4 d-none" id="receipt">
             <h5>Payment Successful ✅</h5>
-            <p><strong>Society:</strong> <span id="rSociety"></span></p>
-            <p><strong>Flat/Unit:</strong> <span id="rFlat"></span></p>
+            <p><strong>Housing Society:</strong> <span id="rSociety"></span></p>
+            <p><strong>Flat/Shop:</strong> <span id="rFlat"></span></p>
+            <p><strong>Ward/Unit/Mobile:</strong> <span id="rWard"></span></p>
             <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
-            <p><em>SKASH debited, Master Wallet deducted, Money receipt generated, Commission credited ✅</em></p>
+            <p><em>SKASH debited, Master wallet deducted, Money receipt generated, Commission credited ✅</em></p>
           </div>
+
         </div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- SKASH PIN Modal -->
+<div class="modal fade" id="pinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <h5 class="mb-3">Enter SKASH PIN</h5>
+      <input type="password" id="pin" maxlength="6" class="form-control mb-3" placeholder="Enter 6-digit PIN"/>
+      <button type="button" class="btn btn-success w-100" onclick="processSocietyPayment()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-function paySociety(){
-  const society=document.getElementById("society").value.trim();
-  const flat=document.getElementById("flatId").value.trim();
-  const amount=document.getElementById("amount").value.trim();
+  const societyInput = document.getElementById("societyInput");
+  const societyList = document.getElementById("societyList");
+  const societyItems = societyList.querySelectorAll("li");
 
-  document.getElementById("societyError").textContent="";
-  document.getElementById("flatError").textContent="";
-  document.getElementById("amountError").textContent="";
-  document.getElementById("receipt").classList.add("d-none");
+  // Dropdown click
+  societyInput.addEventListener("click", () => { societyList.classList.add("show"); });
 
-  if(!society){document.getElementById("societyError").textContent="Please select Society !!";return;}
-  if(!flat){document.getElementById("flatError").textContent="Enter Flat/Unit !!";return;}
-  if(!amount || isNaN(amount) || amount<=0){document.getElementById("amountError").textContent="Enter valid amount !!";return;}
+  societyItems.forEach(li => {
+    li.addEventListener("click", () => {
+      societyInput.value = li.textContent;
+      societyList.classList.remove("show");
+      document.getElementById("societyError").textContent = "";
+    });
+  });
 
-  document.getElementById("rSociety").textContent=society;
-  document.getElementById("rFlat").textContent=flat;
-  document.getElementById("rAmount").textContent=amount;
-  document.getElementById("receipt").classList.remove("d-none");
-}
+  document.addEventListener("click", function(e){
+    if(!societyInput.contains(e.target) && !societyList.contains(e.target)){
+      societyList.classList.remove("show");
+    }
+  });
+
+  function validateSociety(){
+    const society = societyInput.value.trim();
+    const flat = document.getElementById("flatNumber").value.trim();
+    const ward = document.getElementById("wardNumber").value.trim();
+
+    document.getElementById("societyError").textContent = "";
+    document.getElementById("flatError").textContent = "";
+    document.getElementById("wardError").textContent = "";
+    document.getElementById("billSection").classList.add("d-none");
+    document.getElementById("noDues").classList.add("d-none");
+    document.getElementById("payBtn").classList.add("d-none");
+    document.getElementById("receipt").classList.add("d-none");
+
+    if(!society){ document.getElementById("societyError").textContent="Select Housing Society!!"; return; }
+    if(!flat){ document.getElementById("flatError").textContent="Enter Flat/Shop Number!!"; return; }
+    if(!ward){ document.getElementById("wardError").textContent="Enter Ward/Unit/Mobile!!"; return; }
+
+    // Simulate backend
+    const hasDues = Math.random()>0.3;
+    if(!hasDues){ document.getElementById("noDues").classList.remove("d-none"); return; }
+
+    const billAmount = Math.floor(Math.random()*1000)+500;
+    document.getElementById("billAmount").textContent = billAmount;
+    document.getElementById("billSection").classList.remove("d-none");
+    document.getElementById("payBtn").classList.remove("d-none");
+  }
+
+  function openPinModal(){ new bootstrap.Modal(document.getElementById("pinModal")).show(); }
+
+  function processSocietyPayment(){
+    const pin = document.getElementById("pin").value;
+    if(pin !== "111111"){ alert("Invalid PIN!"); return; }
+
+    const society = societyInput.value.trim();
+    const flat = document.getElementById("flatNumber").value.trim();
+    const ward = document.getElementById("wardNumber").value.trim();
+    const amount = document.getElementById("billAmount").textContent;
+
+    bootstrap.Modal.getInstance(document.getElementById("pinModal")).hide();
+
+    document.getElementById("rSociety").textContent = society;
+    document.getElementById("rFlat").textContent = flat;
+    document.getElementById("rWard").textContent = ward;
+    document.getElementById("rAmount").textContent = amount;
+    document.getElementById("receipt").classList.remove("d-none");
+  }
+
+  // Load header dynamically
+  fetch("header.html").then(res=>res.text()).then(data=>{ document.getElementById("header").innerHTML = data; });
 </script>
 </body>
 </html>

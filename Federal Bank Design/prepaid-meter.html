@@ -1,130 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prepaid Meter</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-    />
-    <link rel="stylesheet" href="common_styles.css" />
-  </head>
-  <body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#"
-          ><i class="bi bi-lightning"></i> Prepaid Meter</a
-        >
-      </div>
-    </nav>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prepaid Meter Payment</title>
 
-    <div class="container mt-5">
-      <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-          <div class="card shadow p-3">
-            <div class="card-body">
-              <h3 class="text-center mb-5">Prepaid Meter</h3>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="common_styles.css" />
+  <style>
+    .list-group.position-absolute {
+      max-height: 150px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="bg-light">
 
-              <!-- Operator -->
-              <div class="form-group">
-                <input
-                  list="meterOps"
-                  id="biller"
-                  class="custom-input"
-                  placeholder="Select Operator"
-                />
-                <label for="biller" class="form-label-slide"
-                  >Select Operator :</label
-                >
-                <datalist id="meterOps">
-                  <option value="Tata Power"></option>
-                  <option value="Adani Electricity"></option>
-                </datalist>
-                <div id="billerError" class="form-error"></div>
-              </div>
+<div id="header"></div>
 
-              <!-- Apartment Number -->
-              <div class="form-group">
-                <input
-                  type="text"
-                  id="apt"
-                  class="custom-input"
-                  placeholder="Enter Apartment Number"
-                />
-                <label for="apt" class="form-label-slide"
-                  >Apartment Number :</label
-                >
-                <div id="aptError" class="form-error"></div>
-              </div>
+<div class="container-fluid mt-2 px-4 py-2">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="custom-breadcrumb mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">All Services</a></li>
+      <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+      <li class="breadcrumb-item"><a href="#">Fast Recharge & Bill Payments</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Prepaid Meter</li>
+    </ol>
+  </nav>
 
-              <!-- Amount -->
-              <div class="form-group">
-                <input
-                  type="number"
-                  id="amount"
-                  class="custom-input"
-                  placeholder="Enter Amount"
-                  oninput="this.value=this.value.replace(/[^0-9]/g,'')"
-                />
-                <label for="amount" class="form-label-slide">Amount :</label>
-                <div id="amountError" class="form-error"></div>
-              </div>
-
-              <div class="text-end">
-                <button class="btn btn-success" onclick="payMeter()">
-                  Pay
-                </button>
-              </div>
-
-              <div class="alert alert-success mt-4 d-none" id="receipt">
-                <h5>Payment Successful ✅</h5>
-                <p><strong>Operator:</strong> <span id="rBiller"></span></p>
-                <p><strong>Apartment:</strong> <span id="rApt"></span></p>
-                <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
-              </div>
+  <div class="row justify-content-start">
+    <div class="col-md-6 col-lg-5">
+      <div class="card rounded-3 p-3">
+        <div class="card-body">
+          <!-- Card Header -->
+          <div class="d-flex justify-content-between align-items-center pb-2 border-bottom" style="margin-bottom: 40px">
+            <div class="d-flex align-items-center">
+              <button type="button" class="btn btn-link text-primary p-0 me-2" onclick="history.back()">
+                <i class="bi bi-arrow-left fs-4"></i>
+              </button>
+              <h5 class="mb-0 fw-semibold">Prepaid Meter Payment</h5>
             </div>
+            <div>
+              <img src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png"
+                   alt="Logo"
+                   class="img-fluid"
+                   style="height: 45px; width: 30px"/>
+            </div>
+          </div>
+
+          <!-- Operator/Biller Dropdown -->
+          <div class="form-group position-relative">
+            <input type="text" id="operatorInput" class="custom-input dropdown-toggle pe-5" placeholder="Select Operator" readonly/>
+            <i class="bi bi-chevron-down dropdown-icon"></i>
+            <ul class="dropdown-menu w-100" id="operatorList">
+              <li class="dropdown-item">BSES</li>
+              <li class="dropdown-item">TATA Power</li>
+              <li class="dropdown-item">Reliance Energy</li>
+            </ul>
+            <label for="operatorInput" class="form-label-slide">Operator/Biller:</label>
+            <div id="operatorError" class="form-error"></div>
+          </div>
+
+          <!-- Apartment Number -->
+          <div class="form-group">
+            <input type="text" id="apartmentNumber" class="custom-input" placeholder="Enter Apartment Number"/>
+            <label for="apartmentNumber" class="form-label-slide">Apartment Number:</label>
+            <div id="apartmentError" class="form-error"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="text-end">
+            <button type="button" class="btn btn-warning" onclick="validateBill()">Fetch Bill</button>
+            <button type="button" class="btn btn-warning d-none" id="payBtn" onclick="openPinModal()">Pay Now</button>
+          </div>
+
+          <!-- Error: invalid account -->
+          <div class="alert alert-danger mt-4 d-none" id="invalidAccount">
+            Incorrect/invalid customer account !!
+          </div>
+
+          <!-- Bill / Receipt -->
+          <div class="alert alert-info d-none" id="billSection">
+            <p><strong>Amount:</strong> ₹<span id="billAmount"></span></p>
+            <p><strong>Due Date:</strong> <span id="dueDate"></span></p>
+          </div>
+
+          <div class="alert alert-success mt-4 d-none" id="receipt">
+            <h5>Payment Successful ✅</h5>
+            <p><strong>Operator:</strong> <span id="rOperator"></span></p>
+            <p><strong>Apartment Number:</strong> <span id="rApartment"></span></p>
+            <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+            <p><em>SKASH debited, Master wallet deducted, Money receipt generated, Commission credited ✅</em></p>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</div>
 
-    <script>
-      function payMeter() {
-        const biller = document.getElementById("biller").value.trim();
-        const apt = document.getElementById("apt").value.trim();
-        const amount = document.getElementById("amount").value.trim();
+<!-- PIN Modal -->
+<div class="modal fade" id="pinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <h5 class="mb-3">Enter SKASH PIN</h5>
+      <input type="password" id="pin" maxlength="6" class="form-control mb-3" placeholder="Enter 6-digit PIN"/>
+      <button type="button" class="btn btn-success w-100" onclick="processPayment()">Confirm</button>
+    </div>
+  </div>
+</div>
 
-        document.getElementById("billerError").textContent = "";
-        document.getElementById("aptError").textContent = "";
-        document.getElementById("amountError").textContent = "";
-        document.getElementById("receipt").classList.add("d-none");
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  let selectedOperator = null;
 
-        if (!biller) {
-          document.getElementById("billerError").textContent =
-            "Select operator !!";
-          return;
-        }
-        if (!apt) {
-          document.getElementById("aptError").textContent =
-            "Enter valid Apartment Number !!";
-          return;
-        }
-        if (!amount || isNaN(amount) || amount <= 0) {
-          document.getElementById("amountError").textContent =
-            "Enter valid amount !!";
-          return;
-        }
+  const operatorInput = document.getElementById("operatorInput");
+  const operatorList = document.getElementById("operatorList");
+  const operatorItems = operatorList.querySelectorAll("li");
 
-        document.getElementById("rBiller").textContent = biller;
-        document.getElementById("rApt").textContent = apt;
-        document.getElementById("rAmount").textContent = amount;
-        document.getElementById("receipt").classList.remove("d-none");
-      }
-    </script>
-  </body>
+  // Dropdown functionality
+  operatorInput.addEventListener("click", ()=> operatorList.classList.add("show"));
+  operatorItems.forEach(li=>{
+    li.addEventListener("click", ()=>{
+      operatorInput.value = li.textContent;
+      selectedOperator = li.textContent;
+      operatorList.classList.remove("show");
+      document.getElementById("operatorError").textContent = "";
+    });
+  });
+
+  document.addEventListener("click", function(e){
+    if(!operatorInput.contains(e.target) && !operatorList.contains(e.target)){
+      operatorList.classList.remove("show");
+    }
+  });
+
+  // Validate Bill
+  function validateBill(){
+    const apartmentNumber = document.getElementById("apartmentNumber").value.trim();
+
+    document.getElementById("operatorError").textContent = "";
+    document.getElementById("apartmentError").textContent = "";
+    document.getElementById("billSection").classList.add("d-none");
+    document.getElementById("payBtn").classList.add("d-none");
+    document.getElementById("invalidAccount").classList.add("d-none");
+    document.getElementById("receipt").classList.add("d-none");
+
+    if(!selectedOperator) { document.getElementById("operatorError").textContent="Select operator!"; return; }
+    if(!apartmentNumber) { document.getElementById("apartmentError").textContent="Enter Apartment Number!"; return; }
+
+    const amount = 1200; // Example fetched amount
+    const dueDate = new Date();
+    dueDate.setDate(dueDate.getDate()+7);
+
+    document.getElementById("billAmount").textContent = amount;
+    document.getElementById("dueDate").textContent = dueDate.toLocaleDateString();
+    document.getElementById("billSection").classList.remove("d-none");
+    document.getElementById("payBtn").classList.remove("d-none");
+  }
+
+  function openPinModal(){
+    new bootstrap.Modal(document.getElementById("pinModal")).show();
+  }
+
+  function processPayment(){
+    const pin = document.getElementById("pin").value;
+    if(pin !== "111111"){
+      alert("Invalid PIN. Please try again.");
+      return;
+    }
+
+    const operator = selectedOperator;
+    const apartmentNumber = document.getElementById("apartmentNumber").value.trim();
+    const amount = document.getElementById("billAmount").textContent;
+
+    bootstrap.Modal.getInstance(document.getElementById("pinModal")).hide();
+
+    document.getElementById("rOperator").textContent = operator;
+    document.getElementById("rApartment").textContent = apartmentNumber;
+    document.getElementById("rAmount").textContent = amount;
+    document.getElementById("receipt").classList.remove("d-none");
+  }
+
+  // Load header dynamically
+  fetch("header.html")
+    .then(res=>res.text())
+    .then(data=>{
+      document.getElementById("header").innerHTML = data;
+    });
+</script>
+</body>
 </html>

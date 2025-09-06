@@ -1,50 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rental</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="common_styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rental Payment</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+  <link rel="stylesheet" href="common_styles.css" />
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-warning">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#"><i class="bi bi-house-door"></i> Rental</a>
-  </div>
-</nav>
+<!-- Header -->
+<div id="header"></div>
 
-<div class="container mt-5">
-  <div class="row justify-content-center">
+<div class="container-fluid mt-2 px-4 py-2">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="custom-breadcrumb mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">All Services</a></li>
+      <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+      <li class="breadcrumb-item"><a href="#">Fast Recharge & Bill Payments</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Rental</li>
+    </ol>
+  </nav>
+
+  <div class="row justify-content-start">
     <div class="col-md-6 col-lg-5">
-      <div class="card shadow p-3">
+      <div class="card rounded-3 p-3">
         <div class="card-body">
-          <h3 class="text-center mb-5">Rental Payment</h3>
 
-          <!-- Customer Ref -->
-          <div class="form-group">
-            <input type="text" id="refNo" class="custom-input" placeholder="Enter Registration / Roll No / Admission No">
-            <label for="refNo" class="form-label-slide">Reference Number :</label>
-            <div id="refError" class="form-error"></div>
+          <!-- Card Header -->
+          <div class="d-flex justify-content-between align-items-center pb-2 border-bottom" style="margin-bottom: 40px;">
+            <div class="d-flex align-items-center">
+              <button type="button" class="btn btn-link text-primary p-0 me-2" onclick="history.back()">
+                <i class="bi bi-arrow-left fs-4"></i>
+              </button>
+              <h5 class="mb-0 fw-semibold">Rental Payment</h5>
+            </div>
+            <div>
+              <img src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png"
+                   alt="Logo"
+                   class="img-fluid"
+                   style="height: 45px; width: 30px"/>
+            </div>
           </div>
 
-          <!-- Amount -->
-          <div class="form-group">
-            <input type="number" id="amount" class="custom-input" placeholder="Enter Amount" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-            <label for="amount" class="form-label-slide">Amount :</label>
-            <div id="amountError" class="form-error"></div>
+          <!-- Operator/Biller Dropdown -->
+          <div class="form-group position-relative">
+            <input type="text" id="operatorInput" class="custom-input dropdown-toggle pe-5" placeholder="Select Operator" readonly/>
+            <i class="bi bi-chevron-down dropdown-icon"></i>
+            <ul class="dropdown-menu w-100" id="operatorList">
+              <li class="dropdown-item">Operator A</li>
+              <li class="dropdown-item">Operator B</li>
+            </ul>
+            <label for="operatorInput" class="form-label-slide">Operator/Biller:</label>
+            <div id="operatorError" class="form-error"></div>
           </div>
 
+          <!-- Registration / Student / Admission / Enrollment Number -->
+          <div class="form-group">
+            <input type="text" id="registrationNumber" class="custom-input" placeholder="Enter Registration / Student / Admission / Enrollment number"/>
+            <label for="registrationNumber" class="form-label-slide">Registration / Student / Admission / Enrollment number:</label>
+            <div id="regError" class="form-error"></div>
+          </div>
+
+          <!-- Action Buttons -->
           <div class="text-end">
-            <button class="btn btn-primary" onclick="payRental()">Pay</button>
+            <button type="button" class="btn btn-warning" onclick="validateBill()">Fetch Bill</button>
+            <button type="button" class="btn btn-warning d-none" id="payBtn" onclick="openPinModal()">Pay Now</button>
+          </div>
+
+          <!-- Error -->
+          <div class="alert alert-danger mt-4 d-none" id="invalidAccount">
+            Incorrect/invalid customer account !!
+          </div>
+
+          <!-- Bill / Receipt -->
+          <div class="alert alert-info d-none" id="billSection">
+            <p><strong>Amount:</strong> ₹<span id="billAmount"></span></p>
           </div>
 
           <div class="alert alert-success mt-4 d-none" id="receipt">
             <h5>Payment Successful ✅</h5>
-            <p><strong>Reference:</strong> <span id="rRef"></span></p>
+            <p><strong>Operator:</strong> <span id="rOperator"></span></p>
+            <p><strong>Registration / Student / Admission / Enrollment:</strong> <span id="rReg"></span></p>
             <p><strong>Amount:</strong> ₹<span id="rAmount"></span></p>
+            <p><em>SKASH debited, Master wallet deducted, Money receipt generated, Commission credited ✅</em></p>
           </div>
 
         </div>
@@ -53,22 +96,76 @@
   </div>
 </div>
 
+<!-- PIN Modal -->
+<div class="modal fade" id="pinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <h5 class="mb-3">Enter SKASH PIN</h5>
+      <input type="password" id="pin" maxlength="6" class="form-control mb-3" placeholder="Enter 6-digit PIN"/>
+      <button type="button" class="btn btn-success w-100" onclick="processPayment()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-function payRental(){
-  const ref=document.getElementById("refNo").value.trim();
-  const amount=document.getElementById("amount").value.trim();
+  let selectedOperator = null;
 
-  document.getElementById("refError").textContent="";
-  document.getElementById("amountError").textContent="";
-  document.getElementById("receipt").classList.add("d-none");
+  const operatorInput = document.getElementById("operatorInput");
+  const operatorList = document.getElementById("operatorList");
+  const operatorItems = operatorList.querySelectorAll("li");
 
-  if(!ref){document.getElementById("refError").textContent="Enter valid Reference Number !!";return;}
-  if(!amount || isNaN(amount) || amount<=0){document.getElementById("amountError").textContent="Enter valid amount !!";return;}
+  operatorInput.addEventListener("click", ()=> operatorList.classList.add("show"));
+  operatorItems.forEach(li=>{
+    li.addEventListener("click", ()=>{
+      operatorInput.value = li.textContent;
+      selectedOperator = li.textContent;
+      operatorList.classList.remove("show");
+      document.getElementById("operatorError").textContent = "";
+    });
+  });
 
-  document.getElementById("rRef").textContent=ref;
-  document.getElementById("rAmount").textContent=amount;
-  document.getElementById("receipt").classList.remove("d-none");
-}
+  document.addEventListener("click", function(e){
+    if(!operatorInput.contains(e.target) && !operatorList.contains(e.target)){
+      operatorList.classList.remove("show");
+    }
+  });
+
+  function validateBill(){
+    const regNum = document.getElementById("registrationNumber").value.trim();
+    document.getElementById("operatorError").textContent="";
+    document.getElementById("regError").textContent="";
+    document.getElementById("billSection").classList.add("d-none");
+    document.getElementById("payBtn").classList.add("d-none");
+    document.getElementById("invalidAccount").classList.add("d-none");
+    document.getElementById("receipt").classList.add("d-none");
+
+    if(!selectedOperator){ document.getElementById("operatorError").textContent="Select operator!"; return; }
+    if(!regNum){ document.getElementById("regError").textContent="Enter registration/ID!"; return; }
+
+    const amount = Math.floor(Math.random()*10000)+100; // Simulated
+    document.getElementById("billAmount").textContent = amount;
+    document.getElementById("billSection").classList.remove("d-none");
+    document.getElementById("payBtn").classList.remove("d-none");
+  }
+
+  function openPinModal(){
+    new bootstrap.Modal(document.getElementById("pinModal")).show();
+  }
+
+  function processPayment(){
+    const pin = document.getElementById("pin").value;
+    if(pin!=="111111"){ alert("Invalid PIN"); return; }
+
+    document.getElementById("rOperator").textContent = selectedOperator;
+    document.getElementById("rReg").textContent = document.getElementById("registrationNumber").value;
+    document.getElementById("rAmount").textContent = document.getElementById("billAmount").textContent;
+    bootstrap.Modal.getInstance(document.getElementById("pinModal")).hide();
+    document.getElementById("receipt").classList.remove("d-none");
+  }
+
+  // Load header dynamically
+  fetch("header.html").then(r=>r.text()).then(data=>document.getElementById("header").innerHTML=data);
 </script>
 </body>
 </html>
