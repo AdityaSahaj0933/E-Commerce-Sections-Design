@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complaint Registration</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #ffc107;
+        --primary-hover: #ffca2c;
+        --text-color: #212529;
+        --bg-color: #fffbea;
+        --border-color: #e6db9f;
+        --error-color: #dc3545;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: var(--text-color);
+      }
+
+      .card-header {
+        color: var(--text-color);
+        font-weight: bold;
+      }
+
+      .btn-custom {
+        background-color: var(--primary-color);
+        color: var(--text-color);
+      }
+
+      .btn-custom:hover {
+        background-color: var(--primary-hover);
+      }
+
+      .btn-custom-modern {
+        background-color: var(--primary-color);
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-custom-modern:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+      }
+
+      .form-group {
+        position: relative;
+        margin-bottom: 12px;
+      }
+
+      .custom-input,
+      .custom-select {
+        width: 100%;
+        height: 45px;
+        padding: 12px;
+        font-size: 0.95rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: var(--text-color);
+      }
+
+      .custom-input:focus,
+      .custom-select:focus {
+        border-color: var(--primary-color);
+        outline: none;
+      }
+
+      .custom-input::placeholder {
+        color: #6c757d;
+        opacity: 0.6;
+      }
+
+      .form-label-slide {
+        position: absolute;
+        top: -22px;
+        left: 12px;
+        font-size: 0.85rem;
+        color: #6c757d;
+        background: #ffffff;
+        padding: 0 4px;
+        transition: 0.3s ease all;
+        pointer-events: none;
+      }
+
+      .custom-input:focus + .form-label-slide,
+      .custom-input:not(:placeholder-shown) + .form-label-slide,
+      .custom-select:focus + .form-label-slide,
+      .custom-select:not([value=""]) + .form-label-slide {
+        top: -8px;
+        left: 12px;
+        font-size: 0.75rem;
+        color: var(--primary-color);
+      }
+
+      .form-error {
+        font-size: 0.85rem;
+        margin-top: 4px;
+        color: var(--error-color);
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header"></div>
+    <div class="container my-3">
+      <!-- Category Page -->
+      <div class="card shadow mb-4">
+        <div class="card text-center py-2 pb-2" style="border: 0px">
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <button
+              class="btn btn-custom-modern d-flex align-items-center gap-2"
+              id="checkTxnBtn"
+            >
+              Check Transaction History
+            </button>
+            <button
+              class="btn btn-custom-modern d-flex align-items-center gap-2"
+              id="raiseCompBtn"
+            >
+              Raise Complaint
+            </button>
+          </div>
+        </div>
+
+        <!-- Transaction History Form -->
+        <div class="card mx-4 mt-0 mb-4 d-none" id="txnHistoryCard">
+          <div
+            class="card-header d-flex align-items-center justify-content-between py-2"
+          >
+            <h4 class="mb-0">Transaction History</h4>
+            <img
+              src="https://retail.sahaj.co.in/documents/20126/133504326/Bharat+Connect+Primary+Logo_PNG.png"
+              alt="Bharat Connect Logo"
+              style="height: 40px; width: 120px; object-fit: contain"
+            />
+          </div>
+          <div class="card-body" style="margin-top: 12px">
+            <form id="txnHistoryForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-4 form-group">
+                  <input
+                    type="date"
+                    id="fromDate"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="fromDate" class="form-label-slide"
+                    >From Date</label
+                  >
+                  <div id="fromDateError" class="form-error">
+                    Please select a from date.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="date"
+                    id="toDate"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="toDate" class="form-label-slide">To Date</label>
+                  <div id="toDateError" class="form-error">
+                    Please select a to date.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="text"
+                    id="mobileNumber"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="mobileNumber" class="form-label-slide"
+                    >Mobile Number</label
+                  >
+                  <div id="mobileError" class="form-error">
+                    Please enter mobile number.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="text"
+                    id="txnId"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="txnId" class="form-label-slide"
+                    >Bharat Connect Txn ID</label
+                  >
+                  <div id="txnIdError" class="form-error">
+                    Please enter transaction ID.
+                  </div>
+                </div>
+                <div class="col-12 mt-3">
+                  <button type="reset" class="btn btn-custom">Reset</button>
+                  <button type="submit" class="btn btn-custom">Search</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Raise Complaint Form -->
+        <div class="card m-4 mt-0 d-none" id="raiseCompCard">
+          <div
+            class="card-header d-flex align-items-center justify-content-between py-2"
+          >
+            <h4 class="mb-0">Raise Complaint</h4>
+            <img
+              src="https://retail.sahaj.co.in/documents/20126/133504326/Bharat+Connect+Primary+Logo_PNG.png"
+              alt="Bharat Connect Logo"
+              style="height: 40px; width: 120px; object-fit: contain"
+            />
+          </div>
+          <div class="card-body" style="margin-top: 14px">
+            <form id="raiseCompForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-4 form-group">
+                  <select id="compType" class="custom-select" value="">
+                    <option value="" disabled selected>Select type</option>
+                    <option value="service">Service Issue</option>
+                    <option value="payment">Payment Issue</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <label for="compType" class="form-label-slide"
+                    >Complaint Type</label
+                  >
+                  <div id="compTypeError" class="form-error">
+                    Please select complaint type.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="text"
+                    id="billerCategory"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="billerCategory" class="form-label-slide"
+                    >Category of Biller</label
+                  >
+                  <div id="billerCategoryError" class="form-error">
+                    Please enter category.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="text"
+                    id="txnIdComp"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="txnIdComp" class="form-label-slide"
+                    >Bharat Connect Txn ID</label
+                  >
+                  <div id="txnIdCompError" class="form-error">
+                    Please enter transaction ID.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="date"
+                    id="fromDateComp"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="fromDateComp" class="form-label-slide"
+                    >From Date</label
+                  >
+                  <div id="fromDateCompError" class="form-error">
+                    Please select from date.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="date"
+                    id="toDateComp"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="toDateComp" class="form-label-slide"
+                    >To Date</label
+                  >
+                  <div id="toDateCompError" class="form-error">
+                    Please select to date.
+                  </div>
+                </div>
+                <div class="col-md-4 form-group">
+                  <input
+                    type="text"
+                    id="mobileNumberComp"
+                    class="custom-input"
+                    placeholder=" "
+                  />
+                  <label for="mobileNumberComp" class="form-label-slide"
+                    >Mobile Number</label
+                  >
+                  <div id="mobileNumberCompError" class="form-error">
+                    Please enter mobile number.
+                  </div>
+                </div>
+                <div class="col-6 form-group">
+                  <textarea
+                    id="description"
+                    class="custom-input"
+                    rows="2"
+                    placeholder=" "
+                    style="height: auto"
+                  ></textarea>
+                  <label for="description" class="form-label-slide"
+                    >Complaint Description</label
+                  >
+                  <div id="descriptionError" class="form-error">
+                    Please describe the issue.
+                  </div>
+                </div>
+                <div class="col-6 form-group">
+                  <input
+                    type="file"
+                    id="uploadDoc"
+                    class="custom-input"
+                    style="height: 71.56px; padding: 23px 15px"
+                  />
+                  <label for="uploadDoc" class="form-label-slide"
+                    >Upload Supporting Document (Optional)</label
+                  >
+                </div>
+                <div class="col-12 text-end">
+                  <button type="reset" class="btn btn-custom">Reset</button>
+                  <button type="submit" class="btn btn-custom">Submit</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Toggle forms
+      const checkTxnBtn = document.getElementById("checkTxnBtn");
+      const raiseCompBtn = document.getElementById("raiseCompBtn");
+      const txnHistoryCard = document.getElementById("txnHistoryCard");
+      const raiseCompCard = document.getElementById("raiseCompCard");
+
+      checkTxnBtn.addEventListener("click", () => {
+        txnHistoryCard.classList.remove("d-none");
+        raiseCompCard.classList.add("d-none");
+      });
+
+      raiseCompBtn.addEventListener("click", () => {
+        raiseCompCard.classList.remove("d-none");
+        txnHistoryCard.classList.add("d-none");
+      });
+
+      // Transaction History Form Validation
+      const txnHistoryForm = document.getElementById("txnHistoryForm");
+      txnHistoryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        const fromDate = document.getElementById("fromDate");
+        const toDate = document.getElementById("toDate");
+        const mobileNumber = document.getElementById("mobileNumber");
+        const txnId = document.getElementById("txnId");
+
+        if (!fromDate.value) {
+          document.getElementById("fromDateError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("fromDateError").style.display = "none";
+        }
+
+        if (!toDate.value) {
+          document.getElementById("toDateError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("toDateError").style.display = "none";
+        }
+
+        if (!mobileNumber.value.trim()) {
+          document.getElementById("mobileError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("mobileError").style.display = "none";
+        }
+
+        if (!txnId.value.trim()) {
+          document.getElementById("txnIdError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("txnIdError").style.display = "none";
+        }
+
+        if (valid) {
+          alert("Transaction search submitted!");
+          txnHistoryForm.reset();
+        }
+      });
+
+      // Raise Complaint Form Validation
+      const raiseCompForm = document.getElementById("raiseCompForm");
+      raiseCompForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        const compType = document.getElementById("compType");
+        const billerCategory = document.getElementById("billerCategory");
+        const txnIdComp = document.getElementById("txnIdComp");
+        const fromDateComp = document.getElementById("fromDateComp");
+        const toDateComp = document.getElementById("toDateComp");
+        const mobileNumberComp = document.getElementById("mobileNumberComp");
+        const description = document.getElementById("description");
+
+        if (!compType.value) {
+          document.getElementById("compTypeError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("compTypeError").style.display = "none";
+        }
+
+        if (!billerCategory.value.trim()) {
+          document.getElementById("billerCategoryError").style.display =
+            "block";
+          valid = false;
+        } else {
+          document.getElementById("billerCategoryError").style.display = "none";
+        }
+
+        if (!txnIdComp.value.trim()) {
+          document.getElementById("txnIdCompError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("txnIdCompError").style.display = "none";
+        }
+
+        if (!fromDateComp.value) {
+          document.getElementById("fromDateCompError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("fromDateCompError").style.display = "none";
+        }
+
+        if (!toDateComp.value) {
+          document.getElementById("toDateCompError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("toDateCompError").style.display = "none";
+        }
+
+        if (!mobileNumberComp.value.trim()) {
+          document.getElementById("mobileNumberCompError").style.display =
+            "block";
+          valid = false;
+        } else {
+          document.getElementById("mobileNumberCompError").style.display =
+            "none";
+        }
+
+        if (!description.value.trim()) {
+          document.getElementById("descriptionError").style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("descriptionError").style.display = "none";
+        }
+
+        if (valid) {
+          alert("Complaint submitted!");
+          raiseCompForm.reset();
+        }
+      });
+    </script>
+
+    <script>
+      // Load header dynamically
+      fetch("header.html")
+        .then((res) => res.text())
+        .then((data) => (document.getElementById("header").innerHTML = data));
+    </script>
+  </body>
+</html>

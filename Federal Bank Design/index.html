@@ -55,13 +55,14 @@
   </head>
   <body>
     <!-- Example Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <!-- <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
       <div class="container-fluid">
         <a class="navbar-brand" href="#"
           ><i class="bi bi-bootstrap-fill"></i> MyApp</a
         >
       </div>
-    </nav>
+    </nav> -->
+    <div id="header"></div>
 
     <div class="container-fluid mt-2">
       <!-- ✅ Breadcrumb Navigation -->
@@ -210,4 +211,12 @@
       });
     </script>
   </body>
+  <script>
+    // Load header dynamically
+    fetch("header.html")
+      .then((res) => res.text())
+      .then((data) => {
+        document.getElementById("header").innerHTML = data;
+      });
+  </script>
 </html>
