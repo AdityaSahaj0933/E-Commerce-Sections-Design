@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IRCTC Tour Package Tabs</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-color: #ffc107;
+      }
+
+      body {
+        background-color: #ffffff; /* White background */
+        color: #212529;
+      }
+
+      .nav-tabs {
+        background-color: #f8f9fa; /* Bootstrap's bg-light */
+        border-bottom: 2px solid var(--primary-color);
+      }
+
+      .nav-tabs .nav-link {
+        color: #212529;
+      }
+
+      .nav-tabs .nav-link.active {
+        color: #212529;
+        background-color: #ffc107;
+        border-color: var(--primary-color) var(--primary-color) #f8f9fa;
+        border-bottom: 2px solid #ffc107; /* So active tab looks seamless */
+      }
+
+      .nav-tabs .nav-link:hover {
+        /* color: var(--primary-color); */
+      }
+
+      .tab-content {
+        padding: 20px;
+        background-color: #ffffff; /* White content area */
+        border: 1px solid var(--primary-color);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+      }
+    </style>
+    <!-- CSS -->
+    <style>
+      .step-circle {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+      }
+
+      .hover-scale {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .hover-scale:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container my-5">
+      <h2>IRCTC Tour Package</h2>
+
+      <!-- Nav Tabs -->
+      <ul class="nav nav-tabs" id="irctcTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="book-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#book"
+            type="button"
+            role="tab"
+            aria-controls="book"
+            aria-selected="true"
+          >
+            Book Tour Package
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="cancel-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#cancel"
+            type="button"
+            role="tab"
+            aria-controls="cancel"
+            aria-selected="false"
+          >
+            Cancel Tour Package
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="history-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#history"
+            type="button"
+            role="tab"
+            aria-controls="history"
+            aria-selected="false"
+          >
+            Booked History
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="irctcTabsContent">
+        <!-- Book Tour Package Tab Content -->
+        <div
+          class="tab-pane fade show active"
+          id="book"
+          role="tabpanel"
+          aria-labelledby="book-tab"
+        >
+          <h4 class="mb-4">Book Tour Package</h4>
+
+          <!-- Top Selling Destinations -->
+          <div class="mb-5">
+            <h5>Top Selling Destinations</h5>
+            <div class="row g-3">
+              <!-- Golden Temple Tour -->
+              <div class="col-md-3">
+                <div class="card h-100">
+                  <img
+                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
+                    class="card-img-top"
+                    alt="Golden Temple Tour"
+                  />
+                  <div class="card-body">
+                    <h6 class="card-title">Golden Temple Tour</h6>
+                    <p class="card-text">3 Days | ₹5,000</p>
+                    <button class="btn btn-warning">View Details</button>
+                  </div>
+                </div>
+              </div>
+              <!-- Rajasthan Heritage Tour -->
+              <div class="col-md-3">
+                <div class="card h-100">
+                  <img
+                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
+                    class="card-img-top"
+                    alt="Rajasthan Heritage Tour"
+                  />
+                  <div class="card-body">
+                    <h6 class="card-title">Rajasthan Heritage Tour</h6>
+                    <p class="card-text">5 Days | ₹10,000</p>
+                    <button class="btn btn-warning">View Details</button>
+                  </div>
+                </div>
+              </div>
+              <!-- Goa Beach Escape -->
+              <div class="col-md-3">
+                <div class="card h-100">
+                  <img
+                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
+                    class="card-img-top"
+                    alt="Goa Beach Escape"
+                  />
+                  <div class="card-body">
+                    <h6 class="card-title">Goa Beach Escape</h6>
+                    <p class="card-text">4 Days | ₹7,500</p>
+                    <button class="btn btn-warning">View Details</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Goa Beach Escape -->
+              <div class="col-md-3">
+                <div class="card h-100">
+                  <img
+                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
+                    class="card-img-top"
+                    alt="Goa Beach Escape"
+                  />
+                  <div class="card-body">
+                    <h6 class="card-title">Goa Beach Escape</h6>
+                    <p class="card-text">4 Days | ₹7,500</p>
+                    <button class="btn btn-warning">View Details</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explore More Packages -->
+          <div class="container py-4 px-0">
+            <div class="row g-3" style="height: 400px">
+              <!-- Fixed height for the row -->
+
+              <!-- Left Section: Single card, 6 columns -->
+              <div class="col-md-6">
+                <div
+                  class="card h-100 text-white"
+                  style="
+                    background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
+                    background-size: cover;
+                    background-position: center;
+                  "
+                >
+                  <div
+                    class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-3"
+                  >
+                    <h5 class="card-title">Exclusive Package</h5>
+                    <p class="card-text">10 Days | ₹20,000</p>
+                    <button
+                      class="btn btn-warning btn-sm mt-2 align-self-start"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Section: 2x2 grid of cards, 6 columns -->
+              <div class="col-md-6">
+                <div class="row h-100 g-3">
+                  <div class="col-6">
+                    <div
+                      class="card h-100 text-white"
+                      style="
+                        background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
+                        background-size: cover;
+                        background-position: center;
+                      "
+                    >
+                      <div
+                        class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2"
+                      >
+                        <h6 class="card-title">Himalayan Adventure</h6>
+                        <p class="card-text">7 Days | ₹12,000</p>
+                        <button
+                          class="btn btn-warning btn-sm mt-1 align-self-start"
+                        >
+                          View
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div
+                      class="card h-100 text-white"
+                      style="
+                        background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
+                        background-size: cover;
+                        background-position: center;
+                      "
+                    >
+                      <div
+                        class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2"
+                      >
+                        <h6 class="card-title">Spiritual Circuit</h6>
+                        <p class="card-text">6 Days | ₹9,000</p>
+                        <button
+                          class="btn btn-warning btn-sm mt-1 align-self-start"
+                        >
+                          View
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div
+                      class="card h-100 text-white"
+                      style="
+                        background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
+                        background-size: cover;
+                        background-position: center;
+                      "
+                    >
+                      <div
+                        class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2"
+                      >
+                        <h6 class="card-title">Wildlife Safari</h6>
+                        <p class="card-text">5 Days | ₹11,000</p>
+                        <button
+                          class="btn btn-warning btn-sm mt-1 align-self-start"
+                        >
+                          View
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div
+                      class="card h-100 text-white"
+                      style="
+                        background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
+                        background-size: cover;
+                        background-position: center;
+                      "
+                    >
+                      <div
+                        class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2"
+                      >
+                        <h6 class="card-title">Beach Retreat</h6>
+                        <p class="card-text">4 Days | ₹8,000</p>
+                        <button
+                          class="btn btn-warning btn-sm mt-1 align-self-start"
+                        >
+                          View
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Process Flow as Boxes - Improved UI/UX -->
+          <div class="mb-5">
+            <h5 class="mb-4 fw-bold">Booking Process</h5>
+            <div class="row g-4">
+              <!-- Step 1 -->
+              <div class="col-md-4">
+                <div
+                  class="card h-100 border-warning shadow-sm rounded-3 hover-scale"
+                >
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                      <div
+                        class="step-circle bg-warning text-dark fw-bold me-2"
+                      >
+                        1
+                      </div>
+                      <h6 class="card-title mb-0 text-warning">
+                        Select Package
+                      </h6>
+                    </div>
+                    <p class="card-text small">
+                      SM clicks on “Book Tour Package” and selects a package
+                      from top destinations or explore more packages section.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="col-md-4">
+                <div
+                  class="card h-100 border-warning shadow-sm rounded-3 hover-scale"
+                >
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                      <div
+                        class="step-circle bg-warning text-dark fw-bold me-2"
+                      >
+                        2
+                      </div>
+                      <h6 class="card-title mb-0 text-warning">
+                        View Package Details & Check Availability
+                      </h6>
+                    </div>
+                    <p class="card-text small">
+                      SM views details and clicks on “Book Now”. A form is shown
+                      to capture booking details. All fields are mandatory and
+                      real-time availability is checked.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="col-md-4">
+                <div
+                  class="card h-100 border-warning shadow-sm rounded-3 hover-scale"
+                >
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                      <div
+                        class="step-circle bg-warning text-dark fw-bold me-2"
+                      >
+                        3
+                      </div>
+                      <h6 class="card-title mb-0 text-warning">
+                        Select Accommodation Type
+                      </h6>
+                    </div>
+                    <p class="card-text small">
+                      SM selects accommodation type from dropdown. Only up to 6
+                      pax allowed. API checks availability and errors are shown
+                      if conditions are not met.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="col-md-6">
+                <div
+                  class="card h-100 border-warning shadow-sm rounded-3 hover-scale"
+                >
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                      <div
+                        class="step-circle bg-warning text-dark fw-bold me-2"
+                      >
+                        4
+                      </div>
+                      <h6 class="card-title mb-0 text-warning">
+                        Enter Passenger Details
+                      </h6>
+                    </div>
+                    <p class="card-text small">
+                      SM fills passenger details in the form and proceeds.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="col-md-6">
+                <div
+                  class="card h-100 border-warning shadow-sm rounded-3 hover-scale"
+                >
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                      <div
+                        class="step-circle bg-warning text-dark fw-bold me-2"
+                      >
+                        5
+                      </div>
+                      <h6 class="card-title mb-0 text-warning">
+                        Review & Make Payment
+                      </h6>
+                    </div>
+                    <p class="card-text small">
+                      SM reviews booking and clicks “SKASH Payment”, agrees to
+                      terms, enters PIN, and makes payment. Booking confirmation
+                      is shown after successful transaction.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="tab-pane fade"
+          id="cancel"
+          role="tabpanel"
+          aria-labelledby="cancel-tab"
+        >
+          <div class="container py-4">
+            <h4 class="mb-4">Cancel Tour Package</h4>
+            <div class="card shadow-sm">
+              <div class="card-header bg-warning text-dark">
+                Search Booked Tickets
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="mb-3">
+                    <label class="form-label">Transaction ID</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Enter Transaction ID"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Booking Date From</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Booking Date To</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Journey Date From</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Journey Date To</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">PNR Number</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Enter PNR Number"
+                    />
+                  </div>
+                  <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-warning">
+                      Search Tickets
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Cancel Ticket Options -->
+            <div class="card shadow-sm mt-4">
+              <div class="card-header bg-warning text-dark">Cancel Ticket</div>
+              <div class="card-body">
+                <form>
+                  <div class="mb-3">
+                    <label class="form-label">Select Cancellation Type</label>
+                    <select class="form-select">
+                      <option value="full">Self-Cancel - Full</option>
+                      <option value="partial">Self-Cancel - Partial</option>
+                    </select>
+                  </div>
+                  <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-warning">
+                      Cancel Ticket
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="tab-pane fade"
+          id="history"
+          role="tabpanel"
+          aria-labelledby="history-tab"
+        >
+          <div class="container py-4">
+            <h4 class="mb-4">Booked History</h4>
+
+            <!-- Filter Options -->
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-warning text-dark">
+                Filter Options (at least one is mandatory)
+              </div>
+              <div class="card-body">
+                <form class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Booking Date From</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Booking Date To</label>
+                    <input type="date" class="form-control" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label"
+                      >Transaction ID / PNR Number</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Enter Transaction ID or PNR"
+                    />
+                  </div>
+                  <div class="col-12 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-warning">
+                      Search
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Booking Details Table -->
+            <div class="card shadow-sm">
+              <div class="card-header bg-warning text-dark">
+                Booking Details
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Transaction ID</th>
+                        <th>PNR</th>
+                        <th>Booking Status</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>2025-09-01</td>
+                        <td>TXN12345</td>
+                        <td>PNR987654</td>
+                        <td>Booked</td>
+                        <td>₹5,000</td>
+                        <td>
+                          <button class="btn btn-sm btn-warning">Modify</button>
+                          <button class="btn btn-sm btn-danger">Cancel</button>
+                          <button class="btn btn-sm btn-info">Print</button>
+                        </td>
+                      </tr>
+                      <!-- More rows can be added dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+                <div class="d-flex justify-content-end mt-3">
+                  <button class="btn btn-warning">
+                    Download History (Excel)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
