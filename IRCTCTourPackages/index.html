@@ -8,64 +8,169 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
     <style>
       :root {
         --primary-color: #ffc107;
       }
 
       body {
-        background-color: #ffffff; /* White background */
+        background-color: #ffffff;
         color: #212529;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       }
 
       .nav-tabs {
-        background-color: #f8f9fa; /* Bootstrap's bg-light */
+        background-color: #f8f9fa;
         border-bottom: 2px solid var(--primary-color);
       }
 
       .nav-tabs .nav-link {
         color: #212529;
+        font-weight: 500;
       }
 
       .nav-tabs .nav-link.active {
         color: #212529;
         background-color: #ffc107;
         border-color: var(--primary-color) var(--primary-color) #f8f9fa;
-        border-bottom: 2px solid #ffc107; /* So active tab looks seamless */
+        border-bottom: 2px solid #ffc107;
       }
 
       .nav-tabs .nav-link:hover {
-        /* color: var(--primary-color); */
+        color: #000;
       }
 
       .tab-content {
-        padding: 20px;
-        background-color: #ffffff; /* White content area */
+        background-color: #ffffff;
         border: 1px solid var(--primary-color);
         border-top: none;
         border-radius: 0 0 8px 8px;
+        overflow: hidden;
       }
-    </style>
-    <!-- CSS -->
-    <style>
-      .step-circle {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
+
+      .custom-tour-row {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #dee2e6; /* Lighter border to match card style */
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: #fff;
+      }
+
+      .custom-tour-row:hover {
+        border: 1px solid var(--primary-color);
+      }
+
+      .custom-tour-img-container {
         display: flex;
-        justify-content: center;
         align-items: center;
-        font-size: 0.9rem;
+        justify-content: center;
+        height: 100%;
+        padding: 1rem;
+        overflow: hidden;
+      }
+
+      .custom-tour-img {
+        max-height: 100%;
+        max-width: 100%;
+        width: auto;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .custom-tour-row h5 {
+        font-weight: bold;
+      }
+
+      .custom-tour-row label {
+        font-size: 0.85rem;
+        color: #555;
+      }
+
+      .custom-tour-row h6 {
+        font-weight: bold;
+        color: #000;
+      }
+
+      .badge img {
+        vertical-align: middle;
       }
 
       .hover-scale {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
       }
 
       .hover-scale:hover {
         transform: translateY(-5px);
-        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #ffc107, #ffca2c);
+        color: #212529;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-warning {
+        color: #212529;
+      }
+
+      .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+      }
+
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 700;
+      }
+
+      .card {
+        overflow: hidden;
+        border-radius: 12px 12px 0px 0px;
+      }
+
+      .card-header {
+        font-weight: 700;
+        font-size: 1.25rem;
+        border-radius: 12px 12px 0px 0px !important;
+      }
+
+      .inclusion-badge {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+      }
+
+      @media (max-width: 767.98px) {
+        .custom-tour-row {
+          flex-direction: column;
+        }
+
+        .custom-tour-img {
+          width: 100%;
+          height: auto;
+        }
+
+        .card.h-100 {
+          margin-bottom: 1rem;
+        }
+
+        .col-6 {
+          width: 100%;
+        }
       }
     </style>
   </head>
@@ -128,82 +233,35 @@
           role="tabpanel"
           aria-labelledby="book-tab"
         >
-          <h4 class="mb-4">Book Tour Package</h4>
-
           <!-- Top Selling Destinations -->
-          <div class="mb-5">
-            <h5>Top Selling Destinations</h5>
-            <div class="row g-3">
-              <!-- Golden Temple Tour -->
-              <div class="col-md-3">
-                <div class="card h-100">
-                  <img
-                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
-                    class="card-img-top"
-                    alt="Golden Temple Tour"
-                  />
-                  <div class="card-body">
-                    <h6 class="card-title">Golden Temple Tour</h6>
-                    <p class="card-text">3 Days | ₹5,000</p>
-                    <button class="btn btn-warning">View Details</button>
-                  </div>
-                </div>
+          <div class="p-3">
+            <div class="card">
+              <div class="card-header bg-warning text-dark">
+                Top Selling Destinations
               </div>
-              <!-- Rajasthan Heritage Tour -->
-              <div class="col-md-3">
-                <div class="card h-100">
-                  <img
-                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
-                    class="card-img-top"
-                    alt="Rajasthan Heritage Tour"
-                  />
-                  <div class="card-body">
-                    <h6 class="card-title">Rajasthan Heritage Tour</h6>
-                    <p class="card-text">5 Days | ₹10,000</p>
-                    <button class="btn btn-warning">View Details</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Goa Beach Escape -->
-              <div class="col-md-3">
-                <div class="card h-100">
-                  <img
-                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
-                    class="card-img-top"
-                    alt="Goa Beach Escape"
-                  />
-                  <div class="card-body">
-                    <h6 class="card-title">Goa Beach Escape</h6>
-                    <p class="card-text">4 Days | ₹7,500</p>
-                    <button class="btn btn-warning">View Details</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Goa Beach Escape -->
-              <div class="col-md-3">
-                <div class="card h-100">
-                  <img
-                    src="https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg"
-                    class="card-img-top"
-                    alt="Goa Beach Escape"
-                  />
-                  <div class="card-body">
-                    <h6 class="card-title">Goa Beach Escape</h6>
-                    <p class="card-text">4 Days | ₹7,500</p>
-                    <button class="btn btn-warning">View Details</button>
-                  </div>
+              <div class="card-body p-0">
+                <div class="" id="tourContainer">
+                  <!-- Tour Cards will be injected here -->
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Explore More Packages -->
-          <div class="container py-4 px-0">
-            <div class="row g-3" style="height: 400px">
-              <!-- Fixed height for the row -->
-
-              <!-- Left Section: Single card, 6 columns -->
+          <div class="container p-3">
+            <!-- Explore More Packages Destinations -->
+            <div class="card mb-3">
+              <div class="card-header bg-warning text-dark">
+                Explore More Packages Destinations
+              </div>
+              <div class="card-body p-0">
+                <div class="" id="tourContainer">
+                  <!-- Tour Cards will be injected here -->
+                </div>
+              </div>
+            </div>
+            <div class="row g-3">
+              <!-- Left Section: Single card -->
               <div class="col-md-6">
                 <div
                   class="card h-100 text-white"
@@ -227,12 +285,12 @@
                 </div>
               </div>
 
-              <!-- Right Section: 2x2 grid of cards, 6 columns -->
+              <!-- Right Section: 2x2 grid -->
               <div class="col-md-6">
                 <div class="row h-100 g-3">
                   <div class="col-6">
                     <div
-                      class="card h-100 text-white"
+                      class="card h-100 text-white hover-scale"
                       style="
                         background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
                         background-size: cover;
@@ -254,7 +312,7 @@
                   </div>
                   <div class="col-6">
                     <div
-                      class="card h-100 text-white"
+                      class="card h-100 text-white hover-scale"
                       style="
                         background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
                         background-size: cover;
@@ -276,7 +334,7 @@
                   </div>
                   <div class="col-6">
                     <div
-                      class="card h-100 text-white"
+                      class="card h-100 text-white hover-scale"
                       style="
                         background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
                         background-size: cover;
@@ -298,7 +356,7 @@
                   </div>
                   <div class="col-6">
                     <div
-                      class="card h-100 text-white"
+                      class="card h-100 text-white hover-scale"
                       style="
                         background-image: url('https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg');
                         background-size: cover;
@@ -323,10 +381,12 @@
             </div>
           </div>
 
-          <!-- Booking Process Flow as Boxes - Improved UI/UX -->
-          <div class="mb-5">
-            <h5 class="mb-4 fw-bold">Booking Process</h5>
-            <div class="row g-4">
+          <!-- Booking Process Flow -->
+          <div class="p-3">
+            <div class="card-header bg-warning text-dark" style="padding: 8px 16px; margin-bottom: 16px;">
+                Booking Process
+              </div>
+            <div class="row g-3">
               <!-- Step 1 -->
               <div class="col-md-4">
                 <div
@@ -452,49 +512,77 @@
           </div>
         </div>
 
+        <!-- Cancel Tour Package Tab -->
         <div
           class="tab-pane fade"
           id="cancel"
           role="tabpanel"
           aria-labelledby="cancel-tab"
         >
-          <div class="container py-4">
-            <h4 class="mb-4">Cancel Tour Package</h4>
-            <div class="card shadow-sm">
+          <div class="container p-3">
+            <div class="card">
               <div class="card-header bg-warning text-dark">
                 Search Booked Tickets
               </div>
               <div class="card-body">
                 <form>
                   <div class="mb-3">
-                    <label class="form-label">Transaction ID</label>
+                    <label for="transactionId" class="form-label"
+                      >Transaction ID</label
+                    >
                     <input
                       type="text"
                       class="form-control"
+                      id="transactionId"
                       placeholder="Enter Transaction ID"
                     />
                   </div>
                   <div class="mb-3">
-                    <label class="form-label">Booking Date From</label>
-                    <input type="date" class="form-control" />
+                    <label for="bookingDateFrom" class="form-label"
+                      >Booking Date From</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="bookingDateFrom"
+                    />
                   </div>
                   <div class="mb-3">
-                    <label class="form-label">Booking Date To</label>
-                    <input type="date" class="form-control" />
+                    <label for="bookingDateTo" class="form-label"
+                      >Booking Date To</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="bookingDateTo"
+                    />
                   </div>
                   <div class="mb-3">
-                    <label class="form-label">Journey Date From</label>
-                    <input type="date" class="form-control" />
+                    <label for="journeyDateFrom" class="form-label"
+                      >Journey Date From</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="journeyDateFrom"
+                    />
                   </div>
                   <div class="mb-3">
-                    <label class="form-label">Journey Date To</label>
-                    <input type="date" class="form-control" />
+                    <label for="journeyDateTo" class="form-label"
+                      >Journey Date To</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="journeyDateTo"
+                    />
                   </div>
                   <div class="mb-3">
-                    <label class="form-label">PNR Number</label>
+                    <label for="pnrNumber" class="form-label">PNR Number</label>
                     <input
                       type="text"
                       class="form-control"
+                      id="pnrNumber"
                       placeholder="Enter PNR Number"
                     />
                   </div>
@@ -508,13 +596,15 @@
             </div>
 
             <!-- Cancel Ticket Options -->
-            <div class="card shadow-sm mt-4">
-              <div class="card-header bg-warning text-dark">Cancel Ticket</div>
+            <div class="mt-4">
+              <div class="card-header bg-warning text-dark mb-3" style="padding: 8px 12px;">Cancel Ticket</div>
               <div class="card-body">
                 <form>
                   <div class="mb-3">
-                    <label class="form-label">Select Cancellation Type</label>
-                    <select class="form-select">
+                    <label for="cancellationType" class="form-label"
+                      >Select Cancellation Type</label
+                    >
+                    <select class="form-select" id="cancellationType">
                       <option value="full">Self-Cancel - Full</option>
                       <option value="partial">Self-Cancel - Partial</option>
                     </select>
@@ -530,37 +620,50 @@
           </div>
         </div>
 
+        <!-- Booked History Tab -->
         <div
           class="tab-pane fade"
           id="history"
           role="tabpanel"
           aria-labelledby="history-tab"
         >
-          <div class="container py-4">
-            <h4 class="mb-4">Booked History</h4>
+          <div class="container p-3">
 
             <!-- Filter Options -->
-            <div class="card shadow-sm mb-4">
-              <div class="card-header bg-warning text-dark">
+            <div class="mb-4">
+              <div class="card-header bg-warning text-dark mb-3" style="padding: 8px 12px;">
                 Filter Options (at least one is mandatory)
               </div>
               <div class="card-body">
                 <form class="row g-3">
                   <div class="col-md-4">
-                    <label class="form-label">Booking Date From</label>
-                    <input type="date" class="form-control" />
+                    <label for="bookingDateFrom2" class="form-label"
+                      >Booking Date From</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="bookingDateFrom2"
+                    />
                   </div>
                   <div class="col-md-4">
-                    <label class="form-label">Booking Date To</label>
-                    <input type="date" class="form-control" />
+                    <label for="bookingDateTo2" class="form-label"
+                      >Booking Date To</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="bookingDateTo2"
+                    />
                   </div>
                   <div class="col-md-4">
-                    <label class="form-label"
+                    <label for="transactionIdPnr" class="form-label"
                       >Transaction ID / PNR Number</label
                     >
                     <input
                       type="text"
                       class="form-control"
+                      id="transactionIdPnr"
                       placeholder="Enter Transaction ID or PNR"
                     />
                   </div>
@@ -574,7 +677,7 @@
             </div>
 
             <!-- Booking Details Table -->
-            <div class="card shadow-sm">
+            <div class=">
               <div class="card-header bg-warning text-dark">
                 Booking Details
               </div>
@@ -599,12 +702,15 @@
                         <td>Booked</td>
                         <td>₹5,000</td>
                         <td>
-                          <button class="btn btn-sm btn-warning">Modify</button>
-                          <button class="btn btn-sm btn-danger">Cancel</button>
+                          <button class="btn btn-sm btn-warning me-1">
+                            Modify
+                          </button>
+                          <button class="btn btn-sm btn-danger me-1">
+                            Cancel
+                          </button>
                           <button class="btn btn-sm btn-info">Print</button>
                         </td>
                       </tr>
-                      <!-- More rows can be added dynamically -->
                     </tbody>
                   </table>
                 </div>
@@ -621,5 +727,99 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const tourPackages = [
+        {
+          img: "https://www.irctctourism.com/packageImage/EHH96/EHH96.jpg",
+          title: "FAMILY ANDAMAN HOLIDAYS-GOLD",
+          duration: "5 Nights/6 Days",
+          code: "EHH96",
+          origin: "Port Blair",
+          destination: "Havelock / Neil / Port Blair",
+          departure: "Daily",
+          upcomingDate: "12-SEP-25",
+          price: "25750",
+          inclusions: ["car-front", "building", "cup-straw"],
+        },
+        {
+          img: "https://www.irctctourism.com/packageImage/SHR105/SHR105.jpg",
+          title: "Golden Temple Tour",
+          duration: "3 Nights/4 Days",
+          code: "SHR105",
+          origin: "Amritsar",
+          destination: "Golden Temple",
+          departure: "Daily",
+          upcomingDate: "20-SEP-25",
+          price: "5000",
+          inclusions: ["car-front", "building"],
+        },
+      ];
+
+      const tourContainer = document.getElementById("tourContainer");
+
+      tourPackages.forEach((pkg) => {
+        const row = document.createElement("div");
+        row.className = "row custom-tour-row align-items-center";
+
+        row.innerHTML = `
+          <div class="col-md-4 custom-tour-img-container">
+            <img src="${pkg.img}" alt="${
+          pkg.title
+        } package image" class="img-fluid custom-tour-img" onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(
+          pkg.title
+        )}';">
+          </div>
+          <div class="col-md-8">
+            <h5 class="custom-tour-title fw-bold text-dark">${pkg.title}</h5>
+            <div class="row">
+              <div class="col-md-6">
+                <p class="mb-1"><strong>Duration:</strong> ${pkg.duration}</p>
+                <p class="mb-1"><strong>Origin:</strong> ${pkg.origin}</p>
+                <p class="mb-1"><strong>Departure:</strong> ${pkg.departure}</p>
+              </div>
+              <div class="col-md-6">
+                <p class="mb-1"><strong>Package Code:</strong> ${pkg.code}</p>
+                <p class="mb-1"><strong>Destination:</strong> ${
+                  pkg.destination
+                }</p>
+                <p class="mb-1"><strong>Upcoming Date:</strong> ${
+                  pkg.upcomingDate
+                }</p>
+              </div>
+            </div>
+            <div class="">
+              <strong>Inclusions:</strong><br>
+              ${pkg.inclusions
+                .map(
+                  (incl) => `
+                  <span class="badge bg-light text-dark border inclusion-badge me-1 mb-1">
+                    <i class="bi bi-${incl} me-1"></i>${incl
+                    .replace("-", " ")
+                    .replace(/\b\w/g, (c) => c.toUpperCase())}
+                  </span>
+                `
+                )
+                .join("")}
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center">
+                <label class="form-label small mb-0 me-2">Starting from</label>
+                <h5 class="fw-bold mb-0">₹ ${pkg.price}</h5>
+              </div>
+              <div>
+                <a href="/pacakage_description?packageCode=${
+                  pkg.code
+                }" class="btn btn-outline-primary btn-sm me-2">View Details</a>
+                <a href="/tourpackageBooking?packageCode=${
+                  pkg.code
+                }" class="btn btn-warning btn-sm">Book Now</a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        tourContainer.appendChild(row);
+      });
+    </script>
   </body>
 </html>
