@@ -44,7 +44,9 @@
           <li class="breadcrumb-item">
             <a href="#">Fast Recharge & Bill Payments</a>
           </li>
-          <li class="breadcrumb-item active" aria-current="page">DTH Recharge</li>
+          <li class="breadcrumb-item active" aria-current="page">
+            DTH Recharge
+          </li>
         </ol>
       </nav>
 
@@ -89,7 +91,10 @@
                     aria-expanded="false"
                   />
                   <i class="bi bi-chevron-down dropdown-icon"></i>
-                  <ul class="dropdown-menu w-100" aria-labelledby="dth-operator">
+                  <ul
+                    class="dropdown-menu w-100"
+                    aria-labelledby="dth-operator"
+                  >
                     <li class="dropdown-item">Airtel DTH</li>
                     <li class="dropdown-item">Tata Play</li>
                     <li class="dropdown-item">Dish TV</li>
@@ -126,34 +131,57 @@
                     class="dropdown flex-grow-1"
                     style="flex: 0 0 59%; height: 45px !important"
                   >
-                    <button
+                    <!-- <button
                       class="btn btn-outline-primary dropdown-toggle w-100 h-100"
                       type="button"
                       data-bs-toggle="dropdown"
                       aria-expanded="false"
                     >
                       See Plan Details
+                    </button> -->
+                    <button
+                      type="button"
+                      class="btn btn-warning"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dthPlansModal"
+                    >
+                      Show DTH Plans
                     </button>
                     <ul class="dropdown-menu custom-dropdown w-100">
                       <li>
-                        <a class="dropdown-item" href="#" onclick="selectPlan(199)">
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          onclick="selectPlan(199)"
+                        >
                           ₹199 – Basic Pack (30 days)
                         </a>
                       </li>
                       <li>
-                        <a class="dropdown-item" href="#" onclick="selectPlan(399)">
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          onclick="selectPlan(399)"
+                        >
                           ₹399 – Family Pack (60 days)
                         </a>
                       </li>
                       <li>
-                        <a class="dropdown-item" href="#" onclick="selectPlan(599)">
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          onclick="selectPlan(599)"
+                        >
                           ₹599 – Premium Pack (90 days)
                         </a>
                       </li>
                     </ul>
                   </div>
                   <!-- Amount -->
-                  <div class="form-group" style="flex: 0 0 39%">
+                  <div
+                    class="form-group"
+                    style="flex: 0 0 39%; margin-bottom: 0px"
+                  >
                     <input
                       type="number"
                       id="dthAmount"
@@ -161,13 +189,17 @@
                       placeholder="Enter Amount"
                       oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                     />
-                    <label for="dthAmount" class="form-label-slide">Amount :</label>
+                    <label for="dthAmount" class="form-label-slide"
+                      >Amount :</label
+                    >
                     <div id="dthAmountError" class="form-error"></div>
                   </div>
                 </div>
 
                 <!-- ✅ Pay Button -->
                 <div style="text-align: right">
+                  <!-- Button to Open DTH Plans Modal -->
+                  <div class="container mt-4"></div>
                   <button
                     type="button"
                     class="btn btn-warning"
@@ -176,18 +208,132 @@
                     Pay
                   </button>
                 </div>
-
-                <!-- ✅ Receipt -->
-                <div class="alert alert-success mt-4 d-none" id="dthReceipt">
-                  <h5>Payment Successful ✅</h5>
-                  <p><strong>DTH Operator:</strong> <span id="rDthOperator"></span></p>
-                  <p><strong>Customer ID:</strong> <span id="rDthId"></span></p>
-                  <p><strong>Amount:</strong> ₹<span id="rDthAmount"></span></p>
-                  <p><strong>Status:</strong> Amount debited from SKASH wallet</p>
-                  <p><em>Commission credited to SM’s SKASH</em></p>
-                </div>
               </div>
             </div>
+          </div>
+          <!-- ✅ DTH Receipt -->
+          <div
+            class="col-md-6 col-lg-5 mt-4 mt-md-0 d-none"
+            id="dthReceipt"
+            style="position: relative"
+          >
+            <div
+              class="card shadow-sm border-warning"
+              style="position: relative; overflow: hidden"
+            >
+              <!-- Watermark Logo -->
+              <div
+                style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  width: 120px;
+                  height: 120px;
+                  max-width: 200px;
+                  max-height: 200px;
+                  background: url('https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps.png')
+                    no-repeat center center;
+                  background-size: contain;
+                  opacity: 0.1;
+                  transform: translate(-50%, -50%);
+                  pointer-events: none;
+                "
+              ></div>
+
+              <!-- Card Header -->
+              <div
+                class="card-header text-center bg-warning py-3"
+              >
+                <h5 class="mb-0">Payment Successful ✅</h5>
+              </div>
+
+              <!-- Card Body -->
+              <div class="card-body">
+                <p class="mt-3">
+                  <strong>DTH Operator:</strong> <span id="rDthOperator"></span>
+                </p>
+                <p><strong>Customer ID:</strong> <span id="rDthId"></span></p>
+                <p><strong>Amount:</strong> ₹<span id="rDthAmount"></span></p>
+                <p><strong>Status:</strong> Amount debited from SKASH wallet</p>
+                <p class="mb-0" style="color: gray">
+                  <em>Commission credited to SM’s SKASH</em>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- DTH Plans Modal -->
+    <div
+      class="modal fade"
+      id="dthPlansModal"
+      tabindex="-1"
+      aria-labelledby="dthPlansModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title" id="dthPlansModalLabel">DTH Plans</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="table-responsive">
+              <table class="table table-bordered text-center align-middle">
+                <thead class="bg-warning">
+                  <tr>
+                    <th>Plan Name</th>
+                    <th>Price</th>
+                    <th>Validity</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>DTH Basic Pack</td>
+                    <td>₹150</td>
+                    <td>30 days</td>
+                    <td>Includes free-to-air channels with HD options</td>
+                  </tr>
+                  <tr>
+                    <td>DTH Sports Pack</td>
+                    <td>₹300</td>
+                    <td>30 days</td>
+                    <td>Watch live sports channels and tournaments</td>
+                  </tr>
+                  <tr>
+                    <td>DTH Entertainment Pack</td>
+                    <td>₹250</td>
+                    <td>30 days</td>
+                    <td>Access to movies, music, and entertainment channels</td>
+                  </tr>
+                  <tr>
+                    <td>DTH Kids Pack</td>
+                    <td>₹200</td>
+                    <td>30 days</td>
+                    <td>
+                      Channel package suitable for children’s educational and
+                      entertainment content
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
           </div>
         </div>
       </div>
@@ -260,16 +406,20 @@
       });
 
     // ✅ Operator Search Filter
-    document.getElementById("dth-operator").addEventListener("input", function () {
-      const filter = this.value.toLowerCase();
-      document.querySelectorAll(".dropdown-menu .dropdown-item").forEach((item) => {
-        if (item.textContent.toLowerCase().includes(filter)) {
-          item.style.display = "block";
-        } else {
-          item.style.display = "none";
-        }
+    document
+      .getElementById("dth-operator")
+      .addEventListener("input", function () {
+        const filter = this.value.toLowerCase();
+        document
+          .querySelectorAll(".dropdown-menu .dropdown-item")
+          .forEach((item) => {
+            if (item.textContent.toLowerCase().includes(filter)) {
+              item.style.display = "block";
+            } else {
+              item.style.display = "none";
+            }
+          });
       });
-    });
 
     // ✅ Load Header
     fetch("header.html")

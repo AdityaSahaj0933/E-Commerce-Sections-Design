@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <style>
+        :root {
+            --primary-color: #ffc107;
+            --primary-hover: #ffca2c;
+            --text-color: #212529;
+            --bg-color: #fffbea;
+            --border-color: #e6db9f;
+            --error-color: #dc3545;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+        }
+
+        .card-header {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .btn-custom:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .custom-input,
+        .custom-select {
+            width: 100%;
+            height: 45px;
+            padding: 12px;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: var(--text-color);
+        }
+
+        .custom-input:focus,
+        .custom-select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .custom-input::placeholder {
+            color: #6c757d;
+            opacity: 0.6;
+        }
+
+        .form-label-slide {
+            position: absolute;
+            top: -22px;
+            left: 12px;
+            font-size: 0.85rem;
+            color: #6c757d;
+            background: #ffffff;
+            padding: 0 4px;
+            transition: 0.3s ease all;
+            pointer-events: none;
+        }
+
+        .custom-input:focus+.form-label-slide,
+        .custom-input:not(:placeholder-shown)+.form-label-slide,
+        .custom-select:focus+.form-label-slide,
+        .custom-select:not([value=""])+.form-label-slide {
+            top: -8px;
+            left: 12px;
+            font-size: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .dropdown-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .form-error {
+            font-size: 0.85rem;
+            color: var(--error-color);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header"></div>
+
+    <div class="container my-4">
+        <div class="card shadow">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h4>Ticket History</h4>
+                <img src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png" alt="Logo"
+                    style="height: 40px; width: 120px; object-fit: contain" />
+            </div>
+
+            <!-- Filter Form -->
+            <div class="card-body mt-4">
+                <form id="ticketStatusForm" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-4 form-group">
+                            <input type="date" id="fromDate" class="custom-input" placeholder=" " />
+                            <label for="fromDate" class="form-label-slide">From Date</label>
+                            <div id="fromDateError" class="form-error">Please select from date.</div>
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <input type="date" id="toDate" class="custom-input" placeholder=" " />
+                            <label for="toDate" class="form-label-slide">To Date</label>
+                            <div id="toDateError" class="form-error">Please select to date.</div>
+                        </div>
+                        <div class="col-md-4 form-group dropdown position-relative">
+                            <input type="text" id="status" class="custom-input dropdown-toggle pe-5"
+                                placeholder="Please select ticket status" data-bs-toggle="dropdown"
+                                aria-expanded="false" readonly />
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                            <ul class="dropdown-menu w-100" aria-labelledby="status">
+                                <li class="dropdown-item">OPEN</li>
+                                <li class="dropdown-item">CLOSED</li>
+                                <li class="dropdown-item">PENDING</li>
+                                <li class="dropdown-item">RESOLVED</li>
+                            </ul>
+                            <label for="status" class="form-label-slide">Ticket Status:</label>
+                            <div id="statusError" class="form-error"></div>
+                        </div>
+                        <div class="col-12 text-end mt-0">
+                            <button type="reset" class="btn btn-custom">Reset</button>
+                            <button type="submit" class="btn btn-custom">Filter</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Ticket Table Section -->
+            <div class="container p-0">
+                <!-- Controls -->
+                <div class="d-flex justify-content-between align-items-center p-3">
+                    <div>
+                        <label>
+                            Show
+                            <select class="form-select form-select-sm d-inline-block w-auto">
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                            entries
+                        </label>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-center gap-4">
+                        <div class="d-flex align-items-center">
+                            <label class="me-2 mb-0">Search:</label>
+                            <input type="search" class="form-control form-control-sm" placeholder="Search" />
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button class="btn btn-outline-secondary btn-sm">PDF</button>
+                            <button class="btn btn-outline-secondary btn-sm">XLS</button>
+                            <button class="btn btn-outline-secondary btn-sm">CSV</button>
+                            <button class="btn btn-outline-secondary btn-sm">XLSX</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive m-2 mb-0 p-2">
+                    <table class="table table-bordered table-striped text-center" id="ticketsTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Service Name</th>
+                                <th>Concern Type</th>
+                                <th>Status</th>
+                                <th>Created Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Sample rows -->
+                            <tr
+                                data-ticket='{"id":"WEB2024001320","service":"BBPS","concern":"Complaint","status":"OPEN","date":"2024-10-02"}'>
+                                <td>WEB2024001320</td>
+                                <td>BBPS</td>
+                                <td>Complaint</td>
+                                <td><span class="badge bg-warning text-dark">OPEN</span></td>
+                                <td>2024-10-02</td>
+                                <td><button class="btn btn-danger btn-sm view-update-btn">View & Update</button></td>
+                            </tr>
+                            <tr
+                                data-ticket='{"id":"WEB2024001319","service":"BBPS","concern":"Complaint","status":"OPEN","date":"2024-10-01"}'>
+                                <td>WEB2024001319</td>
+                                <td>BBPS</td>
+                                <td>Complaint</td>
+                                <td><span class="badge bg-warning text-dark">OPEN</span></td>
+                                <td>2024-10-01</td>
+                                <td><button class="btn btn-danger btn-sm view-update-btn">View & Update</button></td>
+                            </tr>
+                            <tr
+                                data-ticket='{"id":"WEB2024001318","service":"BBPS","concern":"Complaint","status":"RESOLVED","date":"2024-10-01"}'>
+                                <td>WEB2024001318</td>
+                                <td>BBPS</td>
+                                <td>Complaint</td>
+                                <td><span class="badge bg-success">RESOLVED</span></td>
+                                <td>2024-10-01</td>
+                                <td><button class="btn btn-danger btn-sm view-update-btn">View & Update</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-3 flex-wrap mt-3 pb-3 pe-2">
+                <a href="./index.html">
+                    <button class="btn btn-danger">Back</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <!-- Ticket Details Modal -->
+    <div class="modal fade" id="ticketModal" tabindex="-1" aria-labelledby="ticketModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="max-height: 90vh;">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="ticketModalLabel">Ticket Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body" style="overflow-y: auto;">
+                    <form id="updateTicketForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Ticket ID</label>
+                                <input type="text" id="modalTicketId" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Service Name</label>
+                                <input type="text" id="modalServiceName" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Concern Type</label>
+                                <input type="text" id="modalConcernType" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Created Date</label>
+                                <input type="text" id="modalCreatedDate" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Current Status</label>
+                                <input type="text" id="modalCurrentStatus" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Update Status</label>
+                                <select id="modalUpdateStatus" class="form-select">
+                                    <option value="">Select</option>
+                                    <option value="OPEN">OPEN</option>
+                                    <option value="CLOSED">CLOSED</option>
+                                    <option value="PENDING">PENDING</option>
+                                    <option value="RESOLVED">RESOLVED</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="submitTicketUpdate()">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Helper to update badge classes based on status
+        function updateBadgeClass(badge, status) {
+            badge.className = "badge "; // reset classes
+
+            switch (status) {
+                case "OPEN":
+                    badge.classList.add("bg-warning", "text-dark");
+                    break;
+                case "RESOLVED":
+                    badge.classList.add("bg-success");
+                    break;
+                case "CLOSED":
+                    badge.classList.add("bg-secondary");
+                    break;
+                case "PENDING":
+                    badge.classList.add("bg-info", "text-dark");
+                    break;
+                default:
+                    badge.classList.add("bg-light", "text-dark");
+            }
+        }
+
+        // Initialize Bootstrap modal
+        const modalElement = document.getElementById("ticketModal");
+        const modal = new bootstrap.Modal(modalElement);
+        let currentTicketRow = null;
+
+        // When clicking "View & Update" button in the table
+        document.getElementById("ticketsTable").addEventListener("click", e => {
+            if (e.target && e.target.matches("button.view-update-btn")) {
+                const tr = e.target.closest("tr");
+                if (!tr) return;
+
+                const ticketDataJson = tr.getAttribute("data-ticket");
+                if (!ticketDataJson) return;
+
+                const ticketData = JSON.parse(ticketDataJson);
+                currentTicketRow = tr;
+
+                // Fill modal fields
+                document.getElementById("modalTicketId").value = ticketData.id ?? "";
+                document.getElementById("modalServiceName").value = ticketData.service ?? "";
+                document.getElementById("modalConcernType").value = ticketData.concern ?? "";
+                document.getElementById("modalCreatedDate").value = ticketData.date ?? "";
+                document.getElementById("modalCurrentStatus").value = ticketData.status ?? "";
+                document.getElementById("modalUpdateStatus").value = ""; // reset select on open
+
+                modal.show();
+            }
+        });
+
+        // This function is called when clicking the Update Status button in modal footer
+        function submitTicketUpdate() {
+            if (!currentTicketRow) return;
+
+            const newStatusSelect = document.getElementById("modalUpdateStatus");
+            if (!newStatusSelect) return;
+
+            const newStatus = newStatusSelect.value.trim();
+            if (!newStatus) {
+                alert("Please select a valid status.");
+                return;
+            }
+
+            // Update the badge text and class in the table row
+            const statusBadge = currentTicketRow.querySelector("td:nth-child(4) span.badge");
+            if (!statusBadge) return;
+
+            statusBadge.textContent = newStatus;
+            updateBadgeClass(statusBadge, newStatus);
+
+            // Also update the data attribute to keep it consistent (optional)
+            let dataTicket = JSON.parse(currentTicketRow.getAttribute("data-ticket"));
+            dataTicket.status = newStatus;
+            currentTicketRow.setAttribute("data-ticket", JSON.stringify(dataTicket));
+
+            // Update the current status input in the modal
+            document.getElementById("modalCurrentStatus").value = newStatus;
+
+            // Close modal
+            modal.hide();
+        }
+
+        // Attach the submitTicketUpdate function globally so inline onclick works
+        window.submitTicketUpdate = submitTicketUpdate;
+
+        // Your other existing code for dropdowns and header loading ...
+    </script>
+
+
+</body>
+
+</html>

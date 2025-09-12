@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transaction History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #ffc107;
+            --primary-hover: #ffca2c;
+            --text-color: #212529;
+            --bg-color: #fffbea;
+            --border-color: #e6db9f;
+            --error-color: #dc3545;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+        }
+
+        .card-header {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        .btn-custom:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-custom-modern {
+            background-color: var(--primary-color);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom-modern:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .custom-input,
+        .custom-select {
+            width: 100%;
+            height: 45px;
+            padding: 12px;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: var(--text-color);
+        }
+
+        .custom-input:focus,
+        .custom-select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .custom-input::placeholder {
+            color: #6c757d;
+            opacity: 0.6;
+        }
+
+        .form-label-slide {
+            position: absolute;
+            top: -22px;
+            left: 12px;
+            font-size: 0.85rem;
+            color: #6c757d;
+            background: #ffffff;
+            padding: 0 4px;
+            transition: 0.3s ease all;
+            pointer-events: none;
+        }
+
+        .custom-input:focus+.form-label-slide,
+        .custom-input:not(:placeholder-shown)+.form-label-slide,
+        .custom-select:focus+.form-label-slide,
+        .custom-select:not([value=""])+.form-label-slide {
+            top: -8px;
+            left: 12px;
+            font-size: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .form-error {
+            font-size: 0.85rem;
+            margin-top: 4px;
+            color: var(--error-color);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="container my-4">
+        <div class="card shadow">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h4>Transaction History</h4> <img
+                    src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png" alt="Logo"
+                    style="height: 40px; width: 120px; object-fit: contain" />
+            </div>
+            <div class="card-body mt-4">
+                <form id="txnHistoryForm" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-4 form-group"> <input type="date" id="fromDate" class="custom-input"
+                                placeholder=" " /> <label for="fromDate" class="form-label-slide">From Date</label>
+                            <div id="fromDateError" class="form-error">Please select from date.</div>
+                        </div>
+                        <div class="col-md-4 form-group"> <input type="date" id="toDate" class="custom-input"
+                                placeholder=" " /> <label for="toDate" class="form-label-slide">To Date</label>
+                            <div id="toDateError" class="form-error">Please select to date.</div>
+                        </div>
+                        <div class="col-md-4 form-group"> <input type="text" id="mobileNumber" class="custom-input"
+                                placeholder=" " /> <label for="mobileNumber" class="form-label-slide">Mobile
+                                Number</label>
+                            <div id="mobileError" class="form-error">Please enter mobile number.</div>
+                        </div>
+                        <div class="col-md-4 form-group"> <input type="text" id="txnId" class="custom-input"
+                                placeholder=" " /> <label for="txnId" class="form-label-slide">Bharat Connect Txn
+                                ID</label>
+                            <div id="txnIdError" class="form-error">Please enter transaction ID.</div>
+                        </div>
+                        <div class="col-12 text-end mt-3"> <button type="reset" class="btn btn-custom">Reset</button>
+                            <button type="submit" class="btn btn-custom">Search</button> </div>
+                    </div>
+                </form>
+            </div>
+            <div class="container p-0">
+                <div class="card-header d-flex align-items-center justify-content-between py-2 mb-3 border">
+                    <h4>Transaction History Table</h4> <img
+                        src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png" alt="Logo"
+                        style="height: 40px; width: 120px; object-fit: contain" />
+                </div> <!-- Controls -->
+                <div class="d-flex justify-content-between align-items-center m-3 p-3">
+                    <div> <label> Show <select class="form-select form-select-sm d-inline-block w-auto">
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select> entries </label> </div>
+                    <div class="d-flex align-items-center justify-content-center gap-4">
+                        <div class="d-flex align-items-center"> <label class="me-2 mb-0">Search:</label> <input
+                                type="search" class="form-control form-control-sm" placeholder="Search" /> </div>
+                        <!-- Export Buttons -->
+                        <div class="d-flex justify-content-end gap-2"> <button
+                                class="btn btn-outline-secondary btn-sm">PDF</button> <button
+                                class="btn btn-outline-secondary btn-sm">XLS</button> <button
+                                class="btn btn-outline-secondary btn-sm">CSV</button> <button
+                                class="btn btn-outline-secondary btn-sm">XLSX</button> </div>
+                    </div>
+                </div>
+                <div class="table-responsive m-2 mb-0 p-2">
+                    <table class="table table-bordered table-striped text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>SM ID</th>
+                                <th>Bharat Connect Txn ID</th>
+                                <th>Transaction Date</th>
+                                <th>Amount</th>
+                                <th>Category</th>
+                                <th>Operator ID</th>
+                                <th>Biller Name</th>
+                                <th>Sahaj Txn Id</th>
+                                <th>Operator ref. no</th>
+                                <th>Txn Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1919010100002661</td>
+                                <td>-</td>
+                                <td>03/06/2025 01:12:57</td>
+                                <td>2</td>
+                                <td>MTNL</td>
+                                <td>7</td>
+                                <td>Prepaid</td>
+                                <td>832121374</td>
+                                <td>-</td>
+                                <td><span class="badge bg-danger">Failed</span></td>
+                                <td><button class="btn btn-danger btn-sm">Raise a Concern</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end gap-3 flex-wrap mt-3 pb-3 pe-2"> <a href="./index.html"> <button
+                    class="btn btn-danger">Back</button> </a> </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script> const txnHistoryForm = document.getElementById("txnHistoryForm"); txnHistoryForm.addEventListener("submit", function (e) { e.preventDefault(); let valid = true; const fromDate = document.getElementById("fromDate"); const toDate = document.getElementById("toDate"); const mobileNumber = document.getElementById("mobileNumber"); const txnId = document.getElementById("txnId"); if (!fromDate.value) { document.getElementById("fromDateError").style.display = "block"; valid = false; } else { document.getElementById("fromDateError").style.display = "none"; } if (!toDate.value) { document.getElementById("toDateError").style.display = "block"; valid = false; } else { document.getElementById("toDateError").style.display = "none"; } if (!mobileNumber.value.trim()) { document.getElementById("mobileError").style.display = "block"; valid = false; } else { document.getElementById("mobileError").style.display = "none"; } if (!txnId.value.trim()) { document.getElementById("txnIdError").style.display = "block"; valid = false; } else { document.getElementById("txnIdError").style.display = "none"; } if (valid) { alert("Transaction search submitted!"); txnHistoryForm.reset(); } }); // Load header if exists fetch("header.html") .then(res => res.text()) .then(data => document.getElementById("header").innerHTML = data) .catch(err => console.error("Header load error:", err)); </script>
+</body>
+
+</html>

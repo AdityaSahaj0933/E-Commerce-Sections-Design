@@ -107,6 +107,7 @@
       }
     </style>
   </head>
+
   <body>
     <div id="header"></div>
     <div class="container my-3">
@@ -136,7 +137,7 @@
           >
             <h4 class="mb-0">Transaction History</h4>
             <img
-              src="https://retail.sahaj.co.in/documents/20126/133504326/Bharat+Connect+Primary+Logo_PNG.png"
+              src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png"
               alt="Bharat Connect Logo"
               style="height: 40px; width: 120px; object-fit: contain"
             />
@@ -204,6 +205,98 @@
                 </div>
               </div>
             </form>
+          </div>
+          <div class="container p-0">
+            <div
+              class="card-header d-flex align-items-center justify-content-between py-2 mb-4 border"
+            >
+              <h4 class="mb-0">Transaction History Form Table</h4>
+              <img
+                src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png"
+                alt="Bharat Connect Logo"
+                style="height: 40px; width: 120px; object-fit: contain"
+              />
+            </div>
+
+            <!-- Controls -->
+            <div
+              class="d-flex justify-content-between align-items-center mb-3 p-3"
+            >
+              <div>
+                <label>
+                  Show
+                  <select
+                    class="form-select form-select-sm d-inline-block w-auto"
+                  >
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                  entries
+                </label>
+              </div>
+
+              <div
+                class="d-flex align-items-center justify-content-center gap-4"
+              >
+                <div class="d-flex align-items-center">
+                  <label class="me-2 mb-0">Search:</label>
+                  <input
+                    type="search"
+                    class="form-control form-control-sm"
+                    placeholder="Search"
+                  />
+                </div>
+                <!-- Export Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                  <button class="btn btn-outline-secondary btn-sm">PDF</button>
+                  <button class="btn btn-outline-secondary btn-sm">XLS</button>
+                  <button class="btn btn-outline-secondary btn-sm">CSV</button>
+                  <button class="btn btn-outline-secondary btn-sm">XLSX</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive p-2">
+              <table class="table table-bordered table-striped">
+                <thead class="table-light">
+                  <tr>
+                    <th style="white-space: nowrap">SM ID</th>
+                    <th style="white-space: nowrap">Bharat Connect Txn ID</th>
+                    <th style="white-space: nowrap">Transaction Date</th>
+                    <th style="white-space: nowrap">Amount of Transaction</th>
+                    <th style="white-space: nowrap">Category/Service Name</th>
+                    <th style="white-space: nowrap">Operator ID</th>
+                    <th style="white-space: nowrap">Biller Name</th>
+                    <th style="white-space: nowrap">Sahaj Txn Id</th>
+                    <th style="white-space: nowrap">Operator ref. no</th>
+                    <th style="white-space: nowrap">Txn Status</th>
+                    <th style="white-space: nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1919010100002661</td>
+                    <td>-</td>
+                    <td>03/06/2025 01:12:57</td>
+                    <td>2</td>
+                    <td>MTNL</td>
+                    <td>7</td>
+                    <td>Prepaid</td>
+                    <td>832121374</td>
+                    <td>-</td>
+                    <td><span class="badge bg-danger">Failed</span></td>
+                    <td>
+                      <button class="btn btn-danger btn-sm">
+                        Raise a Concern
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -338,6 +431,36 @@
                 </div>
               </div>
             </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="complaintModal"
+      tabindex="-1"
+      aria-labelledby="complaintModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+          <div class="modal-body">
+            <p class="text-success">
+              Your Complain Submitted Successfully. Your Ticket id is
+              <strong>WEB202400232</strong>
+            </p>
+            <p>
+              Please <a href="#">click here</a> to check the complaint status.
+            </p>
+            <button
+              type="button"
+              class="btn btn-danger"
+              data-bs-dismiss="modal"
+            >
+              Back
+            </button>
           </div>
         </div>
       </div>
