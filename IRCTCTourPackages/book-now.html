@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Details - IRCTC Tour Package</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+
+    .card {
+      border-radius: 12px;
+    }
+
+    .btn-warning {
+      background-color: #f59e0b;
+      border-color: #f59e0b;
+    }
+
+    .form-label {
+      font-weight: 500;
+    }
+
+    .section-title {
+      background-color: #f59e0b;
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+      margin-bottom: 12px;
+    }
+
+    .position-relative {
+      position: relative;
+    }
+
+    .custom-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background-color: rgba(0, 0, 0, 0.4);
+      border: none;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .carousel-control-prev.custom-control {
+      left: 10px;
+    }
+
+    .carousel-control-next.custom-control {
+      right: 10px;
+    }
+
+    .custom-control:hover {
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    /* Fixing the slider height and ensuring image covers the space */
+    #tourImageSlider {
+      max-height: 300px;
+      overflow: hidden;
+    }
+
+    #tourImageSlider .carousel-inner {
+      height: 100%;
+    }
+
+    #tourImageSlider .carousel-item img {
+      height: 300px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    /* Inactive tabs */
+    .nav-pills .nav-link {
+      background-color: #fff;
+      /* clean white */
+      color: #495057;
+      /* dark gray text */
+      border: 1px solid #ddd;
+      /* subtle border */
+      margin-bottom: 6px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    /* Inactive hover effect */
+    .nav-pills .nav-link:hover {
+      background-color: #fff7ed;
+      /* very light warning tint */
+      color: #f59e0b;
+      border-color: #f59e0b;
+      /* warning text on hover */
+    }
+
+    /* Active tab */
+    .nav-pills .nav-link.active {
+      background-color: #f59e0b;
+      color: #fff;
+      border-color: #f59e0b;
+    }
+  </style>
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    /* .step-form-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    } */
+
+    .steps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background-color: #fff;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+      flex: 1;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      z-index: 1;
+      position: relative;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .step.active .step-circle,
+    .step.completed .step-circle {
+      background-color: #f59e0b;
+      color: #fff;
+    }
+
+    .step-line {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 100%;
+      height: 4px;
+      background-color: #e9ecef;
+      z-index: 0;
+    }
+
+    .step.completed .step-line {
+      background-color: #f59e0b;
+    }
+
+    .step-label {
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+    }
+
+    .form-step {
+      display: none;
+      padding: 1.5rem;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-control {
+      border-radius: 8px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+    }
+
+    .position-relative input,
+    .position-relative textarea {
+      padding-left: 2.5rem;
+    }
+
+    .btn-next,
+    .btn-prev {
+      border-radius: 8px;
+    }
+  </style>
+  <style>
+    .scroll-container {
+      height: 300px;
+      overflow-y: auto;
+      border-radius: 8px;
+      position: relative;
+      scrollbar-width: none;
+    }
+
+    /* WebKit scrollbar styles */
+    .scroll-container::-webkit-scrollbar {
+      width: 0px;
+      /* Width of vertical scrollbar */
+    }
+
+    .scroll-container::-webkit-scrollbar-track {
+      background: #e9ecef;
+      /* Track color */
+      border-radius: 8px;
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+      background-color: #0d6efd;
+      /* Thumb color */
+      border-radius: 8px;
+      border: 2px solid #e9ecef;
+      /* Padding around thumb */
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb:hover {
+      background-color: #0b5ed7;
+      /* Darker on hover */
+    }
+
+    .scroll-track {
+      display: flex;
+      flex-direction: column;
+      animation: scroll 60s linear infinite;
+    }
+
+    .scroll-track img {
+      width: 100%;
+      height: 250px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-50%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid">
+    <div class="card mb-4 border-0 border-bottom">
+      <div class="card-body">
+        <h3 class="section-title py-3 px-4">Tour Package Details</h3>
+
+        <div class="row gx-4">
+          <!-- Left Side: Image Slider (40%) -->
+          <div class="col-lg-5 col-md-5 col-sm-12 mb-3 mb-md-0 position-relative pe-0">
+            <div id="tourImageSlider" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner" style="border-radius: 12px">
+                <div class="carousel-item active">
+                  <img src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg" class="d-block w-100"
+                    alt="Slide 1" />
+                </div>
+                <div class="carousel-item">
+                  <img src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg" class="d-block w-100"
+                    alt="Slide 2" />
+                </div>
+                <div class="carousel-item">
+                  <img src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg" class="d-block w-100"
+                    alt="Slide 3" />
+                </div>
+              </div>
+
+              <!-- Navigation Buttons Overlay -->
+              <button class="carousel-control-prev custom-control" type="button" onclick="prevSlide()">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next custom-control" type="button" onclick="nextSlide()">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+            <!-- Description Section -->
+            <div class="mt-3">
+              <h5 class="fw-bold mb-2">Description</h5>
+              <p class="mb-0">
+                Experience the majestic Himalayas with our Exotic Mountains
+                Tour. This 5-day, 4-night package includes comfortable
+                accommodation, guided sightseeing, and meals. Perfect for
+                adventure enthusiasts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Side: Tour Details (60%) -->
+          <div class="col-lg-7 col-md-7 col-sm-12">
+            <div class="container mb-3 px-0">
+              <div class="border" style="border-radius: 12px !important">
+                <h3 class="p-2 border-bottom mb-0">Exotic Mountains Tour</h3>
+                <div class="container-fluid p-0">
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Duration:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">5 Days / 4 Nights</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Origin:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">New Delhi</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Departure:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">12th Oct 2025</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Package Code:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">MTN123</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Destination:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">Himalayas</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Upcoming Date:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">20th Oct 2025</div>
+                  </div>
+                  <!-- Inclusions Section -->
+                  <div class="row m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Inclusions:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">
+                      <span class="badge text-dark me-1 border py-2 px-3">
+                        <i class="bi bi-house-door-fill me-1"></i>Hotel Stay
+                      </span>
+                      <span class="badge text-dark me-1 border py-2 px-3">
+                        <i class="bi bi-cup-fill me-1"></i>Meals
+                      </span>
+                      <span class="badge text-dark me-1 border py-2 px-3">
+                        <i class="bi bi-binoculars-fill me-1"></i>Sightseeing
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3 border-top border-bottom mt-3">
+              <!-- Price Section -->
+              <div class="d-flex align-items-center">
+                <span class="text-muted me-2 fw-bold">Starting from : </span>
+                <h5 class="fw-bold mb-0 text-warning">₹ 15,000</h5>
+              </div>
+
+              <!-- Book Now Button -->
+              <div>
+                <a href="./view-details.html" class="btn btn-warning btn-sm px-4 py-2 fw-bold fs-6">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row my-5">
+          <div class="col-md-4 pe-0">
+            <div class="scroll-container">
+              <div class="scroll-track">
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 1" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 2" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 3" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 4" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 5" />
+
+                <!-- Duplicate images for seamless loop -->
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 1" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 2" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 3" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 4" />
+                <img
+                  src="https://media.istockphoto.com/id/1151355982/photo/beautiful-photo-of-an-indian-railways-train-drawn-by-diesel-engine-and-emitting-smoke-while.jpg?b=1&s=612x612&w=0&k=20&c=PHkOM6PYgkTa-2rx1llrubKaUJx4ABQibyP5TMjx95U="
+                  alt="Image 5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-8 step-form-container">
+            <div class="container border rounded-3" style="padding-bottom: 12px;">
+              <!-- Steps Header -->
+              <div class="steps-header px-0">
+                <div class="step active" data-step="1">
+                  <div class="step-circle">1</div>
+                  <div class="step-line"></div>
+                  <div class="step-label">Basic Detail</div>
+                </div>
+                <div class="step" data-step="2">
+                  <div class="step-circle">2</div>
+                  <div class="step-line"></div>
+                  <div class="step-label">Passenger Detail</div>
+                </div>
+                <div class="step" data-step="5">
+                  <div class="step-circle">3</div>
+                  <div class="step-label">Review</div>
+                </div>
+              </div>
+
+              <!-- Steps Content -->
+              <div class="form-step active p-0" id="step-1">
+                <div class="card border-0">
+                  <div class="card-body px-0" style="padding: 0px">
+                    <h5 class="mb-3">Package Booking</h5>
+
+                    <div class="row mb-0">
+                      <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label fw-bold">Tour Starting Date:</label>
+                        <select class="form-select">
+                          <option selected>Select</option>
+                          <option value="1">10th Oct 2025</option>
+                          <option value="2">15th Oct 2025</option>
+                          <option value="3">20th Oct 2025</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6 d-flex align-items-center">
+                        <div>
+                          <label class="form-label fw-bold">Duration:</label>
+                          <div>5 Nights / 6 Days</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label fw-bold">Available Categories:</label>
+                        <div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" id="comfort" checked />
+                            <label class="form-check-label" for="comfort">Comfort</label>
+                          </div>
+                          <div class="form-check">
+                            <input class="form-check-input" type="radio" name="category" id="standard" />
+                            <label class="form-check-label" for="standard">Standard</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label fw-bold">Rooms/Occupancy (Rates are per person):</label>
+                        <div>Occupancy (Adult)</div>
+                        <div>Child (5 - 11 yrs)</div>
+                      </div>
+                    </div>
+
+                    <div class="form-check border-bottom pb-3">
+                      <input class="form-check-input" type="checkbox" id="groupRates" />
+                      <label class="form-check-label" for="groupRates">
+                        Special Rates For Group Booking
+                      </label>
+                    </div>
+
+                    <div class="card border-0 mt-2">
+                      <div class="card-body px-0" style="padding: 0px">
+                        <h5 class="mb-3">Accommodation Selection</h5>
+
+                        <div class="mb-3">
+                          <label class="form-label fw-bold">Select Accommodation Type:</label>
+                          <select class="form-select">
+                            <option selected>Select</option>
+                            <option value="1">1 Adult (₹24,350)</option>
+                            <option value="2">
+                              1 Adult + 1 Child with Bed (₹47,300)
+                            </option>
+                            <option value="3">
+                              1 Adult + 1 Child without Extra Bed (₹47,350)
+                            </option>
+                            <option value="4">2 Adults (₹48,700)</option>
+                            <option value="5">
+                              2 Adults + 1 Child with Bed (₹71,850)
+                            </option>
+                            <option value="6">
+                              2 Adults + 1 Child without Bed (₹71,850)
+                            </option>
+                            <option value="7">3 Adults (₹73,050)</option>
+                            <option value="8">
+                              3 Adults + 1 Child with Extra Bed (₹96,300)
+                            </option>
+                          </select>
+                        </div>
+
+                        <div class="row mb-3">
+                          <div class="col-md-6 mb-3 mb-md-0">
+                            <label class="form-label fw-bold">Available Categories:</label>
+                            <div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="categoryStep2" id="comfort2"
+                                  checked />
+                                <label class="form-check-label" for="comfort2">
+                                  Comfort -
+                                  <span class="text-danger">Not Available</span>
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="categoryStep2" id="standard2" />
+                                <label class="form-check-label" for="standard2">
+                                  Standard -
+                                  <span class="text-success">Available</span>
+                                </label>
+                              </div>
+                              <div class="form-check">
+                                <input class="form-check-input" type="radio" name="categoryStep2" id="economy2" />
+                                <label class="form-check-label" for="economy2">
+                                  Economy -
+                                  <span class="text-success">Available</span>
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <label class="form-label fw-bold">Rooms/Occupancy (Rates are per person):</label>
+                            <div>Single: ₹24,350</div>
+                            <div>Child with Bed: ₹22,950</div>
+                            <div>Double: ₹24,350</div>
+                            <div>Child without Bed: ₹22,950</div>
+                            <div>Triple: ₹24,350</div>
+                          </div>
+                        </div>
+
+                        <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="groupRatesStep2" />
+                          <label class="form-check-label" for="groupRatesStep2">
+                            Special Rates For Group Booking
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Continue Button for Step 1 -->
+                    <div class="text-end mt-0">
+                      <button class="btn btn-warning btn-next">
+                        Continue <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-step p-0" id="step-2">
+                <div class="card border-0">
+                  <div class="card-body p-0" style="padding: 12px 0px">
+                    <h5 class="mb-2">Passenger Details</h5>
+
+                    <!-- Passenger Info Table -->
+                    <div class="table-responsive mb-3">
+                      <table class="table table-bordered mb-0">
+                        <thead class="table-light">
+                          <tr>
+                            <th>Sr No.</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>1</td>
+                            <td>
+                              <div class="row g-2">
+                                <div class="col">
+                                  <input type="text" class="form-control" placeholder="First Name" required />
+                                </div>
+                                <div class="col">
+                                  <input type="text" class="form-control" placeholder="Last Name" required />
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <input type="number" class="form-control" placeholder="Age" required />
+                            </td>
+                            <td>
+                              <select class="form-select" required>
+                                <option selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                              </select>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>2</td>
+                            <td>
+                              <div class="row g-2">
+                                <div class="col">
+                                  <input type="text" class="form-control" placeholder="First Name" />
+                                </div>
+                                <div class="col">
+                                  <input type="text" class="form-control" placeholder="Last Name" />
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <input type="number" class="form-control" placeholder="Age" />
+                            </td>
+                            <td>
+                              <select class="form-select">
+                                <option selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                              </select>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <!-- Insurance Nominee Details -->
+                    <h6 class="mb-2">Travel Insurance Nominee Details</h6>
+                    <div class="row mb-3">
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <input type="text" class="form-control" placeholder="Nominee Name" required />
+                      </div>
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <input type="text" class="form-control" placeholder="Relation with Passenger" required />
+                      </div>
+                      <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="Contact No." required />
+                      </div>
+                    </div>
+
+                    <!-- GST Details -->
+                    <h6 class="mb-2">GST Details</h6>
+                    <div class="row mb-3">
+                      <div class="col-md-6 mb-2 mb-md-0">
+                        <select class="form-select" required>
+                          <option selected>GST?</option>
+                          <option value="yes">Yes</option>
+                          <option value="no">No</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="GST Number" />
+                      </div>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <h6 class="mb-2">Contact Details</h6>
+                    <div class="row mb-2">
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <input type="text" class="form-control" placeholder="Mobile No." required />
+                      </div>
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <input type="email" class="form-control" placeholder="Email" required />
+                      </div>
+                      <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="Address" required />
+                      </div>
+                    </div>
+                    <div class="row mb-2">
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <input type="text" class="form-control" placeholder="City" required />
+                      </div>
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <input type="text" class="form-control" placeholder="Pin Code" required />
+                      </div>
+                      <div class="col-md-4">
+                        <select class="form-select" required>
+                          <option selected>Nationality</option>
+                          <option value="indian">Indian</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row mb-2">
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <select class="form-select" required>
+                          <option selected>State</option>
+                          <option value="state1">State 1</option>
+                          <option value="state2">State 2</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4 mb-2 mb-md-0">
+                        <select class="form-select" required>
+                          <option selected>ID Card Type</option>
+                          <option value="aadhar">Aadhar</option>
+                          <option value="passport">Passport</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="ID Card No." required />
+                      </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex justify-content-between mt-3">
+                      <button class="btn btn-secondary btn-prev">
+                        <i class="bi bi-arrow-left me-1"></i> Previous
+                      </button>
+                      <button class="btn btn-warning btn-next">
+                        Book <i class="bi bi-check-circle ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-step p-0" id="step-3">
+                <div class="card border-0">
+                  <div class="card-body p-0" style="padding: 12px 0;">
+                    <h5 class="mb-3">Summary</h5>
+
+                    <!-- Passenger Details -->
+                    <div class="mb-4">
+                      <h6 class="fw-bold">Passenger Details</h6>
+                      <div class="table-responsive">
+                        <table class="table table-bordered mb-0">
+                          <thead class="table-light">
+                            <tr>
+                              <th>S. No.</th>
+                              <th>Name</th>
+                              <th>Age</th>
+                              <th>Gender</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>1</td>
+                              <td>David Beckham</td>
+                              <td>32</td>
+                              <td>Male</td>
+                            </tr>
+                            <tr>
+                              <td>2</td>
+                              <td>David Beckham</td>
+                              <td>32</td>
+                              <td>Female</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Payment Details -->
+                    <div class="mb-3">
+                      <h6 class="fw-bold">Payment Details</h6>
+                      <div class="table-responsive">
+                        <table class="table table-bordered mb-0 rounded-3">
+                          <tbody>
+                            <tr>
+                              <th>Total No. of Persons</th>
+                              <td>2</td>
+                            </tr>
+                            <tr>
+                              <th>Fare Per Person (Inclusive of Tax)</th>
+                              <td>₹48,700</td>
+                            </tr>
+                            <tr>
+                              <th>TDS Amount</th>
+                              <td>₹14</td>
+                            </tr>
+                            <tr>
+                              <th>Base Fare</th>
+                              <td>₹48,686</td>
+                            </tr>
+                            <tr>
+                              <th>Agent Commission</th>
+                              <td>₹0</td>
+                            </tr>
+                            <tr>
+                              <th>Total Fare</th>
+                              <td>₹48,700</td>
+                            </tr>
+                            <tr>
+                              <th>GST Amount</th>
+                              <td>₹8,748</td>
+                            </tr>
+                            <tr>
+                              <th>Total Amount</th>
+                              <td>₹57,448</td>
+                            </tr>
+                            <tr>
+                              <th>Total Amount in Words</th>
+                              <td>Rupees Forty Eight Thousand Seven Hundred Only</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- Terms and Action Buttons -->
+                    <div class="form-check mb-3">
+                      <input class="form-check-input" type="checkbox" id="agreeTerms">
+                      <label class="form-check-label" for="agreeTerms">
+                        I agree to the Terms & Conditions
+                      </label>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                      <button class="btn btn-secondary btn-prev">
+                        <i class="bi bi-arrow-left me-1"></i> Previous
+                      </button>
+                      <button class="btn btn-warning">
+                        Make Payment <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function prevSlide() {
+        var carousel = new bootstrap.Carousel(
+          document.getElementById("tourImageSlider")
+        );
+        carousel.prev();
+      }
+
+      function nextSlide() {
+        var carousel = new bootstrap.Carousel(
+          document.getElementById("tourImageSlider")
+        );
+        carousel.next();
+      }
+    </script>
+    <script>
+      // Get all tab buttons
+      document
+        .querySelectorAll('[data-bs-toggle="tab"]')
+        .forEach(function (tab) {
+          tab.addEventListener("shown.bs.tab", function () {
+            // Scroll the tab content to top
+            const content = document.querySelector(".tab-content");
+            if (content) {
+              content.scrollTop = 0; // Instantly reset scroll
+              // OR for smooth scroll, use:
+              // content.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+    </script>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const steps = document.querySelectorAll(".steps-header .step");
+    const forms = document.querySelectorAll(".form-step");
+    const nextButtons = document.querySelectorAll(".btn-next");
+    const prevButtons = document.querySelectorAll(".btn-prev");
+    const contactForm = document.getElementById("contact-form");
+
+    let currentStep = 0;
+
+    function updateSteps() {
+      forms.forEach((form, index) => {
+        form.classList.toggle("active", index === currentStep);
+      });
+      steps.forEach((step, index) => {
+        step.classList.remove("active", "completed");
+        if (index < currentStep) {
+          step.classList.add("completed");
+        }
+        if (index === currentStep) {
+          step.classList.add("active");
+        }
+      });
+    }
+
+    nextButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStep < forms.length - 1) {
+          currentStep++;
+          updateSteps();
+        }
+      });
+    });
+
+    prevButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStep > 0) {
+          currentStep--;
+          updateSteps();
+        }
+      });
+    });
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (this.checkValidity()) {
+        alert("Form submitted successfully!");
+        this.reset();
+        currentStep = 0;
+        updateSteps();
+      } else {
+        alert("Please fill out all fields correctly.");
+      }
+    });
+  </script>
+  <script>
+    const scroller = document.querySelector(".scroll-track");
+    const container = document.querySelector(".scroll-container");
+
+    // Pause animation on hover
+    container.addEventListener("mouseenter", () => {
+      scroller.style.animationPlayState = "paused";
+    });
+
+    container.addEventListener("mouseleave", () => {
+      scroller.style.animationPlayState = "running";
+    });
+
+    // Reset scroll when reaching half of scrollable content
+    container.addEventListener("scroll", () => {
+      scroller.style.animationPlayState = "paused";
+
+      if (container.scrollTop >= container.scrollHeight / 2) {
+        container.scrollTop = 0;
+      }
+    });
+  </script>
+</body>
+
+</html>

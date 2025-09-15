@@ -19,20 +19,28 @@
     }
 
     .nav-tabs {
-      background-color: #f8f9fa;
-      border-bottom: 2px solid var(--primary-color);
+      border-bottom: 1px solid var(--primary-color);
+      
+    }
+
+    .nav-item {
+      border: 1px solid var(--primary-color);
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+      
     }
 
     .nav-tabs .nav-link {
       color: #212529;
       font-weight: 500;
+
     }
 
     .nav-tabs .nav-link.active {
       color: #212529;
       background-color: #ffc107;
       border-color: var(--primary-color) var(--primary-color) #f8f9fa;
-      border-bottom: 2px solid #ffc107;
+      border-bottom: 1px solid #ffc107;
     }
 
     .nav-tabs .nav-link:hover {
@@ -176,20 +184,20 @@
     <h2>IRCTC Tour Package</h2>
 
     <!-- Nav Tabs -->
-    <ul class="nav nav-tabs" id="irctcTabs" role="tablist">
+    <ul class="nav nav-tabs pb-2" id="irctcTabs" role="tablist">
       <li class="nav-item" role="presentation">
         <button class="nav-link active" id="book-tab" data-bs-toggle="tab" data-bs-target="#book" type="button"
           role="tab" aria-controls="book" aria-selected="true">
           Book Tour Package
         </button>
       </li>
-      <li class="nav-item" role="presentation">
+      <li class="nav-item ms-2" role="presentation">
         <button class="nav-link" id="cancel-tab" data-bs-toggle="tab" data-bs-target="#cancel" type="button" role="tab"
           aria-controls="cancel" aria-selected="false">
           Cancel Tour Package
         </button>
       </li>
-      <li class="nav-item" role="presentation">
+      <li class="nav-item ms-2" role="presentation">
         <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button"
           role="tab" aria-controls="history" aria-selected="false">
           Booked History
@@ -240,7 +248,7 @@
                   <h5 class="card-title">Exclusive Package</h5>
                   <p class="card-text">10 Days | ₹20,000</p>
                   <a href="view-details.html" target="_blank" class="btn btn-warning btn-sm mt-2 align-self-start">
-                    View Details
+                    View
                   </a>
 
                 </div>
@@ -259,9 +267,11 @@
                     <div class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2">
                       <h6 class="card-title">Himalayan Adventure</h6>
                       <p class="card-text">7 Days | ₹12,000</p>
-                      <button class="btn btn-warning btn-sm mt-1 align-self-start">
+                      <a href="./view-details.html">
+                        <button class="btn btn-warning btn-sm mt-1 align-self-start">
                         View
                       </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -274,9 +284,11 @@
                     <div class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2">
                       <h6 class="card-title">Spiritual Circuit</h6>
                       <p class="card-text">6 Days | ₹9,000</p>
-                      <button class="btn btn-warning btn-sm mt-1 align-self-start">
+                      <a href="./view-details.html">
+                        <button class="btn btn-warning btn-sm mt-1 align-self-start">
                         View
                       </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -289,9 +301,11 @@
                     <div class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2">
                       <h6 class="card-title">Wildlife Safari</h6>
                       <p class="card-text">5 Days | ₹11,000</p>
-                      <button class="btn btn-warning btn-sm mt-1 align-self-start">
+                      <a href="./view-details.html">
+                        <button class="btn btn-warning btn-sm mt-1 align-self-start">
                         View
                       </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -304,9 +318,11 @@
                     <div class="card-body d-flex flex-column justify-content-end bg-dark bg-opacity-50 p-2">
                       <h6 class="card-title">Beach Retreat</h6>
                       <p class="card-text">4 Days | ₹8,000</p>
-                      <button class="btn btn-warning btn-sm mt-1 align-self-start">
+                      <a href="./view-details.html">
+                        <button class="btn btn-warning btn-sm mt-1 align-self-start">
                         View
                       </button>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -652,10 +668,8 @@
                 <h5 class="fw-bold mb-0">₹ ${pkg.price}</h5>
               </div>
               <div>
-                <a href="/pacakage_description?packageCode=${pkg.code
-        }" class="btn btn-outline-primary btn-sm me-2">View Details</a>
-                <a href="/tourpackageBooking?packageCode=${pkg.code
-        }" class="btn btn-warning btn-sm">Book Now</a>
+                <a href="./view-details.html" class="btn btn-outline-primary btn-sm me-2">View Details</a>
+                <a href="./book-now.html" class="btn btn-warning btn-sm">Book Now</a>
               </div>
             </div>
           </div>

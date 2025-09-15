@@ -1,1213 +1,1130 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>View Details - IRCTC Tour Package</title>
 
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Details - IRCTC Tour Package</title>
 
-    <!-- Bootstrap Icon -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
-    />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Bootstrap Icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
 
-    <style>
-      body {
-        font-family: "Segoe UI", sans-serif;
-        background-color: #f9f9f9;
-        padding: 20px;
-      }
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-      .card {
-        border-radius: 12px;
-      }
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
 
-      .btn-warning {
-        background-color: #f59e0b;
-        border-color: #f59e0b;
-      }
+    .card {
+      border-radius: 12px;
+    }
 
-      .form-label {
-        font-weight: 500;
-      }
+    .btn-warning {
+      background-color: #f59e0b;
+      border-color: #f59e0b;
+    }
 
-      .section-title {
-        background-color: #f59e0b;
-        color: #fff;
-        border-radius: 12px 12px 0 0;
-        margin-bottom: 12px;
-      }
+    .form-label {
+      font-weight: 500;
+    }
 
-      .position-relative {
-        position: relative;
-      }
+    .section-title {
+      background-color: #f59e0b;
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+      margin-bottom: 12px;
+    }
 
-      .custom-control {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.4);
-        border: none;
-        border-radius: 50%;
-        z-index: 10;
-      }
+    .position-relative {
+      position: relative;
+    }
 
-      .carousel-control-prev.custom-control {
-        left: 10px;
-      }
+    .custom-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background-color: rgba(0, 0, 0, 0.4);
+      border: none;
+      border-radius: 50%;
+      z-index: 10;
+    }
 
-      .carousel-control-next.custom-control {
-        right: 10px;
-      }
+    .carousel-control-prev.custom-control {
+      left: 10px;
+    }
 
-      .custom-control:hover {
-        background-color: rgba(0, 0, 0, 0.6);
-      }
+    .carousel-control-next.custom-control {
+      right: 10px;
+    }
 
-      /* Fixing the slider height and ensuring image covers the space */
-      #tourImageSlider {
-        max-height: 300px;
-        overflow: hidden;
-      }
+    .custom-control:hover {
+      background-color: rgba(0, 0, 0, 0.6);
+    }
 
-      #tourImageSlider .carousel-inner {
-        height: 100%;
-      }
+    /* Fixing the slider height and ensuring image covers the space */
+    #tourImageSlider {
+      max-height: 300px;
+      overflow: hidden;
+    }
 
-      #tourImageSlider .carousel-item img {
-        height: 300px;
-        object-fit: cover;
-        width: 100%;
-      }
+    #tourImageSlider .carousel-inner {
+      height: 100%;
+    }
 
-      /* Inactive tabs */
-      .nav-pills .nav-link {
-        background-color: #fff;
-        /* clean white */
-        color: #495057;
-        /* dark gray text */
-        border: 1px solid #ddd;
-        /* subtle border */
-        margin-bottom: 6px;
-        border-radius: 8px;
-        transition: all 0.3s;
-        font-weight: 500;
-      }
+    #tourImageSlider .carousel-item img {
+      height: 300px;
+      object-fit: cover;
+      width: 100%;
+    }
 
-      /* Inactive hover effect */
-      .nav-pills .nav-link:hover {
-        background-color: #fff7ed;
-        /* very light warning tint */
-        color: #f59e0b;
-        border-color: #f59e0b;
-        /* warning text on hover */
-      }
+    /* Inactive tabs */
+    .nav-pills .nav-link {
+      background-color: #fff;
+      /* clean white */
+      color: #495057;
+      /* dark gray text */
+      border: 1px solid #ddd;
+      /* subtle border */
+      margin-bottom: 6px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
 
-      /* Active tab */
-      .nav-pills .nav-link.active {
-        background-color: #f59e0b;
-        color: #fff;
-        border-color: #f59e0b;
-      }
-    </style>
-  </head>
+    /* Inactive hover effect */
+    .nav-pills .nav-link:hover {
+      background-color: #fff7ed;
+      /* very light warning tint */
+      color: #f59e0b;
+      border-color: #f59e0b;
+      /* warning text on hover */
+    }
 
-  <body>
-    <div class="container-fluid">
-      <div class="card mb-4 border-0 border-bottom">
-        <div class="card-body">
-          <h3 class="section-title py-3 px-4">Tour Package Details</h3>
+    /* Active tab */
+    .nav-pills .nav-link.active {
+      background-color: #f59e0b;
+      color: #fff;
+      border-color: #f59e0b;
+    }
+  </style>
+</head>
 
-          <div class="row gx-4">
-            <!-- Left Side: Image Slider (40%) -->
-            <div
-              class="col-lg-5 col-md-5 col-sm-12 mb-3 mb-md-0 position-relative pe-0"
-            >
-              <div
-                id="tourImageSlider"
-                class="carousel slide"
-                data-bs-ride="carousel"
-              >
-                <div class="carousel-inner" style="border-radius: 12px">
-                  <div class="carousel-item active">
-                    <img
-                      src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg"
-                      class="d-block w-100"
-                      alt="Slide 1"
-                    />
-                  </div>
-                  <div class="carousel-item">
-                    <img
-                      src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg"
-                      class="d-block w-100"
-                      alt="Slide 2"
-                    />
-                  </div>
-                  <div class="carousel-item">
-                    <img
-                      src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg"
-                      class="d-block w-100"
-                      alt="Slide 3"
-                    />
-                  </div>
+<body>
+  <div class="container-fluid">
+    <div class="card mb-4 border-0 border-bottom">
+      <div class="card-body">
+        <h3 class="section-title py-3 px-4">Tour Package Details</h3>
+
+        <div class="row gx-4">
+          <!-- Left Side: Image Slider (40%) -->
+          <div class="col-lg-5 col-md-5 col-sm-12 mb-3 mb-md-0 position-relative pe-0">
+            <div id="tourImageSlider" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner" style="border-radius: 12px">
+                <div class="carousel-item active">
+                  <img src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg" class="d-block w-100"
+                    alt="Slide 1" />
                 </div>
+                <div class="carousel-item">
+                  <img src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg" class="d-block w-100"
+                    alt="Slide 2" />
+                </div>
+                <div class="carousel-item">
+                  <img src="https://www.irctctourism.com/packageImage/SMH110/SMH110.jpg" class="d-block w-100"
+                    alt="Slide 3" />
+                </div>
+              </div>
 
-                <!-- Navigation Buttons Overlay -->
-                <button
-                  class="carousel-control-prev custom-control"
-                  type="button"
-                  onclick="prevSlide()"
-                >
-                  <span class="carousel-control-prev-icon"></span>
-                  <span class="visually-hidden">Previous</span>
-                </button>
-                <button
-                  class="carousel-control-next custom-control"
-                  type="button"
-                  onclick="nextSlide()"
-                >
-                  <span class="carousel-control-next-icon"></span>
-                  <span class="visually-hidden">Next</span>
-                </button>
-              </div>
-              <!-- Description Section -->
-              <div class="mt-3">
-                <h5 class="fw-bold mb-2">Description</h5>
-                <p class="mb-0">
-                  Experience the majestic Himalayas with our Exotic Mountains
-                  Tour. This 5-day, 4-night package includes comfortable
-                  accommodation, guided sightseeing, and meals. Perfect for
-                  adventure enthusiasts.
-                </p>
-              </div>
+              <!-- Navigation Buttons Overlay -->
+              <button class="carousel-control-prev custom-control" type="button" onclick="prevSlide()">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next custom-control" type="button" onclick="nextSlide()">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
             </div>
-
-            <!-- Right Side: Tour Details (60%) -->
-            <div class="col-lg-7 col-md-7 col-sm-12">
-              <div class="container mb-3 px-0">
-                <div class="border" style="border-radius: 12px !important">
-                  <h3 class="p-2 border-bottom mb-0">Exotic Mountains Tour</h3>
-                  <div class="container-fluid p-0">
-                    <div class="row border-bottom m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Duration:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">5 Days / 4 Nights</div>
-                    </div>
-                    <div class="row border-bottom m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Origin:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">New Delhi</div>
-                    </div>
-                    <div class="row border-bottom m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Departure:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">12th Oct 2025</div>
-                    </div>
-                    <div class="row border-bottom m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Package Code:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">MTN123</div>
-                    </div>
-                    <div class="row border-bottom m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Destination:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">Himalayas</div>
-                    </div>
-                    <div class="row border-bottom m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Upcoming Date:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">20th Oct 2025</div>
-                    </div>
-                    <!-- Inclusions Section -->
-                    <div class="row m-0">
-                      <div class="col-4 col-md-3 fw-bold border-end p-2">
-                        Inclusions:
-                      </div>
-                      <div class="col-8 col-md-9 p-2">
-                        <span class="badge text-dark me-1 border py-2 px-3">
-                          <i class="bi bi-house-door-fill me-1"></i>Hotel Stay
-                        </span>
-                        <span class="badge text-dark me-1 border py-2 px-3">
-                          <i class="bi bi-cup-fill me-1"></i>Meals
-                        </span>
-                        <span class="badge text-dark me-1 border py-2 px-3">
-                          <i class="bi bi-binoculars-fill me-1"></i>Sightseeing
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3 border-top border-bottom mt-3"
-              >
-                <!-- Price Section -->
-                <div class="d-flex align-items-center">
-                  <span class="text-muted me-2 fw-bold">Starting from : </span>
-                  <h5 class="fw-bold mb-0 text-warning">₹ 15,000</h5>
-                </div>
-
-                <!-- Book Now Button -->
-                <div>
-                  <a
-                    href="book-now.html"
-                    class="btn btn-warning btn-sm px-4 py-2 fw-bold fs-6"
-                  >
-                    Book Now
-                  </a>
-                </div>
-              </div>
+            <!-- Description Section -->
+            <div class="mt-3">
+              <h5 class="fw-bold mb-2">Description</h5>
+              <p class="mb-0">
+                Experience the majestic Himalayas with our Exotic Mountains
+                Tour. This 5-day, 4-night package includes comfortable
+                accommodation, guided sightseeing, and meals. Perfect for
+                adventure enthusiasts.
+              </p>
             </div>
           </div>
 
-          <div class="row mt-3">
-            <!-- Vertical Tabs -->
-            <div class="col-lg-3 col-md-4 col-sm-12 mb-3 pe-0">
-              <div
-                class="nav flex-column nav-pills border rounded shadow-sm p-2"
-                id="v-pills-tab"
-                role="tablist"
-                aria-orientation="vertical"
-              >
-                <!-- Overview Tab Button -->
-                <button
-                  class="nav-link active mb-2"
-                  id="v-pills-tab1-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#v-pills-tab1"
-                  type="button"
-                  role="tab"
-                  aria-controls="v-pills-tab1"
-                  aria-selected="true"
-                >
-                  Overview
-                </button>
-
-                <button
-                  class="nav-link mb-2"
-                  id="v-pills-tab2-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#v-pills-tab2"
-                  type="button"
-                  role="tab"
-                  aria-controls="v-pills-tab2"
-                  aria-selected="false"
-                >
-                  Itinerary
-                </button>
-                <button
-                  class="nav-link mb-2"
-                  id="v-pills-tab3-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#v-pills-tab3"
-                  type="button"
-                  role="tab"
-                  aria-controls="v-pills-tab3"
-                  aria-selected="false"
-                >
-                  Inclusion
-                </button>
-                <button
-                  class="nav-link mb-2"
-                  id="v-pills-tab4-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#v-pills-tab4"
-                  type="button"
-                  role="tab"
-                  aria-controls="v-pills-tab4"
-                  aria-selected="false"
-                >
-                  Term & Condition
-                </button>
-                <button
-                  class="nav-link"
-                  id="v-pills-tab5-tab"
-                  data-bs-toggle="pill"
-                  data-bs-target="#v-pills-tab5"
-                  type="button"
-                  role="tab"
-                  aria-controls="v-pills-tab5"
-                  aria-selected="false"
-                >
-                  Contact Us
-                </button>
+          <!-- Right Side: Tour Details (60%) -->
+          <div class="col-lg-7 col-md-7 col-sm-12">
+            <div class="container mb-3 px-0">
+              <div class="border" style="border-radius: 12px !important">
+                <h3 class="p-2 border-bottom mb-0">Exotic Mountains Tour</h3>
+                <div class="container-fluid p-0">
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Duration:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">5 Days / 4 Nights</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Origin:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">New Delhi</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Departure:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">12th Oct 2025</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Package Code:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">MTN123</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Destination:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">Himalayas</div>
+                  </div>
+                  <div class="row border-bottom m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Upcoming Date:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">20th Oct 2025</div>
+                  </div>
+                  <!-- Inclusions Section -->
+                  <div class="row m-0">
+                    <div class="col-4 col-md-3 fw-bold border-end p-2">
+                      Inclusions:
+                    </div>
+                    <div class="col-8 col-md-9 p-2">
+                      <span class="badge text-dark me-1 border py-2 px-3">
+                        <i class="bi bi-house-door-fill me-1"></i>Hotel Stay
+                      </span>
+                      <span class="badge text-dark me-1 border py-2 px-3">
+                        <i class="bi bi-cup-fill me-1"></i>Meals
+                      </span>
+                      <span class="badge text-dark me-1 border py-2 px-3">
+                        <i class="bi bi-binoculars-fill me-1"></i>Sightseeing
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <!-- Tab Content -->
-            <div class="col-lg-9 col-md-8 col-sm-12">
-              <div
-                class="tab-content border rounded shadow-sm"
-                id="v-pills-tabContent"
-                style="min-height: 266px"
-              >
-                <!-- Overview Tab Content -->
-                <div
-                  class="tab-pane fade show active p-3 pt-2"
-                  id="v-pills-tab1"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-tab1-tab"
-                  tabindex="0"
-                >
-                  <!-- Overview Section -->
-                  <h4 class="fw-bold mb-1">Overview</h4>
-                  <p class="mb-1 text-muted" style="line-height: 1.6">
-                    The Andaman and Nicobar Islands were shrouded in mystery for
-                    centuries because of their inaccessibility. These islands
-                    shimmer like emeralds in the Bay of Bengal. The dense forest
-                    covering these islands along with innumerable exotic flowers
-                    and birds creates a highly poetic and romantic atmosphere.
-                  </p>
-                  <p class="mb-1 text-muted" style="line-height: 1.6">
-                    "Here the white beaches on the edge of a meandering
-                    coastline have palm trees that sway to the rhythm of the
-                    Sea. The beat of tribal drums haunt the stillness and
-                    technicolour fish steer their way through crystal clear
-                    water." This addition of strangeness to beauty creates an
-                    infinite romantic impact, reminiscent of the famous lines of
-                    Keats.
-                  </p>
-                  <p class="mb-4 text-muted" style="line-height: 1.6">
-                    The Andaman & Nicobar are a group of picturesque islands,
-                    big and small, inhabited and uninhabited, totaling 572
-                    islands, islets, and rocks lying in the South Eastern Part
-                    of the Bay of Bengal along an arc over nearly 800 kms.
-                  </p>
+            <div
+              class="d-flex flex-column flex-md-row justify-content-between align-items-center py-3 border-top border-bottom mt-3">
+              <!-- Price Section -->
+              <div class="d-flex align-items-center">
+                <span class="text-muted me-2 fw-bold">Starting from : </span>
+                <h5 class="fw-bold mb-0 text-warning">₹ 15,000</h5>
+              </div>
 
-                  <!-- Package Details Section -->
-                  <h4 class="fw-bold mb-3">Package Details</h4>
-                  <div class="table-responsive mb-3">
-                    <table class="table table-bordered">
-                      <tbody>
-                        <tr>
-                          <th class="fw-bold text-dark">Package Name</th>
-                          <td>FAMILY ANDAMAN HOLIDAY GOLD</td>
-                        </tr>
-                        <tr>
-                          <th class="fw-bold text-dark">Package Code</th>
-                          <td>EHH 96</td>
-                        </tr>
-                        <tr>
-                          <th class="fw-bold text-dark">Destination Covered</th>
-                          <td>PORTBLAIR (3N) - HAVELOCK (1N) - NEIL(1N)</td>
-                        </tr>
-                        <tr>
-                          <th class="fw-bold text-dark">Departure Dates</th>
-                          <td>1st Aug 2025 to 31st Mar 2026</td>
-                        </tr>
-                        <tr>
-                          <th class="fw-bold text-dark">Plan</th>
-                          <td>MAP (Breakfast & Dinner)</td>
-                        </tr>
-                        <tr>
-                          <th class="fw-bold text-dark">Category</th>
-                          <td>Standard, Comfort</td>
-                        </tr>
-                      </tbody>
-                    </table>
+              <!-- Book Now Button -->
+              <div>
+                <a href="book-now.html" class="btn btn-warning btn-sm px-4 py-2 fw-bold fs-6">
+                  Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <!-- Vertical Tabs -->
+          <div class="col-lg-3 col-md-4 col-sm-12 mb-3 pe-0"
+            style="position: sticky; top: 0px; align-self: flex-start;">
+            <div class="nav flex-column nav-pills border rounded p-2" id="v-pills-tab" role="tablist"
+              aria-orientation="vertical">
+              <!-- Overview Tab Button -->
+              <button class="nav-link active mb-2" id="v-pills-tab1-tab" data-bs-toggle="pill"
+                data-bs-target="#v-pills-tab1" type="button" role="tab" aria-controls="v-pills-tab1"
+                aria-selected="true">
+                Overview
+              </button>
+
+              <button class="nav-link mb-2" id="v-pills-tab2-tab" data-bs-toggle="pill" data-bs-target="#v-pills-tab2"
+                type="button" role="tab" aria-controls="v-pills-tab2" aria-selected="false">
+                Itinerary
+              </button>
+              <button class="nav-link mb-2" id="v-pills-tab3-tab" data-bs-toggle="pill" data-bs-target="#v-pills-tab3"
+                type="button" role="tab" aria-controls="v-pills-tab3" aria-selected="false">
+                Inclusion
+              </button>
+              <button class="nav-link mb-2" id="v-pills-tab4-tab" data-bs-toggle="pill" data-bs-target="#v-pills-tab4"
+                type="button" role="tab" aria-controls="v-pills-tab4" aria-selected="false">
+                Term & Condition
+              </button>
+              <button class="nav-link" id="v-pills-tab5-tab" data-bs-toggle="pill" data-bs-target="#v-pills-tab5"
+                type="button" role="tab" aria-controls="v-pills-tab5" aria-selected="false">
+                Contact Us
+              </button>
+              <div class="text-center mt-4 border-top border-bottom py-4">
+                <p class="mb-3">
+                  Click the button below to download the package details in PDF format.
+                </p>
+                <a href="files/package-details.pdf" class="btn btn-warning" download="package-details.pdf">
+                  <i class="bi bi-download me-2"></i> Download Package Details
+                </a>
+              </div>
+              <div class="card mt-4 border-0 mx-0" style="max-width: 500px; margin: auto; border-radius: 12px;">
+                <h6 class="text-center mb-3" style="color: #333;">Submit Your Query For Call Back</h6>
+                <form novalidate>
+
+                  <!-- Name Input -->
+                  <div class="mb-2 position-relative">
+                    <input type="text" name="yourName" class="form-control ps-5" placeholder="Name" required
+                      pattern="^[a-zA-Z][a-zA-Z ]{2,30}$" style="border-radius: 8px;">
+                    <i
+                      class="bi bi-person-fill position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
                   </div>
 
-                  <!-- Pricing Sections -->
-                  <h5 class="fw-bold mb-2">
-                    Lean Season: 1st Aug 2025 to 31st Sep 2025
-                  </h5>
-                  <div class="table-responsive mb-3">
-                    <table class="table table-bordered table-striped">
-                      <thead class="table-warning">
-                        <tr>
-                          <th>Category</th>
-                          <th>Single Sharing</th>
-                          <th>Double Sharing</th>
-                          <th>Triple Sharing</th>
-                          <th>Double 4 Pax</th>
-                          <th>Double 6 Pax</th>
-                          <th>Child with Bed 5-11 Yrs</th>
-                          <th>Child without Bed 2-4 Yrs</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Standard</td>
-                          <td>48400</td>
-                          <td>28900</td>
-                          <td>25750</td>
-                          <td>26300</td>
-                          <td>25100</td>
-                          <td>16900</td>
-                          <td>15850</td>
-                        </tr>
-                        <tr>
-                          <td>Comfort</td>
-                          <td>52445</td>
-                          <td>31750</td>
-                          <td>29250</td>
-                          <td>29230</td>
-                          <td>28055</td>
-                          <td>20870</td>
-                          <td>17620</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                  <!-- Email Input -->
+                  <div class="mb-2 position-relative">
+                    <input type="email" name="emailId" class="form-control ps-5" placeholder="Email" required
+                      pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,20})+$" style="border-radius: 8px;">
+                    <i
+                      class="bi bi-envelope-fill position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
                   </div>
 
-                  <h5 class="fw-bold mb-2">
-                    Peak Season: 01st Oct 2025 to 31st Mar 2026
-                  </h5>
-                  <div class="table-responsive mb-3">
-                    <table class="table table-bordered table-striped">
-                      <thead class="table-warning">
-                        <tr>
-                          <th>Category</th>
-                          <th>Single Sharing</th>
-                          <th>Double Sharing</th>
-                          <th>Triple Sharing</th>
-                          <th>Double 4 Pax</th>
-                          <th>Double 6 Pax</th>
-                          <th>Child with Bed 5-11 Yrs</th>
-                          <th>Child without Bed 2-4 Yrs</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Standard</td>
-                          <td>48255</td>
-                          <td>30600</td>
-                          <td>26920</td>
-                          <td>28065</td>
-                          <td>26900</td>
-                          <td>17245</td>
-                          <td>15805</td>
-                        </tr>
-                        <tr>
-                          <td>Comfort</td>
-                          <td>60825</td>
-                          <td>35000</td>
-                          <td>31725</td>
-                          <td>32475</td>
-                          <td>31305</td>
-                          <td>22535</td>
-                          <td>19550</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                  <!-- Phone Input -->
+                  <div class="mb-2 position-relative">
+                    <input type="text" name="phoneNo" class="form-control ps-5" placeholder="Phone" required
+                      style="border-radius: 8px;">
+                    <i
+                      class="bi bi-telephone-fill position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
                   </div>
 
-                  <p class="text-muted mt-3 mb-0" style="font-size: 0.9rem">
-                    <strong>Note:</strong> Guests are required to pay peak
-                    season surcharges per room, per night for stays between 15th
-                    December 2025 to 15th January 2026, directly at the hotel.
-                    Additionally, gala dinner charges for 24th December 2025 and
-                    31st December 2025 must be paid by the guests directly at
-                    the hotel.
-                  </p>
+                  <!-- Place Of Origin Input -->
+                  <div class="mb-2 position-relative">
+                    <input type="text" name="poo" class="form-control ps-5" placeholder="Place Of Origin" required
+                      style="border-radius: 8px;">
+                    <i
+                      class="bi bi-geo-alt-fill position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                  </div>
+
+                  <!-- Message Textarea -->
+                  <div class="mb-2 position-relative">
+                    <textarea name="message" class="form-control ps-5" rows="4" placeholder="Type Your Query"
+                      maxlength="10000" style="border-radius: 8px;"></textarea>
+                    <i class="bi bi-chat-text-fill position-absolute top-0 start-0 mt-3 ms-3 text-muted"></i>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-primary px-4 py-2" style="border-radius: 8px;">
+                      Submit <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                  </div>
+
+                </form>
+              </div>
+
+
+
+
+            </div>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="col-lg-9 col-md-8 col-sm-12">
+            <div class="tab-content border rounded" id="v-pills-tabContent">
+              <!-- Overview Tab Content -->
+              <div class="tab-pane fade show active p-3 pt-2" id="v-pills-tab1" role="tabpanel"
+                aria-labelledby="v-pills-tab1-tab" tabindex="0">
+                <!-- Overview Section -->
+                <h4 class="fw-bold mb-1">Overview</h4>
+                <p class="mb-1 text-muted" style="line-height: 1.6">
+                  The Andaman and Nicobar Islands were shrouded in mystery for
+                  centuries because of their inaccessibility. These islands
+                  shimmer like emeralds in the Bay of Bengal. The dense forest
+                  covering these islands along with innumerable exotic flowers
+                  and birds creates a highly poetic and romantic atmosphere.
+                </p>
+                <p class="mb-1 text-muted" style="line-height: 1.6">
+                  "Here the white beaches on the edge of a meandering
+                  coastline have palm trees that sway to the rhythm of the
+                  Sea. The beat of tribal drums haunt the stillness and
+                  technicolour fish steer their way through crystal clear
+                  water." This addition of strangeness to beauty creates an
+                  infinite romantic impact, reminiscent of the famous lines of
+                  Keats.
+                </p>
+                <p class="mb-4 text-muted" style="line-height: 1.6">
+                  The Andaman & Nicobar are a group of picturesque islands,
+                  big and small, inhabited and uninhabited, totaling 572
+                  islands, islets, and rocks lying in the South Eastern Part
+                  of the Bay of Bengal along an arc over nearly 800 kms.
+                </p>
+
+                <!-- Package Details Section -->
+                <h4 class="fw-bold mb-3">Package Details</h4>
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered">
+                    <tbody>
+                      <tr>
+                        <th class="fw-bold text-dark">Package Name</th>
+                        <td>FAMILY ANDAMAN HOLIDAY GOLD</td>
+                      </tr>
+                      <tr>
+                        <th class="fw-bold text-dark">Package Code</th>
+                        <td>EHH 96</td>
+                      </tr>
+                      <tr>
+                        <th class="fw-bold text-dark">Destination Covered</th>
+                        <td>PORTBLAIR (3N) - HAVELOCK (1N) - NEIL(1N)</td>
+                      </tr>
+                      <tr>
+                        <th class="fw-bold text-dark">Departure Dates</th>
+                        <td>1st Aug 2025 to 31st Mar 2026</td>
+                      </tr>
+                      <tr>
+                        <th class="fw-bold text-dark">Plan</th>
+                        <td>MAP (Breakfast & Dinner)</td>
+                      </tr>
+                      <tr>
+                        <th class="fw-bold text-dark">Category</th>
+                        <td>Standard, Comfort</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
-                <!-- Itinerary Tab Content -->
-                <div
-                  class="tab-pane fade p-3 pt-2"
-                  id="v-pills-tab2"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-tab2-tab"
-                  tabindex="0"
-                >
-                  <!-- Inclusion Section -->
-                  <h4 class="fw-bold mb-1">Tentative Itinerary</h4>
-                  <p class="mb-1 text-muted" style="line-height: 1.6">
-                    This tour package covers all essentials to ensure a
-                    hassle-free and comfortable journey. You’ll stay in
-                    air-conditioned hotels on sharing basis, enjoy meals on the
-                    MAP plan, and experience smooth transfers and sightseeing as
-                    per the itinerary.
-                  </p>
-                  <p class="mb-4 text-muted" style="line-height: 1.6">
-                    All permits, tickets, and assistance at arrival and
-                    departure points are managed for you. With GST compliance
-                    included, you can focus on exploring the natural beauty and
-                    culture of the islands without worrying about logistics.
-                  </p>
-
-                  <div class="table-responsive mb-3">
-                    <table class="table table-bordered">
-                      <tbody>
-                        <tr>
-                          <td colspan="2" class="text-center">
-                            <strong>Day 1: - Port Blair</strong>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td style="width: 70%">
-                            Meet and greet on arrival at Port Blair Airport &
-                            transfer to hotel. Visit Corbyns Cove Beach,
-                            Cellular Jail, and view the historic Light & Sound
-                            Show. Overnight stay at Port Blair.
-                          </td>
-                          <td style="width: 30%">
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96A.jpg"
-                              alt="Port Blair"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td colspan="2" class="text-center">
-                            <strong
-                              >Day 2: Ross & North Bay Day Trip (Port
-                              Blair)</strong
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Visit Ross Island ruins and explore historic sites.
-                            Later visit North Bay Island for water sports like
-                            scuba diving, submarine ride, and glass-bottom boat
-                            tours. Evening shopping.
-                          </td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96B.jpg"
-                              alt="Ross Island"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td colspan="2" class="text-center">
-                            <strong>Day 3: Port Blair - Havelock Island</strong>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Ferry to Havelock Island, visit Kalapathar Beach and
-                            Radhanagar Beach. Enjoy the world-famous Radha Nagar
-                            Beach. Overnight stay at the hotel.
-                          </td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96C.jpg"
-                              alt="Havelock Island"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td colspan="2" class="text-center">
-                            <strong>Day 4: Havelock - Neil Island</strong>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Cruise to Neil Island, visit Bharatpur Beach,
-                            Natural Bridge, and Lakshmanpur Beach. Sunset views
-                            and overnight stay at the resort.
-                          </td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96D.jpg"
-                              alt="Neil Island"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td colspan="2" class="text-center">
-                            <strong>Day 5: Neil Island - Port Blair</strong>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Checkout from hotel and sail back to Port Blair.
-                            Overnight stay at the hotel.
-                          </td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96E.jpg"
-                              alt="Port Blair Return"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-
-                        <tr>
-                          <td colspan="2" class="text-center">
-                            <strong>Day 6: Departure from Port Blair</strong>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Free morning for packing and personal activities.
-                            Transfer to the airport for onward journey.
-                          </td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96F.jpg"
-                              alt="Departure"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+                <!-- Pricing Sections -->
+                <h5 class="fw-bold mb-2">
+                  Lean Season: 1st Aug 2025 to 31st Sep 2025
+                </h5>
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered table-striped">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Category</th>
+                        <th>Single Sharing</th>
+                        <th>Double Sharing</th>
+                        <th>Triple Sharing</th>
+                        <th>Double 4 Pax</th>
+                        <th>Double 6 Pax</th>
+                        <th>Child with Bed 5-11 Yrs</th>
+                        <th>Child without Bed 2-4 Yrs</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Standard</td>
+                        <td>48400</td>
+                        <td>28900</td>
+                        <td>25750</td>
+                        <td>26300</td>
+                        <td>25100</td>
+                        <td>16900</td>
+                        <td>15850</td>
+                      </tr>
+                      <tr>
+                        <td>Comfort</td>
+                        <td>52445</td>
+                        <td>31750</td>
+                        <td>29250</td>
+                        <td>29230</td>
+                        <td>28055</td>
+                        <td>20870</td>
+                        <td>17620</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
-                <!-- Inclusion Tab Content -->
-                <div
-                  class="tab-pane fade p-3 pt-2"
-                  id="v-pills-tab3"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-tab3-tab"
-                  tabindex="0"
-                >
-                  <!-- Inclusion Section -->
-                  <h4 class="fw-bold mb-1">Inclusion</h4>
-                  <p class="mb-1 text-muted" style="line-height: 1.6">
-                    This tour package covers all essentials to ensure a
-                    hassle-free and comfortable journey. You’ll stay in
-                    air-conditioned hotels on sharing basis, enjoy meals on the
-                    MAP plan, and experience smooth transfers and sightseeing as
-                    per the itinerary.
-                  </p>
-                  <p class="mb-4 text-muted" style="line-height: 1.6">
-                    All permits, tickets, and assistance at arrival and
-                    departure points are managed for you. With GST compliance
-                    included, you can focus on exploring the natural beauty and
-                    culture of the islands without worrying about logistics.
-                  </p>
+                <h5 class="fw-bold mb-2">
+                  Peak Season: 01st Oct 2025 to 31st Mar 2026
+                </h5>
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered table-striped">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Category</th>
+                        <th>Single Sharing</th>
+                        <th>Double Sharing</th>
+                        <th>Triple Sharing</th>
+                        <th>Double 4 Pax</th>
+                        <th>Double 6 Pax</th>
+                        <th>Child with Bed 5-11 Yrs</th>
+                        <th>Child without Bed 2-4 Yrs</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Standard</td>
+                        <td>48255</td>
+                        <td>30600</td>
+                        <td>26920</td>
+                        <td>28065</td>
+                        <td>26900</td>
+                        <td>17245</td>
+                        <td>15805</td>
+                      </tr>
+                      <tr>
+                        <td>Comfort</td>
+                        <td>60825</td>
+                        <td>35000</td>
+                        <td>31725</td>
+                        <td>32475</td>
+                        <td>31305</td>
+                        <td>22535</td>
+                        <td>19550</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
 
-                  <div class="container-fluid">
-                    <div class="row">
-                      <!-- Package Includes Column -->
-                      <div class="col-md-6 mb-4 ps-0" style="padding-right: 6px !important;">
-                        <h4 class="fw-bold mb-3">Package Includes</h4>
-                        <table class="table table-bordered text-center" style="text-align: start !important;">
-                          <thead class="table-light">
-                            <tr>
-                              <th>Inclusions</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td>
-                                Air-conditioned accommodation on double/triple
-                                sharing with extra mattress basis at all places.
-                              </td>
-                            </tr>
-                            <tr>
-                              <td>
-                                All transfers and sightseeing as per itinerary.
-                              </td>
-                            </tr>
-                            <tr>
-                              <td>Meals on MAP plan (Breakfast and Dinner).</td>
-                            </tr>
-                            <tr>
-                              <td>
-                                Entry permits, entry tickets, ferry tickets, and
-                                forest area permits wherever applicable.
-                              </td>
-                            </tr>
-                            <tr>
-                              <td>
-                                Assistance at all arrival and departure points.
-                              </td>
-                            </tr>
-                            <tr>
-                              <td>GST as applicable.</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
+                <p class="text-muted mt-3 mb-0" style="font-size: 0.9rem">
+                  <strong>Note:</strong> Guests are required to pay peak
+                  season surcharges per room, per night for stays between 15th
+                  December 2025 to 15th January 2026, directly at the hotel.
+                  Additionally, gala dinner charges for 24th December 2025 and
+                  31st December 2025 must be paid by the guests directly at
+                  the hotel.
+                </p>
+              </div>
 
-                      <!-- Package Excludes Column -->
-                      <div class="col-md-6 mb-4 pe-0" style="padding-left: 6px !important;">
-                        <h4 class="fw-bold mb-3">Package Excludes</h4>
-                        <table class="table table-bordered text-center" style="text-align: start !important;">
-                          <thead class="table-light">
-                            <tr>
-                              <th>Exclusions</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td>Air fare.</td>
-                            </tr>
-                            <tr>
-                              <td>
-                                Personal expenses such as tips, laundry,
-                                telephone bills, beverages, porterage,
-                                insurance, liquor, room service, camera charge,
-                                herbal massage, etc.
-                              </td>
-                            </tr>
-                            <tr>
-                              <td>Anything not mentioned in the inclusions.</td>
-                            </tr>
-                            <tr>
-                              <td>Elephant Beach visit.</td>
-                            </tr>
-                            <tr>
-                              <td>Water sports activities.</td>
-                            </tr>
-                            <tr>
-                              <td>
-                                Optional, suggested, or unspecified activities.
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
+              <!-- Itinerary Tab Content -->
+              <div class="tab-pane fade p-3 pt-2" id="v-pills-tab2" role="tabpanel" aria-labelledby="v-pills-tab2-tab"
+                tabindex="0">
+                <!-- Inclusion Section -->
+                <h4 class="fw-bold mb-1">Tentative Itinerary</h4>
+                <p class="mb-1 text-muted" style="line-height: 1.6">
+                  This tour package covers all essentials to ensure a
+                  hassle-free and comfortable journey. You’ll stay in
+                  air-conditioned hotels on sharing basis, enjoy meals on the
+                  MAP plan, and experience smooth transfers and sightseeing as
+                  per the itinerary.
+                </p>
+                <p class="mb-4 text-muted" style="line-height: 1.6">
+                  All permits, tickets, and assistance at arrival and
+                  departure points are managed for you. With GST compliance
+                  included, you can focus on exploring the natural beauty and
+                  culture of the islands without worrying about logistics.
+                </p>
+
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered">
+                    <tbody>
+                      <tr>
+                        <td colspan="2" class="text-center">
+                          <strong>Day 1: - Port Blair</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width: 70%">
+                          Meet and greet on arrival at Port Blair Airport &
+                          transfer to hotel. Visit Corbyns Cove Beach,
+                          Cellular Jail, and view the historic Light & Sound
+                          Show. Overnight stay at Port Blair.
+                        </td>
+                        <td style="width: 30%">
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96A.jpg" alt="Port Blair"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td colspan="2" class="text-center">
+                          <strong>Day 2: Ross & North Bay Day Trip (Port
+                            Blair)</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Visit Ross Island ruins and explore historic sites.
+                          Later visit North Bay Island for water sports like
+                          scuba diving, submarine ride, and glass-bottom boat
+                          tours. Evening shopping.
+                        </td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96B.jpg" alt="Ross Island"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td colspan="2" class="text-center">
+                          <strong>Day 3: Port Blair - Havelock Island</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Ferry to Havelock Island, visit Kalapathar Beach and
+                          Radhanagar Beach. Enjoy the world-famous Radha Nagar
+                          Beach. Overnight stay at the hotel.
+                        </td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96C.jpg" alt="Havelock Island"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td colspan="2" class="text-center">
+                          <strong>Day 4: Havelock - Neil Island</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Cruise to Neil Island, visit Bharatpur Beach,
+                          Natural Bridge, and Lakshmanpur Beach. Sunset views
+                          and overnight stay at the resort.
+                        </td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96D.jpg" alt="Neil Island"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td colspan="2" class="text-center">
+                          <strong>Day 5: Neil Island - Port Blair</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Checkout from hotel and sail back to Port Blair.
+                          Overnight stay at the hotel.
+                        </td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96E.jpg" alt="Port Blair Return"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td colspan="2" class="text-center">
+                          <strong>Day 6: Departure from Port Blair</strong>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Free morning for packing and personal activities.
+                          Transfer to the airport for onward journey.
+                        </td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96F.jpg" alt="Departure"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Inclusion Tab Content -->
+              <div class="tab-pane fade p-3 pt-2" id="v-pills-tab3" role="tabpanel" aria-labelledby="v-pills-tab3-tab"
+                tabindex="0">
+                <!-- Inclusion Section -->
+                <h4 class="fw-bold mb-1">Inclusion</h4>
+                <p class="mb-1 text-muted" style="line-height: 1.6">
+                  This tour package covers all essentials to ensure a
+                  hassle-free and comfortable journey. You’ll stay in
+                  air-conditioned hotels on sharing basis, enjoy meals on the
+                  MAP plan, and experience smooth transfers and sightseeing as
+                  per the itinerary.
+                </p>
+                <p class="mb-4 text-muted" style="line-height: 1.6">
+                  All permits, tickets, and assistance at arrival and
+                  departure points are managed for you. With GST compliance
+                  included, you can focus on exploring the natural beauty and
+                  culture of the islands without worrying about logistics.
+                </p>
+
+                <div class="container-fluid">
+                  <div class="row">
+                    <!-- Package Includes Column -->
+                    <div class="col-md-6 mb-4 ps-0" style="padding-right: 6px !important">
+                      <h4 class="fw-bold mb-3">Package Includes</h4>
+                      <table class="table table-bordered text-center" style="text-align: start !important">
+                        <thead class="table-light">
+                          <tr>
+                            <th>Inclusions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>
+                              Air-conditioned accommodation on double/triple
+                              sharing with extra mattress basis at all places.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              All transfers and sightseeing as per itinerary.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Meals on MAP plan (Breakfast and Dinner).</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Entry permits, entry tickets, ferry tickets, and
+                              forest area permits wherever applicable.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Assistance at all arrival and departure points.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>GST as applicable.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <!-- Package Excludes Column -->
+                    <div class="col-md-6 mb-4 pe-0" style="padding-left: 6px !important">
+                      <h4 class="fw-bold mb-3">Package Excludes</h4>
+                      <table class="table table-bordered text-center" style="text-align: start !important">
+                        <thead class="table-light">
+                          <tr>
+                            <th>Exclusions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Air fare.</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Personal expenses such as tips, laundry,
+                              telephone bills, beverages, porterage,
+                              insurance, liquor, room service, camera charge,
+                              herbal massage, etc.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Anything not mentioned in the inclusions.</td>
+                          </tr>
+                          <tr>
+                            <td>Elephant Beach visit.</td>
+                          </tr>
+                          <tr>
+                            <td>Water sports activities.</td>
+                          </tr>
+                          <tr>
+                            <td>
+                              Optional, suggested, or unspecified activities.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
                     </div>
                   </div>
-
-                  <h4 class="fw-bold mt-4 mb-3">Hotel Details – Standard</h4>
-                  <div class="table-responsive mb-4">
-                    <table
-                      class="table table-bordered text-center align-middle"
-                    >
-                      <tbody>
-                        <tr>
-                          <td><strong>Destination: Port Blair</strong></td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96-1.jpg"
-                              alt="Port Blair"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                        <tr>
-                          <td><strong>Destination: Havelock</strong></td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96-2.jpg"
-                              alt="Havelock"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                        <tr>
-                          <td><strong>Destination: Neil Island</strong></td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96-3.jpg"
-                              alt="Neil Island"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <h4 class="fw-bold mt-4 mb-3">Hotel Details – Comfort</h4>
-                  <div class="table-responsive mb-4">
-                    <table
-                      class="table table-bordered text-center align-middle"
-                    >
-                      <tbody>
-                        <tr>
-                          <td><strong>Destination: Port Blair</strong></td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96-4.jpg"
-                              alt="Port Blair Comfort"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                        <tr>
-                          <td><strong>Destination: Havelock</strong></td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96-5.jpg"
-                              alt="Havelock Comfort"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                        <tr>
-                          <td><strong>Destination: Neil Island</strong></td>
-                          <td>
-                            <img
-                              src="https://www.irctctourism.com/packageImage/EHH96/EHH96-6.jpg"
-                              alt="Neil Island Comfort"
-                              class="img-fluid rounded"
-                            />
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <h4 class="fw-bold mt-4 mb-3">Tentative Menu</h4>
-                  <div class="table-responsive">
-                    <table
-                      class="table table-bordered text-center align-middle"
-                    >
-                      <thead class="table-light">
-                        <tr>
-                          <th>BREAKFAST</th>
-                          <th>LUNCH / DINNER</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>
-                            Tea/Coffee,<br />
-                            Hot/Cold Milk, Corn Flakes, Packaged Juice,<br />
-                            Bread, Butter & Jam,<br />
-                            1 Main Dish North Indian/1 Main Dish South
-                            Indian,<br />
-                            Pasta, Omelette or Boiled Eggs, Biscuit
-                          </td>
-                          <td>
-                            Soup (Veg/Non-Veg),<br />
-                            Green Salad, Rice/Chapati, Daal,<br />
-                            02 Veg. Dish, 01 Non-Veg Dish,<br />
-                            Achar, Papad, Chatni,<br />
-                            Dessert/Ice Cream
-                          </td>
-                        </tr>
-                        <tr>
-                          <td colspan="2">
-                            <small class="text-muted">
-                              NOTE: This is only a tentative menu. Menus are
-                              subject to daily availability at hotel/location.
-                              Final menu will be decided by the chef and may
-                              differ based on package category.
-                            </small>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
                 </div>
 
-                <!-- Term & Condition Tab Content -->
-                <div
-                  class="tab-pane fade p-3 pt-2"
-                  id="v-pills-tab4"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-tab4-tab"
-                  tabindex="0"
-                >
-                  <h4 class="fw-bold mb-1">Cancellation Policy</h4>
-                  <p class="mb-1 text-muted" style="line-height: 1.6">
-                    For cancellation of your ticket, please log in to your
-                    account, select the Tour Confirmation Number of the ticket
-                    you wish to cancel and cancel your ticket from your booked
-                    history online. Cancellation of your Ticket is possible only
-                    on the website
-                    <a href="https://www.irctctourism.com" target="_blank"
-                      >www.irctctourism.com</a
-                    >, and is not possible on PRS counters. If the user wishes
-                    to cancel his ticket, cancellation rules for Land (Holiday)
-                    and Rail Tour Packages are as under:
-                  </p>
-
-                  <div class="table-responsive mb-4">
-                    <table class="table table-bordered text-center">
-                      <thead class="table-light">
-                        <tr>
-                          <th>No. of days before commencement of Trip*</th>
-                          <th>Total Deductions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Up to 15 days (excluding departure date)</td>
-                          <td>Rs. 250/- per passenger</td>
-                        </tr>
-                        <tr>
-                          <td>Up to 8-14 days (excluding departure date)</td>
-                          <td>25% of the package cost</td>
-                        </tr>
-                        <tr>
-                          <td>Up to 4-7 days (excluding departure date)</td>
-                          <td>50% of the package cost</td>
-                        </tr>
-                        <tr>
-                          <td>Less than 4 days</td>
-                          <td>100% of the package cost</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <h4 class="fw-bold mb-1">Terms and Condition</h4>
-                  <h6 class="fw-bold mt-3">Rules & Regulations</h6>
-                  <ul class="text-muted">
-                    <li>
-                      Management has the right to alter itinerary according to
-                      unavoidable circumstances.
-                    </li>
-                    <li>
-                      Management is not liable for any accident, strike, theft,
-                      damage of luggage, etc. during the tour period.
-                    </li>
-                    <li>
-                      One child aged 1 - 2 years will be complimentary, sharing
-                      with parents in hotel accommodation only.
-                    </li>
-                    <li>Sightseeing strictly as per itinerary.</li>
-                  </ul>
-
-                  <h6 class="fw-bold mt-3">
-                    General Guidelines to the Passengers
-                  </h6>
-                  <ul class="text-muted">
-                    <li>
-                      It is mandatory to carry age proof of children (05 to 11
-                      yrs). Child above 11 yrs shall be considered for an adult
-                      cost.
-                    </li>
-                    <li>
-                      Guests are requested to take care of their personal
-                      belongings carefully and avoid leaving them unattended.
-                    </li>
-                    <li>
-                      Any itinerary posted is only a proposed holiday outline.
-                      Changes will be communicated, and bookings processed only
-                      after confirmation.
-                    </li>
-                    <li>No refund for unutilized services.</li>
-                    <li>
-                      Package price is subject to change without prior notice.
-                    </li>
-                    <li>
-                      Prices may change during peak season, holidays, events, or
-                      hotel surcharges.
-                    </li>
-                    <li>
-                      Guests should call IRCTC with queries to avoid confusion.
-                    </li>
-                    <li>
-                      IRCTC is not liable for personal expenses, boating,
-                      porterage, theft, accidents, etc.
-                    </li>
-                    <li>
-                      Other applicable terms and conditions may be applied by
-                      IRCTC at any point.
-                    </li>
-                    <li>
-                      Name change requests will be treated as fresh bookings,
-                      subject to availability and cancellation charges.
-                    </li>
-                    <li>
-                      Changes by IRCTC before departure: In case of operational
-                      reasons or insufficient passengers, changes or
-                      cancellations may be made. Guests will be informed and
-                      offered alternatives or refunds.
-                    </li>
-                  </ul>
-
-                  <h6 class="fw-bold mt-3">Force Majeure</h6>
-                  <p class="text-muted" style="line-height: 1.6">
-                    ‘Force majeure’ refers to unforeseeable events like floods,
-                    earthquakes, war, riots, strikes, disease outbreaks, and
-                    other events beyond control. IRCTC cannot accept liability
-                    or pay compensation if performance is affected by such
-                    events.
-                  </p>
-
-                  <h6 class="fw-bold mt-3">Our Liability to You</h6>
-                  <p class="text-muted" style="line-height: 1.6">
-                    IRCTC will not be responsible for any injury, illness, loss,
-                    damage, expense, cost, or other claims resulting from:
-                  </p>
-                  <ul class="text-muted">
-                    <li>
-                      The acts or omissions of the affected individuals or their
-                      party members.
-                    </li>
-                    <li>
-                      The acts or omissions of third parties unrelated to the
-                      provision of arrangements.
-                    </li>
-                    <li>
-                      Services or facilities not arranged by IRCTC as part of
-                      the package.
-                    </li>
-                    <li>Force majeure events as defined above.</li>
-                  </ul>
-
-                  <h6 class="fw-bold mt-3">Conditions of Travel</h6>
-                  <p class="text-muted" style="line-height: 1.6">
-                    Guests must follow the itinerary strictly and register with
-                    the representative at the appointed time and place. Failure
-                    will be treated as a no-show, with no refund for unused
-                    services.
-                  </p>
-
-                  <h6 class="fw-bold mt-3">Payments and Confirmation</h6>
-                  <ul class="text-muted">
-                    <li>
-                      After booking and payment, a confirmation voucher will be
-                      generated.
-                    </li>
-                    <li>All bank charges are payable by the guest.</li>
-                    <li>
-                      IRCTC reserves the right to decline or cancel bookings
-                      without reason.
-                    </li>
-                    <li>100% payment must be made before departure.</li>
-                  </ul>
-
-                  <h6 class="fw-bold mt-3">Hotels</h6>
-                  <ul class="text-muted">
-                    <li>
-                      Room categories are base category unless stated otherwise.
-                    </li>
-                    <li>Final hotel confirmations depend on availability.</li>
-                    <li>
-                      Requests for adjacent rooms are subject to availability
-                      and extra charges.
-                    </li>
-                    <li>
-                      Room allocation is at the hotel’s discretion. Meal
-                      provisions correspond to the number of nights booked.
-                    </li>
-                    <li>
-                      Extras like early check-in or minibar services are to be
-                      paid directly to the hotel.
-                    </li>
-                    <li>Hotels can claim damages incurred by guests.</li>
-                    <li>
-                      Family bookings will be accommodated in one room with
-                      extra mattress where applicable.
-                    </li>
-                  </ul>
-
-                  <h6 class="fw-bold mt-3">Transfers and Sightseeing</h6>
-                  <ul class="text-muted">
-                    <li>
-                      Transfers and sightseeing tours are provided on a personal
-                      cab basis.
-                    </li>
-                    <li>
-                      Transfers follow the schedule set by IRCTC and may involve
-                      waiting times.
-                    </li>
-                    <li>
-                      Cabs are not on personal disposal but scheduled as per
-                      itinerary.
-                    </li>
-                  </ul>
+                <h4 class="fw-bold mt-4 mb-3">Hotel Details – Standard</h4>
+                <div class="table-responsive mb-4">
+                  <table class="table table-bordered text-center align-middle">
+                    <tbody>
+                      <tr>
+                        <td><strong>Destination: Port Blair</strong></td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96-1.jpg" alt="Port Blair"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Destination: Havelock</strong></td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96-2.jpg" alt="Havelock"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Destination: Neil Island</strong></td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96-3.jpg" alt="Neil Island"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
-                <!-- Contact Us Tab Content -->
-                <div
-                  class="tab-pane fade p-3 pt-2"
-                  id="v-pills-tab5"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-tab5-tab"
-                  tabindex="0"
-                >
-                  <h5 class="mb-3 text-primary">Contact Us</h5>
+                <h4 class="fw-bold mt-4 mb-3">Hotel Details – Comfort</h4>
+                <div class="table-responsive mb-4">
+                  <table class="table table-bordered text-center align-middle">
+                    <tbody>
+                      <tr>
+                        <td><strong>Destination: Port Blair</strong></td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96-4.jpg"
+                            alt="Port Blair Comfort" class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Destination: Havelock</strong></td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96-5.jpg" alt="Havelock Comfort"
+                            class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Destination: Neil Island</strong></td>
+                        <td>
+                          <img src="https://www.irctctourism.com/packageImage/EHH96/EHH96-6.jpg"
+                            alt="Neil Island Comfort" class="img-fluid rounded" />
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
 
-                  <div class="table-responsive">
-                    <table
-                      class="table table-bordered text-center align-middle"
-                    >
-                      <thead class="table-light">
-                        <tr>
-                          <th>Location</th>
-                          <th>Address</th>
-                          <th>Name / Mobile Number</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td rowspan="3">KOLKATA</td>
-                          <td rowspan="3">
-                            41, Shakespeare Sarani Rd,<br />
-                            Mullick Bazar, Park Street area,<br />
-                            5th Floor, Duckback House, Kolkata,<br />
-                            West Bengal 700017
-                          </td>
-                          <td>
-                            Tanoy Saha<br />
-                            Mob: 8595904080<br />
-                            <a
-                              href="mailto:int.ez@irctc.com"
-                              target="_blank"
-                              rel="nofollow noopener noreferrer"
-                              >int.ez@irctc.com</a
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Nikhil Prasad<br />
-                            Mob: 8595904074<br />
-                            <a
-                              href="mailto:nprasad6208@irctc.com"
-                              target="_blank"
-                              rel="nofollow noopener noreferrer"
-                              >nprasad6208@irctc.com</a
-                            >
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            Moinak Dutta<br />
-                            Mob: 9031340025<br />
-                            <a
-                              href="mailto:moinak6757@irctc.com"
-                              target="_blank"
-                              rel="nofollow noopener noreferrer"
-                              >moinak6757@irctc.com</a
-                            >
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+                <h4 class="fw-bold mt-4 mb-3">Tentative Menu</h4>
+                <div class="table-responsive">
+                  <table class="table table-bordered text-center align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th>BREAKFAST</th>
+                        <th>LUNCH / DINNER</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          Tea/Coffee,<br />
+                          Hot/Cold Milk, Corn Flakes, Packaged Juice,<br />
+                          Bread, Butter & Jam,<br />
+                          1 Main Dish North Indian/1 Main Dish South
+                          Indian,<br />
+                          Pasta, Omelette or Boiled Eggs, Biscuit
+                        </td>
+                        <td>
+                          Soup (Veg/Non-Veg),<br />
+                          Green Salad, Rice/Chapati, Daal,<br />
+                          02 Veg. Dish, 01 Non-Veg Dish,<br />
+                          Achar, Papad, Chatni,<br />
+                          Dessert/Ice Cream
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2">
+                          <small class="text-muted">
+                            NOTE: This is only a tentative menu. Menus are
+                            subject to daily availability at hotel/location.
+                            Final menu will be decided by the chef and may
+                            differ based on package category.
+                          </small>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Term & Condition Tab Content -->
+              <div class="tab-pane fade p-3 pt-2" id="v-pills-tab4" role="tabpanel" aria-labelledby="v-pills-tab4-tab"
+                tabindex="0">
+                <h4 class="fw-bold mb-1">Cancellation Policy</h4>
+                <p class="mb-1 text-muted" style="line-height: 1.6">
+                  For cancellation of your ticket, please log in to your
+                  account, select the Tour Confirmation Number of the ticket
+                  you wish to cancel and cancel your ticket from your booked
+                  history online. Cancellation of your Ticket is possible only
+                  on the website
+                  <a href="https://www.irctctourism.com" target="_blank">www.irctctourism.com</a>, and is not possible
+                  on PRS counters. If the user wishes
+                  to cancel his ticket, cancellation rules for Land (Holiday)
+                  and Rail Tour Packages are as under:
+                </p>
+
+                <div class="table-responsive mb-4">
+                  <table class="table table-bordered text-center">
+                    <thead class="table-light">
+                      <tr>
+                        <th>No. of days before commencement of Trip*</th>
+                        <th>Total Deductions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Up to 15 days (excluding departure date)</td>
+                        <td>Rs. 250/- per passenger</td>
+                      </tr>
+                      <tr>
+                        <td>Up to 8-14 days (excluding departure date)</td>
+                        <td>25% of the package cost</td>
+                      </tr>
+                      <tr>
+                        <td>Up to 4-7 days (excluding departure date)</td>
+                        <td>50% of the package cost</td>
+                      </tr>
+                      <tr>
+                        <td>Less than 4 days</td>
+                        <td>100% of the package cost</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h4 class="fw-bold mb-1">Terms and Condition</h4>
+                <h6 class="fw-bold mt-3">Rules & Regulations</h6>
+                <ul class="text-muted">
+                  <li>
+                    Management has the right to alter itinerary according to
+                    unavoidable circumstances.
+                  </li>
+                  <li>
+                    Management is not liable for any accident, strike, theft,
+                    damage of luggage, etc. during the tour period.
+                  </li>
+                  <li>
+                    One child aged 1 - 2 years will be complimentary, sharing
+                    with parents in hotel accommodation only.
+                  </li>
+                  <li>Sightseeing strictly as per itinerary.</li>
+                </ul>
+
+                <h6 class="fw-bold mt-3">
+                  General Guidelines to the Passengers
+                </h6>
+                <ul class="text-muted">
+                  <li>
+                    It is mandatory to carry age proof of children (05 to 11
+                    yrs). Child above 11 yrs shall be considered for an adult
+                    cost.
+                  </li>
+                  <li>
+                    Guests are requested to take care of their personal
+                    belongings carefully and avoid leaving them unattended.
+                  </li>
+                  <li>
+                    Any itinerary posted is only a proposed holiday outline.
+                    Changes will be communicated, and bookings processed only
+                    after confirmation.
+                  </li>
+                  <li>No refund for unutilized services.</li>
+                  <li>
+                    Package price is subject to change without prior notice.
+                  </li>
+                  <li>
+                    Prices may change during peak season, holidays, events, or
+                    hotel surcharges.
+                  </li>
+                  <li>
+                    Guests should call IRCTC with queries to avoid confusion.
+                  </li>
+                  <li>
+                    IRCTC is not liable for personal expenses, boating,
+                    porterage, theft, accidents, etc.
+                  </li>
+                  <li>
+                    Other applicable terms and conditions may be applied by
+                    IRCTC at any point.
+                  </li>
+                  <li>
+                    Name change requests will be treated as fresh bookings,
+                    subject to availability and cancellation charges.
+                  </li>
+                  <li>
+                    Changes by IRCTC before departure: In case of operational
+                    reasons or insufficient passengers, changes or
+                    cancellations may be made. Guests will be informed and
+                    offered alternatives or refunds.
+                  </li>
+                </ul>
+
+                <h6 class="fw-bold mt-3">Force Majeure</h6>
+                <p class="text-muted" style="line-height: 1.6">
+                  ‘Force majeure’ refers to unforeseeable events like floods,
+                  earthquakes, war, riots, strikes, disease outbreaks, and
+                  other events beyond control. IRCTC cannot accept liability
+                  or pay compensation if performance is affected by such
+                  events.
+                </p>
+
+                <h6 class="fw-bold mt-3">Our Liability to You</h6>
+                <p class="text-muted" style="line-height: 1.6">
+                  IRCTC will not be responsible for any injury, illness, loss,
+                  damage, expense, cost, or other claims resulting from:
+                </p>
+                <ul class="text-muted">
+                  <li>
+                    The acts or omissions of the affected individuals or their
+                    party members.
+                  </li>
+                  <li>
+                    The acts or omissions of third parties unrelated to the
+                    provision of arrangements.
+                  </li>
+                  <li>
+                    Services or facilities not arranged by IRCTC as part of
+                    the package.
+                  </li>
+                  <li>Force majeure events as defined above.</li>
+                </ul>
+
+                <h6 class="fw-bold mt-3">Conditions of Travel</h6>
+                <p class="text-muted" style="line-height: 1.6">
+                  Guests must follow the itinerary strictly and register with
+                  the representative at the appointed time and place. Failure
+                  will be treated as a no-show, with no refund for unused
+                  services.
+                </p>
+
+                <h6 class="fw-bold mt-3">Payments and Confirmation</h6>
+                <ul class="text-muted">
+                  <li>
+                    After booking and payment, a confirmation voucher will be
+                    generated.
+                  </li>
+                  <li>All bank charges are payable by the guest.</li>
+                  <li>
+                    IRCTC reserves the right to decline or cancel bookings
+                    without reason.
+                  </li>
+                  <li>100% payment must be made before departure.</li>
+                </ul>
+
+                <h6 class="fw-bold mt-3">Hotels</h6>
+                <ul class="text-muted">
+                  <li>
+                    Room categories are base category unless stated otherwise.
+                  </li>
+                  <li>Final hotel confirmations depend on availability.</li>
+                  <li>
+                    Requests for adjacent rooms are subject to availability
+                    and extra charges.
+                  </li>
+                  <li>
+                    Room allocation is at the hotel’s discretion. Meal
+                    provisions correspond to the number of nights booked.
+                  </li>
+                  <li>
+                    Extras like early check-in or minibar services are to be
+                    paid directly to the hotel.
+                  </li>
+                  <li>Hotels can claim damages incurred by guests.</li>
+                  <li>
+                    Family bookings will be accommodated in one room with
+                    extra mattress where applicable.
+                  </li>
+                </ul>
+
+                <h6 class="fw-bold mt-3">Transfers and Sightseeing</h6>
+                <ul class="text-muted">
+                  <li>
+                    Transfers and sightseeing tours are provided on a personal
+                    cab basis.
+                  </li>
+                  <li>
+                    Transfers follow the schedule set by IRCTC and may involve
+                    waiting times.
+                  </li>
+                  <li>
+                    Cabs are not on personal disposal but scheduled as per
+                    itinerary.
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Contact Us Tab Content -->
+              <div class="tab-pane fade p-3 pt-2" id="v-pills-tab5" role="tabpanel" aria-labelledby="v-pills-tab5-tab"
+                tabindex="0">
+                <h4 class="fw-bold mb-3">Contact Us</h4>
+
+                <div class="table-responsive">
+                  <table class="table table-bordered text-center align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Location</th>
+                        <th>Address</th>
+                        <th>Name / Mobile Number</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td rowspan="3">KOLKATA</td>
+                        <td rowspan="3">
+                          41, Shakespeare Sarani Rd,<br />
+                          Mullick Bazar, Park Street area,<br />
+                          5th Floor, Duckback House, Kolkata,<br />
+                          West Bengal 700017
+                        </td>
+                        <td>
+                          Tanoy Saha<br />
+                          Mob: 8595904080<br />
+                          <a href="mailto:int.ez@irctc.com" target="_blank"
+                            rel="nofollow noopener noreferrer">int.ez@irctc.com</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Nikhil Prasad<br />
+                          Mob: 8595904074<br />
+                          <a href="mailto:nprasad6208@irctc.com" target="_blank"
+                            rel="nofollow noopener noreferrer">nprasad6208@irctc.com</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Moinak Dutta<br />
+                          Mob: 9031340025<br />
+                          <a href="mailto:moinak6757@irctc.com" target="_blank"
+                            rel="nofollow noopener noreferrer">moinak6757@irctc.com</a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <script>
-        function prevSlide() {
-          var carousel = new bootstrap.Carousel(
-            document.getElementById("tourImageSlider")
-          );
-          carousel.prev();
-        }
-
-        function nextSlide() {
-          var carousel = new bootstrap.Carousel(
-            document.getElementById("tourImageSlider")
-          );
-          carousel.next();
-        }
-      </script>
     </div>
-  </body>
+
+    <script>
+      function prevSlide() {
+        var carousel = new bootstrap.Carousel(
+          document.getElementById("tourImageSlider")
+        );
+        carousel.prev();
+      }
+
+      function nextSlide() {
+        var carousel = new bootstrap.Carousel(
+          document.getElementById("tourImageSlider")
+        );
+        carousel.next();
+      }
+    </script>
+    <script>
+      // Get all tab buttons
+      document.querySelectorAll('[data-bs-toggle="tab"]').forEach(function (tab) {
+        tab.addEventListener('shown.bs.tab', function () {
+          // Scroll the tab content to top
+          const content = document.querySelector('.tab-content');
+          if (content) {
+            content.scrollTop = 0; // Instantly reset scroll
+            // OR for smooth scroll, use:
+            // content.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    </script>
+  </div>
+</body>
+
 </html>
