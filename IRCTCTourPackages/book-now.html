@@ -281,6 +281,41 @@
         transform: translateY(-50%);
       }
     }
+
+    .irctc-features {
+      font-family: Arial, sans-serif;
+      padding-bottom: 50px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .feature-item .count {
+      font-size: 90px;
+      font-weight: 900;
+      color: white;
+      /* Inner fill color */
+      -webkit-text-stroke: 2px rgba(0, 0, 0, 0.2);
+      /* Border effect */
+    }
+
+    .feature-item .text {
+      font-size: 55px;
+      font-weight: 900;
+      margin-bottom: -28px;
+      margin-left: 8px;
+      color: rgba(0, 0, 0, 0.05);
+    }
+
+    .margin-top-text-first-div {
+      margin-top: -35px;
+    }
+
+    .margin-top-text-div {
+      margin-top: -55px;
+    }
   </style>
 </head>
 
@@ -330,6 +365,7 @@
               </p>
             </div>
           </div>
+
 
           <!-- Right Side: Tour Details (60%) -->
           <div class="col-lg-7 col-md-7 col-sm-12">
@@ -412,8 +448,22 @@
           </div>
         </div>
 
-        <div class="row my-5">
+        <div class="row mt-5 ">
           <div class="col-md-4 pe-0">
+            <div class="irctc-features">
+              <div class="feature-item margin-top-text-first-div">
+                <div class="count">1</div>
+                <div class="text">Plan</div>
+              </div>
+              <div class="feature-item margin-top-text-div">
+                <div class="count">2</div>
+                <div class="text">Book</div>
+              </div>
+              <div class="feature-item margin-top-text-div">
+                <div class="count">3</div>
+                <div class="text">Travel</div>
+              </div>
+            </div>
             <div class="scroll-container">
               <div class="scroll-track">
                 <img
@@ -450,6 +500,10 @@
                   alt="Image 5" />
               </div>
             </div>
+
+
+
+
           </div>
 
           <div class="col-md-8 step-form-container">
@@ -478,7 +532,7 @@
                   <div class="card-body px-0" style="padding: 0px">
                     <h5 class="mb-3">Package Booking</h5>
 
-                    <div class="row mb-0">
+                    <div class="row mb-3">
                       <div class="col-md-6 mb-3 mb-md-0">
                         <label class="form-label fw-bold">Tour Starting Date:</label>
                         <select class="form-select">
@@ -516,14 +570,14 @@
                       </div>
                     </div>
 
-                    <div class="form-check border-bottom pb-3">
+                    <div class="form-check border-bottom pb-4">
                       <input class="form-check-input" type="checkbox" id="groupRates" />
                       <label class="form-check-label" for="groupRates">
                         Special Rates For Group Booking
                       </label>
                     </div>
 
-                    <div class="card border-0 mt-2">
+                    <div class="card border-0 mt-4">
                       <div class="card-body px-0" style="padding: 0px">
                         <h5 class="mb-3">Accommodation Selection</h5>
 
