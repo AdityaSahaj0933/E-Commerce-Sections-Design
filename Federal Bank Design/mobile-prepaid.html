@@ -1,432 +1,853 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mobile Prepaid</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-    />
-    <link rel="stylesheet" href="common_styles.css" />
-    <style>
-      .form-error {
-        color: #dc3545;
-        font-size: 0.85rem;
-        margin-top: 4px;
-        display: none;
-      }
-    </style>
-    <style>
-      /* Ensure the table header stays visible while scrolling */
-      .modal-body {
-        height: 70vh; /* Limit height to viewport */
-        overflow-y: auto; /* Scroll when content is long */
-      }
 
-      /* Prevent background scrolling when modal is open */
-      body.modal-open {
-        overflow: hidden;
-      }
-    </style>
-  </head>
-  <body class="bg-light">
-    <div id="header"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Prepaid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="common_styles.css" />
+  <style>
+    .form-error {
+      color: #dc3545;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: none;
+    }
+  </style>
+  <style>
+    /* Ensure the table header stays visible while scrolling */
+    .modal-body {
+      height: 70vh;
+      /* Limit height to viewport */
+      overflow-y: auto;
+      /* Scroll when content is long */
+    }
 
-    <div class="container-fluid mt-2 px-4 py-2">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="#">All Services</a></li>
-          <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
-          <li class="breadcrumb-item active" aria-current="page">
-            Mobile Prepaid
-          </li>
-        </ol>
-      </nav>
+    /* Prevent background scrolling when modal is open */
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+  <style>
+    /* Remove the default bottom border of the tabs container */
+    .nav-tabs {
+      border-bottom: none !important;
+      margin-bottom: 0;
+    }
 
-      <div class="row justify-content-start">
-        <div class="col-md-6 col-lg-5">
-          <div class="card rounded-3 p-3">
-            <div class="card-body">
-              <div
-                class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-4"
-              >
-                <div class="d-flex align-items-center">
-                  <button
-                    type="button"
-                    class="btn btn-link text-primary p-0 me-2"
-                    onclick="history.back()"
-                  >
-                    <i class="bi bi-arrow-left fs-4"></i>
-                  </button>
-                  <h5 class="mb-0 fw-semibold">Mobile Prepaid</h5>
-                </div>
-                <div>
-                  <img
-                    src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png"
-                    alt="Logo"
-                    class="img-fluid"
-                    style="height: 45px; width: 90px"
-                  />
-                </div>
+    /* All tabs as full bordered buttons */
+    .nav-tabs .nav-link {
+       white-space: nowrap;  
+      background-color: transparent;
+      color: #000;
+      border: 1px solid #dee2e6;
+      /* full border */
+      border-radius: 0.25rem;
+      /* full rectangle */
+      margin-right: 4px;
+      /* spacing between tabs */
+      padding: 0.5rem 1rem;
+      /* adjust size */
+      text-align: center;
+    }
+
+    /* Active tab */
+    .nav-tabs .nav-link.active {
+      background-color: #ffc107 !important;
+      /* bg-warning */
+      color: #000 !important;
+      /* black text */
+      border-color: #ffc107 !important;
+      /* border matches background */
+    }
+
+    /* Optional: remove focus outline */
+    .nav-tabs .nav-link:focus {
+      box-shadow: none;
+    }
+  </style>
+
+</head>
+
+<body class="bg-light">
+  <div id="header"></div>
+
+  <div class="container-fluid mt-2 px-4 py-2">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">All Services</a></li>
+        <li class="breadcrumb-item"><a href="#">Payment Services</a></li>
+        <li class="breadcrumb-item active" aria-current="page">
+          Mobile Prepaid
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row justify-content-start">
+      <div class="col-md-6 col-lg-5">
+        <div class="card rounded-3 p-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-4">
+              <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-link text-primary p-0 me-2" onclick="history.back()">
+                  <i class="bi bi-arrow-left fs-4"></i>
+                </button>
+                <h5 class="mb-0 fw-semibold">Mobile Prepaid</h5>
               </div>
+              <div>
+                <img src="https://bbps.federalbank.co.in/assets/customer-ou/logo/bbps-full.png" alt="Logo"
+                  class="img-fluid" style="height: 45px; width: 90px" />
+              </div>
+            </div>
 
-              <div class="form-group position-relative">
-                <input
-                  type="text"
-                  id="operator"
-                  class="custom-input dropdown-toggle pe-5"
-                  placeholder="Select Operator"
-                  readonly
-                />
-                <i class="bi bi-chevron-down dropdown-icon"></i>
-                <ul class="dropdown-menu w-100" id="operatorList">
-                  <li class="dropdown-item">Airtel</li>
-                  <li class="dropdown-item">Jio</li>
-                  <li class="dropdown-item">Vodafone</li>
-                  <li class="dropdown-item">BSNL</li>
+            <div class="form-group position-relative">
+              <input type="text" id="operator" class="custom-input dropdown-toggle pe-5" placeholder="Select Operator"
+                readonly />
+              <i class="bi bi-chevron-down dropdown-icon"></i>
+              <ul class="dropdown-menu w-100" id="operatorList">
+                <li class="dropdown-item">Airtel</li>
+                <li class="dropdown-item">Jio</li>
+                <li class="dropdown-item">Vodafone</li>
+                <li class="dropdown-item">BSNL</li>
+              </ul>
+              <label for="operator" class="form-label-slide">Operator :</label>
+              <div id="operatorError" class="form-error">
+                Please select an operator.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="text" id="mobileNumber" class="custom-input" placeholder="Enter Mobile Number" />
+              <label for="mobileNumber" class="form-label-slide">Mobile Number :</label>
+              <div id="mobileError" class="form-error">
+                Please enter a valid mobile number.
+              </div>
+            </div>
+
+            <div class="form-group position-relative">
+              <input type="text" id="circle" class="custom-input dropdown-toggle pe-5" placeholder="Select Circle"
+                readonly />
+              <i class="bi bi-chevron-down dropdown-icon"></i>
+              <ul class="dropdown-menu w-100" id="circleList">
+                <li class="dropdown-item">Delhi</li>
+                <li class="dropdown-item">Mumbai</li>
+                <li class="dropdown-item">Karnataka</li>
+                <li class="dropdown-item">Kerala</li>
+                <li class="dropdown-item">Tamil Nadu</li>
+              </ul>
+              <label for="circle" class="form-label-slide">Circle :</label>
+              <div id="circleError" class="form-error">
+                Please select a circle.
+              </div>
+            </div>
+
+
+            <div class="alert alert-danger d-none" id="invalidAccount">
+              Incorrect/invalid details !!
+            </div>
+            <div class="alert alert-success d-none" id="receipt">
+              <h5>Payment Successful ✅</h5>
+              <p><strong>Mobile:</strong> <span id="rMobile"></span></p>
+              <p><strong>Amount Paid:</strong> ₹<span id="rAmount"></span></p>
+            </div>
+
+            <div class="text-end mt-3">
+              <!-- Button to Open Modal -->
+              <!-- <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#planModal">
+                Show Plan
+              </button> -->
+              <button type="button" class="btn btn-warning" onclick="validatePrepaid()">
+                Pay Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-7">
+        <div class="card rounded-3 p-3">
+          <div class="card-body p-0">
+
+            <!-- Left: Back button + Heading -->
+            <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 border-bottom pb-2">
+              <button type="button" class="btn btn-link text-primary p-0 me-2" onclick="history.back()">
+                <i class="bi bi-list-task fs-4"></i>
+              </button>
+              <h5 class="mb-0 fw-semibold">Available Plans</h5>
+            </div>
+
+            <!-- Right: Scrollable Tabs with Arrows -->
+            <div class="d-flex align-items-center flex-grow-1 justify-content-center pb-3 border-bottom">
+              <button class="btn btn-light me-1" id="scroll-left"><i class="bi bi-chevron-left"></i></button>
+              <div class="tabs-container overflow-hidden" style=" height: 42px;">
+                <ul class="nav nav-tabs flex-nowrap" id="plan-tabs"
+                  style="display: flex; overflow-x: hidden; scroll-behavior: smooth; height: 50px;">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#plan1"
+                      type="button">Basic</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan2" type="button">Pro</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan3" type="button">Premium</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan4"
+                      type="button">Enterprise</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan5"
+                      type="button">Ultimate</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link white_scrap_-none" data-bs-toggle="tab" data-bs-target="#plan6" type="button">Custom 6</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan7" type="button">Custom 7</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan8" type="button">Custom 8</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#plan9" type="button">Custom 9</button>
+                  </li>
                 </ul>
-                <label for="operator" class="form-label-slide"
-                  >Operator :</label
-                >
-                <div id="operatorError" class="form-error">
-                  Please select an operator.
+              </div>
+              <button class="btn btn-light ms-1" id="scroll-right"><i class="bi bi-chevron-right"></i></button>
+            </div>
+
+            <!-- Tab content replaces the form -->
+            <div class="tab-content mt-3">
+              <div class="tab-pane fade show active" id="plan1">
+
+                <!-- Responsive table wrapper for horizontal scrolling -->
+                <div class="table-responsive mt-1">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
-              <div class="form-group">
-                <input
-                  type="text"
-                  id="mobileNumber"
-                  class="custom-input"
-                  placeholder="Enter Mobile Number"
-                />
-                <label for="mobileNumber" class="form-label-slide"
-                  >Mobile Number :</label
-                >
-                <div id="mobileError" class="form-error">
-                  Please enter a valid mobile number.
+              <div class="tab-pane fade" id="plan2">
+                <div class="table-responsive mt-1">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan3">
+                <div class="table-responsive mt-1">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan4">
+                <div class="table-responsive mt-1">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan5">
+                <div class="table-responsive mt-1">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan6">
+
+                <!-- Table inside the tab pane -->
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Example rows -->
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan7">
+
+                <!-- Table inside the tab pane -->
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Example rows -->
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan8">
+
+                <!-- Table inside the tab pane -->
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Example rows -->
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="plan9">
+
+                <!-- Table inside the tab pane -->
+                <div class="table-responsive mt-3">
+                  <table class="table table-bordered text-center align-middle mb-0">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Validity</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Example rows -->
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)</td>
+                        <td>18</td>
+                        <td>30 days</td>
+                        <td>PRBT/ BSNL TUNES. Plan validity extension cannot be done with this STV</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)</td>
+                        <td>23</td>
+                        <td>30 days</td>
+                        <td>23 minutes of consultation on IVR. No charge till free minutes, Rs.9/min after free minutes.
+                          Plan validity extension cannot be done.</td>
+                      </tr>
+                      <tr>
+                        <td>Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)</td>
+                        <td>81</td>
+                        <td>30 days</td>
+                        <td>Free 81 minutes of consultation service [Astrology] on IVR</td>
+                      </tr>
+                      <!-- Add more rows as needed -->
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
-              <div class="form-group">
-                <input
-                  type="number"
-                  id="rechargeAmount"
-                  class="custom-input"
-                  placeholder="Enter Recharge Amount"
-                />
-                <label for="rechargeAmount" class="form-label-slide"
-                  >Recharge Amount :</label
-                >
-                <div id="amountError" class="form-error">
-                  Please enter a valid amount.
-                </div>
-              </div>
-
-              <div class="alert alert-info d-none" id="billSection">
-                <p>
-                  <strong>Recharge Amount:</strong> ₹<span
-                    id="billAmount"
-                  ></span>
-                </p>
-              </div>
-
-              <div class="alert alert-danger d-none" id="invalidAccount">
-                Incorrect/invalid details !!
-              </div>
-              <div class="alert alert-success d-none" id="receipt">
-                <h5>Payment Successful ✅</h5>
-                <p><strong>Mobile:</strong> <span id="rMobile"></span></p>
-                <p><strong>Amount Paid:</strong> ₹<span id="rAmount"></span></p>
-              </div>
-
-              <div class="text-end mt-3">
-                <!-- Button to Open Modal -->
-                <button
-                  type="button"
-                  class="btn btn-warning"
-                  data-bs-toggle="modal"
-                  data-bs-target="#planModal"
-                >
-                  Show Plan
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-warning"
-                  onclick="validatePrepaid()"
-                >
-                  Pay Now
-                </button>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Modal -->
-    <div
-      class="modal fade"
-      id="planModal"
-      tabindex="-1"
-      aria-labelledby="planModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header bg-warning">
-            <h5 class="modal-title" id="planModalLabel">Available Plans</h5>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
+  <!-- Modal -->
+  <div class="modal fade" id="planModal" tabindex="-1" aria-labelledby="planModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title" id="planModalLabel">Available Plans</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle mb-0">
+              <thead class="table-warning">
+                <tr>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Validity</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Example rows -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)
+                  </td>
+                  <td>18</td>
+                  <td>30 days</td>
+                  <td>
+                    PRBT/ BSNL TUNES. Plan validity extension cannot be done
+                    with this STV
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)
+                  </td>
+                  <td>23</td>
+                  <td>30 days</td>
+                  <td>
+                    23 minutes of consultation on IVR. No charge till free
+                    minutes and Rs.9/min will be charged after availing free
+                    minutes from dedicated STVs. Plan Validity extension
+                    cannot be done with this VAS dedicated STVs
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+                <!-- Add more rows as needed -->
+                <tr>
+                  <td>
+                    Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
+                  </td>
+                  <td>81</td>
+                  <td>30 days</td>
+                  <td>
+                    Free 81 minutes of consultation service [Astrology] on IVR
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="modal-body">
-            <div class="table-responsive">
-              <table class="table table-bordered text-center align-middle">
-                <thead class="table-warning">
-                  <tr>
-                    <th>Name</th>
-                    <th>Price</th>
-                    <th>Validity</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- Example rows -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-18.0)
-                    </td>
-                    <td>18</td>
-                    <td>30 days</td>
-                    <td>
-                      PRBT/ BSNL TUNES. Plan validity extension cannot be done
-                      with this STV
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-23.0)
-                    </td>
-                    <td>23</td>
-                    <td>30 days</td>
-                    <td>
-                      23 minutes of consultation on IVR. No charge till free
-                      minutes and Rs.9/min will be charged after availing free
-                      minutes from dedicated STVs. Plan Validity extension
-                      cannot be done with this VAS dedicated STVs
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                  <!-- Add more rows as needed -->
-                  <tr>
-                    <td>
-                      Voice Tariff (bsnl-Himachal-Pradesh-local-plans-Rs-81.0)
-                    </td>
-                    <td>81</td>
-                    <td>30 days</td>
-                    <td>
-                      Free 81 minutes of consultation service [Astrology] on IVR
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-bs-dismiss="modal"
-            >
-              Close
-            </button>
-          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Close
+          </button>
         </div>
       </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-      const operatorInput = document.getElementById("operator");
-      const operatorList = document.getElementById("operatorList");
-      operatorInput.addEventListener("click", () => {
-        operatorList.classList.add("show");
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scroll JS -->
+  <script>
+    const scrollContainer = document.getElementById('plan-tabs');
+    document.getElementById('scroll-left').addEventListener('click', () => {
+      scrollContainer.scrollBy({ left: -150, behavior: 'smooth' });
+    });
+    document.getElementById('scroll-right').addEventListener('click', () => {
+      scrollContainer.scrollBy({ left: 150, behavior: 'smooth' });
+    });
+  </script>
+  <script>
+
+    // Operator dropdown
+    const operatorInput = document.getElementById("operator");
+    const operatorList = document.getElementById("operatorList");
+    operatorInput.addEventListener("click", () => {
+      operatorList.classList.add("show");
+    });
+    operatorList.querySelectorAll("li").forEach((li) => {
+      li.addEventListener("click", function () {
+        operatorInput.value = this.textContent;
+        operatorList.classList.remove("show");
       });
-      operatorList.querySelectorAll("li").forEach((li) => {
-        li.addEventListener("click", function () {
-          operatorInput.value = this.textContent;
-          operatorList.classList.remove("show");
-        });
+    });
+    document.addEventListener("click", (e) => {
+      if (
+        !operatorInput.contains(e.target) &&
+        !operatorList.contains(e.target)
+      ) {
+        operatorList.classList.remove("show");
+      }
+    });
+
+
+    // Circle dropdown
+    const circleInput = document.getElementById("circle");
+    const circleList = document.getElementById("circleList");
+
+    circleInput.addEventListener("click", () => {
+      circleList.classList.add("show");
+    });
+
+    circleList.querySelectorAll("li").forEach((li) => {
+      li.addEventListener("click", function () {
+        circleInput.value = this.textContent;
+        circleList.classList.remove("show");
       });
-      document.addEventListener("click", (e) => {
-        if (
-          !operatorInput.contains(e.target) &&
-          !operatorList.contains(e.target)
-        ) {
-          operatorList.classList.remove("show");
-        }
-      });
+    });
 
-      function validatePrepaid() {
-        const operator = document.getElementById("operator").value.trim();
-        const mobile = document.getElementById("mobileNumber").value.trim();
-        const amount = document.getElementById("rechargeAmount").value.trim();
+    document.addEventListener("click", (e) => {
+      if (!circleInput.contains(e.target) && !circleList.contains(e.target)) {
+        circleList.classList.remove("show");
+      }
+    });
 
-        let valid = true;
 
-        const operatorError = document.getElementById("operatorError");
-        const mobileError = document.getElementById("mobileError");
-        const amountError = document.getElementById("amountError");
-        const billSection = document.getElementById("billSection");
-        const receipt = document.getElementById("receipt");
+    function validatePrepaid() {
+      const operator = document.getElementById("operator").value.trim();
+      const mobile = document.getElementById("mobileNumber").value.trim();
+      const circle = document.getElementById("circle").value.trim();
 
-        // Reset error and hide sections
-        operatorError.style.display = "none";
-        mobileError.style.display = "none";
-        amountError.style.display = "none";
-        billSection.classList.add("d-none");
-        receipt.classList.add("d-none");
+      let valid = true;
 
-        if (!operator) {
-          operatorError.style.display = "block";
-          valid = false;
-        }
-        if (!mobile || !/^\d{10}$/.test(mobile)) {
-          mobileError.style.display = "block";
-          valid = false;
-        }
-        if (!amount || Number(amount) <= 0) {
-          amountError.style.display = "block";
-          valid = false;
-        }
+      const operatorError = document.getElementById("operatorError");
+      const mobileError = document.getElementById("mobileError");
+      const receipt = document.getElementById("receipt");
+      const circleError = document.getElementById("circleError");
 
-        if (valid) {
-          window.location.href = "./successPaymentPage.html";
-        }
+      // Reset error and hide sections
+      operatorError.style.display = "none";
+      mobileError.style.display = "none";
+      amountError.style.display = "none";
+      receipt.classList.add("d-none");
+      circleError.style.display = "none";
+
+      if (!operator) {
+        operatorError.style.display = "block";
+        valid = false;
+      }
+      if (!mobile || !/^\d{10}$/.test(mobile)) {
+        mobileError.style.display = "block";
+        valid = false;
       }
 
-      fetch("header.html")
-        .then((res) => res.text())
-        .then((data) => {
-          document.getElementById("header").innerHTML = data;
-        });
-    </script>
-  </body>
+      if (!circle) {
+        circleError.style.display = "block";
+        valid = false;
+      }
+
+      if (valid) {
+        window.location.href = "./successPaymentPage.html";
+      }
+    }
+
+    fetch("header.html")
+      .then((res) => res.text())
+      .then((data) => {
+        document.getElementById("header").innerHTML = data;
+      });
+  </script>
+</body>
+
 </html>
