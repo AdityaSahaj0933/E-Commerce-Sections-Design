@@ -19,7 +19,6 @@
     body {
       font-family: "Segoe UI", sans-serif;
       background-color: #f9f9f9;
-      padding: 20px;
     }
 
     .card {
@@ -320,7 +319,41 @@
 </head>
 
 <body>
-  <div class="container-fluid">
+    <!-- ✅ Responsive Header -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/index.html">
+        <img src="https://www.irctctourism.com/assets/img/irctc-logo.webp" alt="IRCTC Logo" height="50" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="">
+            <a class="nav-link active" href="#">Home</a>
+          </li>
+          <li class="">
+            <a class="nav-link" href="#">Book Tickets</a>
+          </li>
+          <li class="">
+            <a class="nav-link" href="#">PNR Status</a>
+          </li>
+          <li class="">
+            <a class="nav-link" href="#">Train Schedule</a>
+          </li>
+          <li class="">
+            <div>
+              <a href="#" class="btn btn-warning btn-md">Login</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid mt-3">
     <div class="card mb-4 border-0 border-bottom">
       <div class="card-body">
         <h3 class="section-title py-3 px-4">Tour Package Details</h3>
@@ -448,7 +481,7 @@
           </div>
         </div>
 
-        <div class="row mt-5 ">
+        <div class="row mt-3 ">
           <div class="col-md-4 pe-0">
             <div class="irctc-features">
               <div class="feature-item margin-top-text-first-div">
