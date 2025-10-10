@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Booked Ticket History | IRCTC Package Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-color: #ffc107;
+        }
+
+        body {
+            color: #212529;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Card Hover Effect */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .footer-link .arrow-icon {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .footer-link:hover {
+            color: #ffc107 !important;
+        }
+
+        .footer-link:hover .arrow-icon {
+            opacity: 1;
+        }
+
+        .table-responsive {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+
+    <style>
+        .table-responsive {
+            max-height: 500px;
+            /* Adjust as needed */
+            overflow-y: auto;
+        }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #212529;
+            /* Match your table-dark */
+            color: white;
+            z-index: 5;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- ✅ Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://www.irctctourism.com/assets/img/irctc-logo.webp" alt="IRCTC Logo" height="50" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Manage Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="btn btn-warning btn-sm">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ Main Admin Section -->
+    <div class="container my-4 bg-white py-4 px-3 rounded-3">
+
+        <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+            <h3 class="fw-bold text-warning">
+                <i class="bi bi-clock-history me-2"></i> Booked Ticket History
+            </h3>
+            <a href="./admin-primary-interface.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+        </div>
+
+        <!-- ✅ Search Bar -->
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <form>
+                    <div class="row">
+                        <div class="col-md-10">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="smId" placeholder="Enter SM ID" />
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="txnId" placeholder="Enter TXN ID" />
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="pnr" placeholder="Enter PNR" />
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 🔍 Search Button on the right -->
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-warning w-100 h-100"
+                                onclick="searchBooking()">Search</button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- ✅ Table Section -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Select</th>
+                        <th>SM ID</th>
+                        <th>TXN ID</th>
+                        <th>PNR</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Date Of Journey</th>
+                        <th>Booking Status</th>
+                        <th>Booking Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196142</td>
+                        <td>44219459184</td>
+                        <td>12121</td>
+                        <td>GZP</td>
+                        <td>PUNE</td>
+                        <td>06/08/2025</td>
+                        <td>Completed</td>
+                        <td>₹900.00</td>
+                        <td style="white-space: nowrap;">
+                            <button class="btn btn-info btn-sm me-1">Check PNR</button>
+                            <button class="btn btn-warning btn-sm me-1">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958198199</td>
+                        <td>8357725942</td>
+                        <td>18469</td>
+                        <td>SHM</td>
+                        <td>PUNE</td>
+                        <td>31/08/2025</td>
+                        <td>Completed</td>
+                        <td>₹1800.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196200</td>
+                        <td>9357725823</td>
+                        <td>12022</td>
+                        <td>DEL</td>
+                        <td>HYD</td>
+                        <td>12/09/2025</td>
+                        <td>Completed</td>
+                        <td>₹1500.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196201</td>
+                        <td>6657725855</td>
+                        <td>13658</td>
+                        <td>MUM</td>
+                        <td>GOA</td>
+                        <td>25/10/2025</td>
+                        <td>Completed</td>
+                        <td>₹700.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196202</td>
+                        <td>7757725001</td>
+                        <td>15590</td>
+                        <td>NDLS</td>
+                        <td>CNB</td>
+                        <td>15/10/2025</td>
+                        <td>Completed</td>
+                        <td>₹950.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196203</td>
+                        <td>8857725442</td>
+                        <td>18762</td>
+                        <td>MAS</td>
+                        <td>BZA</td>
+                        <td>05/11/2025</td>
+                        <td>Completed</td>
+                        <td>₹1200.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196204</td>
+                        <td>9957725881</td>
+                        <td>13678</td>
+                        <td>BPL</td>
+                        <td>IND</td>
+                        <td>20/11/2025</td>
+                        <td>Completed</td>
+                        <td>₹850.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196205</td>
+                        <td>1057725844</td>
+                        <td>16678</td>
+                        <td>HWH</td>
+                        <td>NJP</td>
+                        <td>01/12/2025</td>
+                        <td>Completed</td>
+                        <td>₹1300.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196206</td>
+                        <td>1157725800</td>
+                        <td>17678</td>
+                        <td>SC</td>
+                        <td>VSKP</td>
+                        <td>10/12/2025</td>
+                        <td>Completed</td>
+                        <td>₹1100.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>1000958196207</td>
+                        <td>1257725833</td>
+                        <td>18678</td>
+                        <td>RJPB</td>
+                        <td>DLI</td>
+                        <td>22/12/2025</td>
+                        <td>Completed</td>
+                        <td>₹1400.00</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR</button>
+                            <button class="btn btn-warning btn-sm">Print</button>
+                            <button class="btn btn-success btn-sm">Modify</button>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- ✅ Downloadable Options -->
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-danger me-2">Download XLSX</button>
+            <button class="btn btn-danger me-2">Download XLS</button>
+            <button class="btn btn-danger me-2">Download PDF</button>
+            <button class="btn btn-danger">Download CSV</button>
+        </div>
+    </div>
+
+    <!-- ✅ Footer -->
+    <footer style="background-color: #000" class="text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row align-items-start">
+                <div class="col-md-4 mb-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <img src="https://www.irctctourism.com/assets/img/irctc-logo.webp" alt="IRCTC Logo"
+                            height="60" />
+                    </div>
+                    <p>
+                        IRCTC Admin Portal – Manage all tour bookings, cancellations, and reports efficiently.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold border-start border-4 border-warning ps-2">Quick Links</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-1"><a href="#" class="footer-link"
+                                style="text-decoration: none; color: white">Dashboard</a></li>
+                        <li class="mb-1"><a href="#" class="footer-link"
+                                style="text-decoration: none; color: white">Manage Users</a></li>
+                        <li class="mb-1"><a href="#" class="footer-link"
+                                style="text-decoration: none; color: white">Reports</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold border-start border-4 border-warning ps-2">Contact</h5>
+                    <p class="mt-3 mb-1"><i class="bi bi-telephone me-2 text-warning"></i> 1800-123-4567</p>
+                    <p><i class="bi bi-envelope me-2 text-warning"></i> admin@irctc.com</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 pt-3 border-top border-warning">
+                <p class="mb-0">© 2025 IRCTC Admin Panel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dummy Data for the Table
+        const dummyData = [
+            {
+                smId: '1000958196142',
+                txnId: '44219459184',
+                pnr: '12121',
+                from: 'GZP',
+                to: 'PUNE',
+                journeyDate: '06/08/2025',
+                bookingStatus: 'Completed',
+                amount: '₹900.00'
+            },
+            {
+                smId: '1000958198199',
+                txnId: '8357725942',
+                pnr: '18469',
+                from: 'SHM',
+                to: 'PUNE',
+                journeyDate: '31/08/2025',
+                bookingStatus: 'Completed',
+                amount: '₹1800.00'
+            },
+            // More dummy data entries
+        ];
+
+        function searchBooking() {
+            const smId = document.getElementById('smId').value;
+            const txnId = document.getElementById('txnId').value;
+            const pnr = document.getElementById('pnr').value;
+
+            const filteredData = dummyData.filter(item => {
+                return (smId === '' || item.smId.includes(smId)) &&
+                    (txnId === '' || item.txnId.includes(txnId)) &&
+                    (pnr === '' || item.pnr.includes(pnr));
+            });
+
+            populateTable(filteredData);
+        }
+
+        function populateTable(data) {
+            const tableBody = document.getElementById('ticketHistoryTable');
+            tableBody.innerHTML = '';
+
+            data.forEach(item => {
+                const row = `
+                    <tr>
+                        <td><input type="radio" name="selectTicket"></td>
+                        <td>${item.smId}</td>
+                        <td>${item.txnId}</td>
+                        <td>${item.pnr}</td>
+                        <td>${item.from}</td>
+                        <td>${item.to}</td>
+                        <td>${item.journeyDate}</td>
+                        <td>${item.bookingStatus}</td>
+                        <td>${item.amount}</td>
+                        <td>
+                            <button class="btn btn-info btn-sm">Check PNR Status</button>
+                            <button class="btn btn-warning btn-sm">Print Ticket</button>
+                            <button class="btn btn-success btn-sm">Modify Passenger</button>
+                        </td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+    </script>
+</body>
+
+</html>

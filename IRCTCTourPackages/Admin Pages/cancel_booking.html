@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cancel Booking | IRCTC Admin</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Flatpickr CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #343a40;
+            color: white;
+        }
+
+        .input-group .form-control {
+            background-color: #fff;
+        }
+
+        .flatpickr-input {
+            background-color: white;
+            cursor: pointer;
+        }
+
+        .input-group .input-group-text {
+            background-color: white;
+            cursor: pointer;
+        }
+    </style>
+    <style>
+        /* Border around the tabs container */
+        .cancel-tabs {
+            border-radius: 0.375rem;
+            /* same as .rounded */
+        }
+
+        /* Remove bottom border of tabs to merge with content */
+        .cancel-tabs .nav-link {
+            border: none;
+            border-radius: 0.375rem 0.375rem 0 0;
+            border: 1px solid #dee2e6;
+            border-bottom: 0px;
+            color: #000000;
+        }
+
+        .cancel-tabs .nav-link:hover {
+            background-color: #ffc107;
+        }
+
+        /* Add right border between tabs */
+        .cancel-tabs .nav-item:not(:last-child) .nav-link {
+            border-right: 1px solid #dee2e6;
+            border-bottom: 0px;
+        }
+
+        /* Active tab style */
+        .cancel-tabs .nav-link.active {
+            background-color: #ffc107;
+            /* warning bg */
+            color: #212529 !important;
+            /* dark text for contrast */
+            border-radius: 0.375rem 0.375rem 0 0;
+            border-bottom: 0px;
+        }
+
+        /* Tab content padding */
+        .tab-content {
+            padding: 1rem;
+            border-top: none;
+            border-radius: 0 0 0.375rem 0.375rem;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-top: 0px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-train-front-fill text-primary me-2"></i>
+                <strong>IRCTC Admin</strong>
+            </a>
+            <ul class="navbar-nav ms-auto d-flex gap-3">
+                <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+                <li class="nav-item"><a href="#" class="btn btn-warning btn-sm">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow-sm">
+
+        <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+            <h3 class="text-warning fw-bold"><i class="bi bi-x-circle me-2"></i> Cancel Booking</h3>
+
+            <a href="./admin-primary-interface.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+        </div>
+
+        <!-- Search Filters -->
+        <form class="mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label for="cbSmId" class="form-label">SM ID</label>
+                    <input type="text" id="cbSmId" class="form-control" placeholder="Enter SM ID" />
+                </div>
+                <div class="col-md-3">
+                    <label for="cbTxnId" class="form-label">Transaction ID</label>
+                    <input type="text" id="cbTxnId" class="form-control" placeholder="Enter TXN ID" />
+                </div>
+                <div class="col-md-3">
+                    <label for="cbPnr" class="form-label">PNR</label>
+                    <input type="text" id="cbPnr" class="form-control" placeholder="Enter PNR" />
+                </div>
+
+                <!-- Booking Date From -->
+                <div class="col-md-3">
+                    <label for="cbBookingFrom" class="form-label">Booking Date From</label>
+                    <div class="input-group">
+                        <input type="text" id="cbBookingFrom" class="form-control" placeholder="YYYY-MM-DD" />
+                        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    </div>
+                </div>
+
+                <!-- Booking Date To -->
+                <div class="col-md-3">
+                    <label for="cbBookingTo" class="form-label">Booking Date To</label>
+                    <div class="input-group">
+                        <input type="text" id="cbBookingTo" class="form-control" placeholder="YYYY-MM-DD" />
+                        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    </div>
+                </div>
+
+                <!-- Journey Date From -->
+                <div class="col-md-3">
+                    <label for="cbJourneyFrom" class="form-label">Journey Date From</label>
+                    <div class="input-group">
+                        <input type="text" id="cbJourneyFrom" class="form-control" placeholder="YYYY-MM-DD" />
+                        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    </div>
+                </div>
+
+                <!-- Journey Date To -->
+                <div class="col-md-3">
+                    <label for="cbJourneyTo" class="form-label">Journey Date To</label>
+                    <div class="input-group">
+                        <input type="text" id="cbJourneyTo" class="form-control" placeholder="YYYY-MM-DD" />
+                        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-warning w-100">Search</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Bookings Table -->
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Select</th>
+                        <th>SM ID</th>
+                        <th>TXN ID</th>
+                        <th>PNR</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Journey Date</th>
+                        <th>Booking Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="checkbox" name="booking" /></td>
+                        <td>1000958196142</td>
+                        <td>44219459184</td>
+                        <td>12121</td>
+                        <td>GZP</td>
+                        <td>PUNE</td>
+                        <td>2025-08-06</td>
+                        <td>2025-08-01</td>
+                        <td>Confirmed</td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox" name="booking" /></td>
+                        <td>1000958198199</td>
+                        <td>8357725942</td>
+                        <td>18469</td>
+                        <td>SHM</td>
+                        <td>PUNE</td>
+                        <td>2025-08-31</td>
+                        <td>2025-08-15</td>
+                        <td>Confirmed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cancel Button -->
+        <div class="d-flex justify-content-start">
+            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                Cancel Ticket
+            </button>
+        </div>
+
+        <!-- Cancellation Modal -->
+        <div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content border-none" style="border: none !important;">
+                    <div class="modal-body p-3">
+
+                        <!-- Cancellation Type Tabs -->
+                        <ul class="nav nav-tabs cancel-tabs" id="cancelTypeTab" role="tablist">
+                            <li class="nav-item me-2" role="presentation">
+                                <button class="nav-link active" id="full-tab" data-bs-toggle="tab"
+                                    data-bs-target="#full" type="button" role="tab" aria-controls="full"
+                                    aria-selected="true">
+                                    Full Cancellation
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="partial-tab" data-bs-toggle="tab" data-bs-target="#partial"
+                                    type="button" role="tab" aria-controls="partial" aria-selected="false">
+                                    Partial Cancellation
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="cancelTypeTabContent">
+                            <!-- Full Cancellation Tab -->
+                            <div class="tab-pane fade show active" id="full" role="tabpanel" aria-labelledby="full-tab">
+                                <p>You have selected <strong>Full Cancellation</strong>. The entire booking will be
+                                    cancelled.</p>
+                            </div>
+
+                            <!-- Partial Cancellation Tab -->
+                            <div class="tab-pane fade" id="partial" role="tabpanel" aria-labelledby="partial-tab">
+                                <h6>Select Passengers / Rooms to Cancel</h6>
+                                <div class="mb-3">
+                                    <label class="form-label">Passengers</label>
+                                    <select class="form-select" multiple>
+                                        <option>Passenger 1</option>
+                                        <option>Passenger 2</option>
+                                        <option>Passenger 3</option>
+                                    </select>
+                                </div>
+                                <div class="">
+                                    <label class="form-label">Rooms to Cancel</label>
+                                    <input type="number" class="form-control" placeholder="Number of rooms" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer p-3">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-danger" id="confirmCancel">Confirm Cancellation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal fade" id="confirmCancelModal" tabindex="-1" aria-labelledby="confirmCancelModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-danger">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="confirmCancelModalLabel">Confirm Cancellation</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close" style="color: #000000 !important; opacity: 1;"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0">Are you sure you want to cancel the booking?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="button" class="btn btn-danger" id="confirmFinalCancel">Yes, Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-success">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title" id="successModalLabel">Cancellation Successful</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close" style="color: #000000 !important; opacity: 1;"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Your booking has been successfully cancelled. Refund details are shown below:</p>
+                        <hr>
+                        <div id="modalRefundDetails">
+                            <p><strong>Refund Status:</strong> Approved</p>
+                            <p><strong>Refund Amount:</strong> ₹900.00</p>
+                            <p><strong>Message:</strong> Your PNR 12121 has been cancelled on 10/10/2025. Amount will be
+                                credited to the Sahaj Mitr E-Wallet. Kindly collect the same from them.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Initialize flatpickr
+        flatpickr("#cbBookingFrom", { dateFormat: "Y-m-d" });
+        flatpickr("#cbBookingTo", { dateFormat: "Y-m-d" });
+        flatpickr("#cbJourneyFrom", { dateFormat: "Y-m-d" });
+        flatpickr("#cbJourneyTo", { dateFormat: "Y-m-d" });
+
+
+
+        // Open flatpickr on calendar icon click
+        document.querySelectorAll('.input-group-text').forEach(icon => {
+            icon.addEventListener('click', function () {
+                const input = this.previousElementSibling;
+                if (input._flatpickr) {
+                    input._flatpickr.open();
+                }
+            });
+        });
+
+        // Open the confirmation modal when "Confirm Cancellation" is clicked in the first modal
+        document.getElementById("confirmCancel").addEventListener("click", () => {
+            const confirmModal = new bootstrap.Modal(document.getElementById("confirmCancelModal"));
+            confirmModal.show();
+        });
+
+        // Final confirmation
+        document.getElementById("confirmFinalCancel").addEventListener("click", () => {
+            // Hide both modals
+            const cancelModal = bootstrap.Modal.getInstance(document.getElementById("cancelModal"));
+            const confirmCancelModal = bootstrap.Modal.getInstance(document.getElementById("confirmCancelModal"));
+            const successModal = new bootstrap.Modal(document.getElementById("successModal"));
+
+            cancelModal.hide();
+            confirmCancelModal.hide();
+            successModal.show();
+        });
+    </script>
+
+
+</body>
+
+</html>

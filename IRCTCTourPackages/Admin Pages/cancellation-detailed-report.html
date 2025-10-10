@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cancellation Detailed Report | IRCTC Admin</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Flatpickr Datepicker -->
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-label i {
+            margin-right: 5px;
+        }
+
+        .flatpickr-input {
+            background-image: url('https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/calendar-event.svg');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 18px;
+            padding-right: 30px;
+        }
+
+        .table-responsive {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background-color: #212529;
+            color: white;
+            z-index: 5;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://www.irctctourism.com/assets/img/irctc-logo.webp" height="50" alt="IRCTC Logo" />
+            </a>
+            <ul class="navbar-nav ms-auto d-flex gap-3">
+                <li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
+                <li class="nav-item"><a href="#" class="btn btn-warning btn-sm">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container bg-white p-4 rounded shadow-sm mb-4">
+
+        <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+            <h3 class="text-warning fw-bold"><i class="bi bi-file-earmark-minus me-2"></i> Cancellation Detailed
+                Report
+            </h3>
+            <a href="./admin-primary-interface.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+        </div>
+
+        <!-- ✅ Filter Form -->
+        <form class="mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label for="smId" class="form-label"><i class="bi bi-person-vcard"></i> SM ID</label>
+                    <input type="text" id="smId" class="form-control" placeholder="Enter SM ID" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="bookingDateFrom" class="form-label"><i class="bi bi-calendar-event"></i> Booking Date
+                        From</label>
+                    <input type="text" id="bookingDateFrom" class="form-control" placeholder="YYYY-MM-DD" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="bookingDateTo" class="form-label"><i class="bi bi-calendar-event"></i> Booking Date
+                        To</label>
+                    <input type="text" id="bookingDateTo" class="form-control" placeholder="YYYY-MM-DD" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="journeyDateFrom" class="form-label"><i class="bi bi-calendar-week"></i> Journey Date
+                        From</label>
+                    <input type="text" id="journeyDateFrom" class="form-control" placeholder="YYYY-MM-DD" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="journeyDateTo" class="form-label"><i class="bi bi-calendar-week"></i> Journey Date
+                        To</label>
+                    <input type="text" id="journeyDateTo" class="form-control" placeholder="YYYY-MM-DD" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="txnId" class="form-label"><i class="bi bi-hash"></i> TXN ID</label>
+                    <input type="text" id="txnId" class="form-control" placeholder="Enter TXN ID" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="pnr" class="form-label"><i class="bi bi-ticket-detailed"></i> PNR</label>
+                    <input type="text" id="pnr" class="form-control" placeholder="Enter PNR" />
+                </div>
+
+                <div class="col-md-3 d-flex">
+                    <button type="button" class="btn btn-warning w-100 mt-4">Search</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- ✅ Table Section -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Select</th>
+                        <th>SM ID</th>
+                        <th>Booking Date</th>
+                        <th>Journey Date</th>
+                        <th>TXN ID</th>
+                        <th>PNR</th>
+                        <th>Cancellation Date</th>
+                        <th>Refund Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="radio" name="selectCancellation" /></td>
+                        <td>1000958196142</td>
+                        <td>2025-08-01</td>
+                        <td>2025-08-06</td>
+                        <td>44219459184</td>
+                        <td>12121</td>
+                        <td>2025-08-05</td>
+                        <td>₹900.00</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="selectCancellation" /></td>
+                        <td>1000958198199</td>
+                        <td>2025-08-15</td>
+                        <td>2025-08-31</td>
+                        <td>8357725942</td>
+                        <td>18469</td>
+                        <td>2025-08-30</td>
+                        <td>₹1200.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ✅ Download Buttons -->
+        <div class="d-flex justify-content-end gap-2 mt-3">
+            <button class="btn btn-danger">Download XLSX</button>
+            <button class="btn btn-danger">Download XLS</button>
+            <button class="btn btn-danger">Download PDF</button>
+            <button class="btn btn-danger">Download CSV</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        flatpickr("#bookingDateFrom", { dateFormat: "Y-m-d" });
+        flatpickr("#bookingDateTo", { dateFormat: "Y-m-d" });
+        flatpickr("#journeyDateFrom", { dateFormat: "Y-m-d" });
+        flatpickr("#journeyDateTo", { dateFormat: "Y-m-d" });
+    </script>
+</body>
+
+</html>
