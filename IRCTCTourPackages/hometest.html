@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Packages</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* ==========================
+       COLOR CONTROL (One Place)
+    =========================== */
+    :root {
+      --brand-color: #ffc107;
+      --bg-section1: #fff8e1;
+      --text-dark: #212529;
+    }
+
+    body {
+      background-color: #fff;
+      color: var(--text-dark);
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* ==========================
+       SHIMMER EFFECT
+    =========================== */
+    .shimmer {
+      background: linear-gradient(100deg, #ececec 40%, #f8f8f8 50%, #ececec 60%);
+      background-size: 200% 100%;
+      animation: shimmerAnim 1.5s infinite linear;
+    }
+
+    @keyframes shimmerAnim {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .img-wrapper {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.4s ease-in;
+    }
+
+    .img-wrapper.loaded img {
+      opacity: 1;
+    }
+
+    /* ==========================
+       SECTION TITLE + SCROLL
+    =========================== */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .scroll-btn {
+      border: none;
+      background: var(--brand-color);
+      color: #000;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ==========================
+       CARD DESIGN
+    =========================== */
+    .card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+    }
+
+    .scroll-container {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 1rem;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Button */
+    .btn-custom {
+      background: var(--brand-color);
+      border: none;
+      font-weight: 500;
+    }
+
+    .btn-custom:hover {
+      background: #ffb300;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================
+       Top Selling Packages
+  =========================== -->
+  <section class="py-5" style="background-color: var(--bg-section1);">
+    <div class="container">
+      <div class="section-header">
+        <h5 class="section-title">Top Selling Destination Packages</h5>
+        <div class="scroll-controls">
+          <button class="scroll-btn scroll-left"><i class="bi bi-chevron-left"></i></button>
+          <button class="scroll-btn scroll-right"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="scroll-container">
+        <!-- Card 1 -->
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1589786201366-44f8f6b237c5" alt="Varanasi">
+          </div>
+          <div class="card-body text-center">
+            <h6>Varanasi</h6>
+            <p>Spiritual Capital of India</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1600185365675-f6e2b5a8e4b3" alt="Darjeeling & Gangtok">
+          </div>
+          <div class="card-body text-center">
+            <h6>Darjeeling & Gangtok</h6>
+            <p>Hill Station Adventure</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1623855244853-0e943fe7ac49" alt="Himachal">
+          </div>
+          <div class="card-body text-center">
+            <h6>Himachal (Kullu-Manali)</h6>
+            <p>Snow Paradise</p>
+          </div>
+        </div>
+
+        <!-- More cards -->
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1552733806-49b5f0c6e8b3" alt="Rajasthan">
+          </div>
+          <div class="card-body text-center">
+            <h6>Rajasthan</h6>
+            <p>Royal Heritage</p>
+          </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1589571894960-20bbe2828d0a" alt="Kerala">
+          </div>
+          <div class="card-body text-center">
+            <h6>Kerala</h6>
+            <p>God’s Own Country</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-custom px-4">View More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       Explore More Section
+  =========================== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="section-header">
+        <h5 class="section-title">Explore More Destinations</h5>
+        <div class="scroll-controls">
+          <button class="scroll-btn scroll-left"><i class="bi bi-chevron-left"></i></button>
+          <button class="scroll-btn scroll-right"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="scroll-container">
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1548013146-72479768bada" alt="Goa">
+          </div>
+          <div class="card-body text-center">
+            <h6>Goa</h6>
+            <p>Beach Paradise</p>
+          </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1610878180933-fb2b5e94d292" alt="Mysore">
+          </div>
+          <div class="card-body text-center">
+            <h6>Mysore</h6>
+            <p>Palace City</p>
+          </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1622460818338-b5c7465f856d" alt="Sikkim">
+          </div>
+          <div class="card-body text-center">
+            <h6>Sikkim</h6>
+            <p>Nature & Tranquility</p>
+          </div>
+        </div>
+
+        <div class="card" style="width: 18rem;">
+          <div class="img-wrapper shimmer">
+            <img data-src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Tamil Nadu">
+          </div>
+          <div class="card-body text-center">
+            <h6>Tamil Nadu</h6>
+            <p>Temple Trails</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================
+       SCRIPTS
+  =========================== -->
+  <script>
+    // ========== SCROLL BUTTONS ==========
+    document.querySelectorAll(".scroll-container").forEach(container => {
+      const section = container.closest("section");
+      const leftBtn = section.querySelector(".scroll-left");
+      const rightBtn = section.querySelector(".scroll-right");
+
+      leftBtn.addEventListener("click", () => {
+        container.scrollBy({ left: -300, behavior: "smooth" });
+      });
+      rightBtn.addEventListener("click", () => {
+        container.scrollBy({ left: 300, behavior: "smooth" });
+      });
+    });
+
+    // ========== SHIMMER LAZY LOAD ==========
+    const images = document.querySelectorAll("img[data-src]");
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          const wrapper = img.parentElement;
+          img.src = img.dataset.src;
+          img.onload = () => {
+            wrapper.classList.add("loaded");
+            wrapper.classList.remove("shimmer");
+          };
+          obs.unobserve(img);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    images.forEach(img => observer.observe(img));
+  </script>
+</body>
+</html>

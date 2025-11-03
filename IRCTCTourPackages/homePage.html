@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Train Packages</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Custom CSS Link -->
+    <link href="./style.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- <style>
+        :root {
+            --primary-color: #1976d2;
+            --text-color: #333;
+            --bg-light: #f4f9ff;
+            --white: #fff;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            font-weight: 500;
+            margin: 0 8px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+        }
+
+        /* Hero */
+        .hero-section {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-overlay h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        h3.section-title {
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        /* Top-Selling Card */
+        .top-selling-card {
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .top-selling-card:hover {
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-selling-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .top-selling-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .top-selling-card .card-body {
+            background-color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .top-selling-card .card-body h6 {
+            margin-bottom: 4px;
+        }
+
+        .top-selling-card .card-body p {
+            margin-bottom: 0 !important;
+        }
+
+        /* Explore More Card */
+        .explore-more-card {
+            position: relative;
+            width: 450px;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .explore-more-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .explore-more-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .explore-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            color: white;
+            padding: 12px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 80%);
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-container {
+            scroll-behavior: smooth;
+        }
+
+        .scroll-btn {
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-btn i {
+            font-size: 1rem;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+
+
+        /* FAQ Styling  */
+
+        .faq-section .section-title {
+            font-weight: 600;
+            color: var(--primary-text, #333);
+        }
+
+        .accordion-button {
+            background-color: #fff;
+            font-weight: 500;
+            color: var(--primary-color, #0d6efd);
+            box-shadow: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color, #0d6efd);
+            color: #fff;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .accordion-body {
+            color: var(--secondary-text, #555);
+            background-color: #fff;
+        }
+
+        .accordion-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+    </style> -->
+
+</head>
+
+<body>
+
+    <!-- ✅ Responsive Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://www.irctctourism.com/assets/img/irctc-logo.webp" alt="IRCTC Logo" height="50" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="mx-2">
+                        <a class="nav-link active" href="./homePage.html">Home</a>
+                    </li>
+                    <li class="mx-2">
+                        <a class="nav-link" href="./index.html">Tours</a>
+                    </li>
+                    <li class="mx-2">
+                        <a class="nav-link" href="./view-details.html">View Details</a>
+                    </li>
+                    <li class="mx-2">
+                        <a class="nav-link" href="./book-now.html">Book Now</a>
+                    </li>
+                    <li class="mx-2">
+                        <div>
+                            <a href="#" class="btn btn-warning btn-md">Login</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero-section">
+        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Train Image">
+        <div class="hero-overlay">
+            <h1>IRCTC Tourism</h1>
+        </div>
+    </section>
+
+    <div class="p-3">
+        <!-- Top Selling Packages -->
+
+        <section class="container-fluid top-selling rounded-4" style="background-color: #ffffff; padding: 12px;">
+            <div class="position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="section-title py-3 px-4 mb-0">Top Selling Destination Packages</h5>
+                    <div>
+                        <button class="btn btn-color btn-sm scroll-btn me-2" id="scrollLeft">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-color btn-sm scroll-btn" id="scrollRight">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scroll-container d-flex gap-3 overflow-auto">
+                    <!-- Cards -->
+
+                    <a href="./view-details.html" class="text-decoration-none text-dark">
+                        <div class="top-selling-card flex-shrink-0" style="width:450px;">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Varanasi" />
+                            <div class="card-body py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0 fw-bold">Varanasi</h6>
+                                    <small class="text-muted fw-semibold">5N/6D</small>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <p class="mb-0 small text-muted" style="font-size: 12px;
+    font-weight: 600;">2N Varanasi | 1N Prayagraj | 2N Ayodhya</p>
+                                    <small class="fw-semibold text-dark" style="font-size: 14px;">Start
+                                        ₹15,989/person</small>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+
+
+                    <a href="./view-details.html" class="text-decoration-none text-dark">
+                        <div class="top-selling-card flex-shrink-0" style="width:450px;">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea"
+                                alt="Darjeeling & Gangtok" />
+                            <div class="card-body py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0 fw-bold">Darjeeling & Gangtok</h6>
+                                    <small class="text-muted fw-semibold">5N/6D</small>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <p class="mb-0 small text-muted" style="font-size: 12px;
+    font-weight: 600;">2N Varanasi | 1N Prayagraj | 2N Ayodhya</p>
+                                    <small class="fw-semibold text-dark" style="font-size: 14px;">Start
+                                        ₹15,989/person</small>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./view-details.html" class="text-decoration-none text-dark">
+                        <div class="top-selling-card flex-shrink-0" style="width:450px;">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Himachal" />
+
+                            <div class="card-body py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0 fw-bold">Himachal</h6>
+                                    <small class="text-muted fw-semibold">5N/6D</small>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <p class="mb-0 small text-muted" style="font-size: 12px;
+    font-weight: 600;">2N Varanasi | 1N Prayagraj | 2N Ayodhya</p>
+                                    <small class="fw-semibold text-dark" style="font-size: 14px;">Start
+                                        ₹15,989/person</small>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./view-details.html" class="text-decoration-none text-dark">
+                        <div class="top-selling-card flex-shrink-0" style="width:450px;">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Kerala" />
+
+                            <div class="card-body py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0 fw-bold">Kerala</h6>
+                                    <small class="text-muted fw-semibold">5N/6D</small>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <p class="mb-0 small text-muted" style="font-size: 12px;
+    font-weight: 600;">2N Varanasi | 1N Prayagraj | 2N Ayodhya</p>
+                                    <small class="fw-semibold text-dark" style="font-size: 14px;">Start
+                                        ₹15,989/person</small>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+
+                    <a href="./view-details.html" class="text-decoration-none text-dark">
+                        <div class="top-selling-card flex-shrink-0" style="width:450px;">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Jaipur" />
+                            <div class="card-body py-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0 fw-bold">Jaipur</h6>
+                                    <small class="text-muted fw-semibold">5N/6D</small>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-1">
+                                    <p class="mb-0 small text-muted" style="font-size: 12px;
+    font-weight: 600;">2N Varanasi | 1N Prayagraj | 2N Ayodhya</p>
+                                    <small class="fw-semibold text-dark" style="font-size: 14px;">Start
+                                        ₹15,989/person</small>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+        </section>
+
+        <!-- Explore More Section -->
+
+        <section class="container-fluid explore-more-section my-2 my-md-4 rounded-4"
+            style="background-color: #ffffff; padding: 12px;">
+            <div class=" position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="section-title py-3 px-4 mb-0">Explore More Destinations</h5>
+                    <div>
+                        <button class="btn btn-color btn-sm scroll-btn me-2" id="scrollLeftExplore">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-color btn-sm scroll-btn" id="scrollRightExplore">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scroll-container d-flex gap-3 overflow-auto" id="exploreScroll">
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Udaipur">
+                            <div class="explore-info">
+                                <h5>Udaipur</h5>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Kanyakumari">
+                            <div class="explore-info">
+                                <h5>Kanyakumari</h5>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Coorg">
+                            <div class="explore-info">
+                                <h5>Coorg</h5>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Ooty">
+                            <div class="explore-info">
+                                <h5>Ooty</h5>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Andaman">
+                            <div class="explore-info">
+                                <h5>Andaman</h5>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Andaman">
+                            <div class="explore-info">
+                                <h5>Kanpur</h5>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="./index.html" class="text-decoration-none text-dark">
+                        <div class="explore-more-card flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Andaman">
+                            <div class="explore-info">
+                                <h5>J&K</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Gallery Section -->
+
+        <section class="container-fluid gallery my-2 my-md-4 rounded-4"
+            style="background-color: #ffffff; padding: 12px;">
+            <div class="">
+                <div class="text-center mb-2">
+                    <h5 class="section-title py-3 px-4 mb-0" style="display: inline-block;">Gallery</h5>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Gallery 1">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Gallery 2">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Gallery 3">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Gallery 4">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Gallery 5">
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea" alt="Gallery 6">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+
+        <section class="container-fluid faq-section my-2 my-md-4 rounded-4"
+            style="background-color: #ffffff; padding: 12px;">
+            <div class="">
+                <!-- Section Header -->
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="section-title py-3 px-4 mb-0">Frequently Asked Questions</h5>
+                    <div>
+                        <button class="btn btn-color px-4">View All</button>
+                    </div>
+                </div>
+                <!-- FAQ Accordion Grid -->
+                <div class="row g-4 mt-2">
+                    <!-- Left Column -->
+                    <div class="col-md-6 grid-gap-4 mt-0">
+                        <div class="accordion" id="faqAccordionLeft">
+                            <!-- Item 1 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq1-heading">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                                        How can I book a tour package online?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faq1-heading"
+                                    data-bs-parent="#faqAccordionLeft">
+                                    <div class="accordion-body">
+                                        You can easily book a package through our website by selecting your preferred
+                                        destination,
+                                        choosing dates, and completing the payment online.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq2-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                                        What payment methods are accepted?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2-heading"
+                                    data-bs-parent="#faqAccordionLeft">
+                                    <div class="accordion-body">
+                                        We accept major credit/debit cards, UPI, and net banking options for your
+                                        convenience.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq3-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                                        How can I book a tour package online?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3-heading"
+                                    data-bs-parent="#faqAccordionLeft">
+                                    <div class="accordion-body">
+                                        You can easily book a package through our website by selecting your preferred
+                                        destination,
+                                        choosing dates, and completing the payment online.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq4-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                                        What payment methods are accepted?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4-heading"
+                                    data-bs-parent="#faqAccordionLeft">
+                                    <div class="accordion-body">
+                                        We accept major credit/debit cards, UPI, and net banking options for your
+                                        convenience.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 5 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq5-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                                        How can I book a tour package online?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" aria-labelledby="faq5-heading"
+                                    data-bs-parent="#faqAccordionLeft">
+                                    <div class="accordion-body">
+                                        You can easily book a package through our website by selecting your preferred
+                                        destination,
+                                        choosing dates, and completing the payment online.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 6 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq6-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                                        What payment methods are accepted?
+                                    </button>
+                                </h2>
+                                <div id="faq6" class="accordion-collapse collapse" aria-labelledby="faq6-heading"
+                                    data-bs-parent="#faqAccordionLeft">
+                                    <div class="accordion-body">
+                                        We accept major credit/debit cards, UPI, and net banking options for your
+                                        convenience.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6 mt-0">
+                        <div class="accordion" id="faqAccordionRight">
+                            <!-- Item  -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq7-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">
+                                        Can I modify my booking after payment?
+                                    </button>
+                                </h2>
+                                <div id="faq7" class="accordion-collapse collapse" aria-labelledby="faq7-heading"
+                                    data-bs-parent="#faqAccordionRight">
+                                    <div class="accordion-body">
+                                        Yes, modifications are possible subject to availability and applicable charges.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 8 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq8-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">
+                                        What is the refund policy?
+                                    </button>
+                                </h2>
+                                <div id="faq8" class="accordion-collapse collapse" aria-labelledby="faq8-heading"
+                                    data-bs-parent="#faqAccordionRight">
+                                    <div class="accordion-body">
+                                        Refunds are processed as per our cancellation policy, usually within 5–7 working
+                                        days.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 9 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq9-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq9" aria-expanded="false" aria-controls="faq9">
+                                        Can I modify my booking after payment?
+                                    </button>
+                                </h2>
+                                <div id="faq9" class="accordion-collapse collapse" aria-labelledby="faq9-heading"
+                                    data-bs-parent="#faqAccordionRight">
+                                    <div class="accordion-body">
+                                        Yes, modifications are possible subject to availability and applicable charges.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 10 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq10-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq10" aria-expanded="false" aria-controls="faq10">
+                                        What is the refund policy?
+                                    </button>
+                                </h2>
+                                <div id="faq10" class="accordion-collapse collapse" aria-labelledby="faq10-heading"
+                                    data-bs-parent="#faqAccordionRight">
+                                    <div class="accordion-body">
+                                        Refunds are processed as per our cancellation policy, usually within 5–7 working
+                                        days.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 11 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq11-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq11" aria-expanded="false" aria-controls="faq11">
+                                        Can I modify my booking after payment?
+                                    </button>
+                                </h2>
+                                <div id="faq11" class="accordion-collapse collapse" aria-labelledby="faq11-heading"
+                                    data-bs-parent="#faqAccordionRight">
+                                    <div class="accordion-body">
+                                        Yes, modifications are possible subject to availability and applicable charges.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 12 -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="faq12-heading">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq12" aria-expanded="false" aria-controls="faq12">
+                                        What is the refund policy?
+                                    </button>
+                                </h2>
+                                <div id="faq12" class="accordion-collapse collapse" aria-labelledby="faq12-heading"
+                                    data-bs-parent="#faqAccordionRight">
+                                    <div class="accordion-body">
+                                        Refunds are processed as per our cancellation policy, usually within 5–7 working
+                                        days.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+    </div>
+    <!-- Footer -->
+
+    <footer style="background-color: #000" class="text-light pt-5 pb-3 mt-0">
+        <div class="container">
+            <div class="row align-items-start">
+                <!-- About -->
+                <div class="col-md-4 mb-4">
+                    <!-- Logo and Name -->
+                    <div class="d-flex align-items-center mb-2">
+                        <img src="https://www.irctctourism.com/assets/img/irctc-logo.webp" alt="IRCTC Logo"
+                            height="60" />
+                    </div>
+                    <p class="">
+                        IRCTC (Indian Railway Catering and Tourism Corporation) provides a
+                        range of travel and tourism services including train tickets, tour
+                        packages, and more.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold border-start border-4 border-warning ps-2">
+                        Quick Links
+                    </h5>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-1 d-flex">
+                            <a href="#"
+                                class="footer-link d-flex justify-content-between align-items-center px-2 rounded"
+                                style="text-decoration: none; color: white;">
+                                Home
+                                <i class="bi bi-arrow-right-short arrow-icon ms-2 fs-5"></i>
+                            </a>
+                        </li>
+                        <li class="mb-1 d-flex">
+                            <a href="./view-details.html"
+                                class="footer-link d-flex justify-content-between align-items-center px-2 rounded"
+                                style="text-decoration: none; color: white;">
+                                Book Tickets
+                                <i class="bi bi-arrow-right-short arrow-icon ms-2 fs-5"></i>
+                            </a>
+                        </li>
+                        <li class="mb-1 d-flex">
+                            <a href="./book-now.html"
+                                class="footer-link d-flex justify-content-between align-items-center px-2 rounded"
+                                style="text-decoration: none; color: white;">
+                                Book Now
+                                <i class="bi bi-arrow-right-short arrow-icon ms-2 fs-5"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <!-- Contact -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold border-start border-4 border-warning ps-2">
+                        Contact
+                    </h5>
+                    <p class="mt-3 mb-1">
+                        <i class="bi bi-telephone me-2 text-warning"></i> 1800-123-4567
+                    </p>
+                    <p class="mb-1">
+                        <i class="bi bi-envelope me-2 text-warning"></i>
+                        support@irctc.co.in
+                    </p>
+                    <p class="mb-1">
+                        <i class="bi bi-geo-alt me-2 text-warning"></i> New Delhi, India
+                    </p>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <hr class="border-warning" />
+
+            <!-- Footer bottom -->
+            <div class="text-center">
+                <small class="text-warning">&copy; 2025 IRCTC. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Scroll buttons logic
+        const topScroll = document.querySelector(".top-selling .scroll-container");
+        document.getElementById("scrollLeft").addEventListener("click", () => {
+            topScroll.scrollBy({ left: -450, behavior: "smooth" });
+        });
+        document.getElementById("scrollRight").addEventListener("click", () => {
+            topScroll.scrollBy({ left: 450, behavior: "smooth" });
+        });
+
+        const exploreScroll = document.getElementById("exploreScroll");
+        document.getElementById("scrollLeftExplore").addEventListener("click", () => {
+            exploreScroll.scrollBy({ left: -300, behavior: "smooth" });
+        });
+        document.getElementById("scrollRightExplore").addEventListener("click", () => {
+            exploreScroll.scrollBy({ left: 300, behavior: "smooth" });
+        });
+    </script>
+
+</body>
+
+</html>
